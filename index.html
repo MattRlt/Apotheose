@@ -91,7 +91,10 @@ a{color:var(--gold2)}
 .cell{position:relative;height:54px;display:flex;flex-direction:column;align-items:stretch;padding:3px 3px 4px;border:1px solid transparent;border-radius:6px;background:var(--cell);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
 .cell .n{font:500 14px/1.2 Spectral,Georgia,serif;padding-left:2px}
 .cell .ics{flex:1;display:flex;align-items:center;justify-content:center;gap:1px}
-.cell .ics .ic{width:15px;height:15px;stroke-width:1.8}
+.icL{transform:scale(1.27)}
+.counts .icL,.wsum .icL{margin:0 2px}
+.cell .ics:not(:has(.ic:nth-child(3))) .icL{margin:0 1.5px}
+.cell .ics .ic{width:15px;height:15px;stroke-width:1.8;--ep:.6}
 .cell .bands{display:grid;gap:2px}
 .cell .bands i{display:block;height:3px;border-radius:2px}
 .cell.out{opacity:.32}
@@ -110,7 +113,7 @@ a{color:var(--gold2)}
 .dia.on{background:var(--gold);border-color:var(--gold)}
 .counts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
 .counts span{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border:1px solid var(--line);border-radius:14px;font-size:13px;color:var(--mute);white-space:nowrap}
-.counts .ic{width:15px;height:15px}
+.counts .ic{width:15px;height:15px;--ep:.6}
 .counts b{font-weight:600;color:var(--ink)}
 .daybox{margin-top:14px}
 .dayh{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
@@ -882,7 +885,7 @@ i.g0{background:var(--g0)}i.g1{background:var(--g1)}i.g2{background:var(--g2)}i.
 .wk .dia{width:9px;height:9px}
 .cell.off .ics .ic{opacity:.8}
 .cell .ics:has(.ic:nth-child(3)){gap:0}
-.cell .ics .ic:first-child:nth-last-child(3),.cell .ics .ic:first-child:nth-last-child(3)~.ic{width:12px;height:12px;stroke-width:2}
+.cell .ics .ic:first-child:nth-last-child(3),.cell .ics .ic:first-child:nth-last-child(3)~.ic{width:12px;height:12px;stroke-width:2;--ep:.8}
 .fw.f-avant{opacity:1}
 .fw.f-avant i{opacity:.35}
 .fw small{font-size:12px;color:var(--mute)}
@@ -1086,7 +1089,7 @@ img.ins{-webkit-user-select:none;user-select:none}
 <symbol id="i-muscu" viewBox="0 0 24 24"><path d="M3.5 9.5v5M6.5 7v10M17.5 7v10M20.5 9.5v5M6.5 12h11"/></symbol>
 <symbol id="i-cardio" viewBox="0 0 24 24"><path d="M2.5 12.5h4l2.2-5 3.6 10 2.4-6h6.8"/></symbol>
 <symbol id="i-abdos" viewBox="0 0 24 24"><rect x="7" y="3.5" width="10" height="17" rx="3"/><path d="M7 9.2h10M7 14.8h10M12 3.5v17"/></symbol>
-<symbol id="i-pdc" viewBox="0 0 24 24"><path d="M2.5 19h19M3.9 19v-2.4l11.3-6.2V19"/><circle cx="19.1" cy="7.2" r="2.1"/></symbol>
+<symbol id="i-pdc" viewBox="0 0 24 24"><path fill="currentColor" style="stroke-width:var(--ep,0)" d="M22.89 8.24Q22.85 7.87 22.81 7.78Q22.76 7.7 22.57 7.48Q22.38 7.26 22.13 7.09Q21.88 6.93 21.74 6.89Q21.59 6.85 21.43 6.86Q21.28 6.87 21.06 6.95Q20.85 7.02 20.72 7.12Q20.59 7.21 20.47 7.33Q20.36 7.46 20.15 7.79Q19.94 8.13 19.87 8.19Q19.8 8.25 19.52 8.32Q19.24 8.4 19.19 8.4Q19.14 8.4 18.88 8.25Q18.62 8.1 18.14 7.95Q17.67 7.8 17.53 7.81Q17.39 7.83 17.2 7.89Q17.01 7.96 16.77 8.09Q16.52 8.23 16.23 8.31Q15.95 8.4 15.81 8.46Q15.67 8.52 15.35 8.7Q15.04 8.88 14.72 9.16Q14.4 9.43 14.22 9.53Q14.04 9.62 13.97 9.63Q13.89 9.64 13.74 9.6Q13.58 9.55 13.21 9.51Q12.84 9.46 12.64 9.48Q12.43 9.51 12.25 9.61Q12.07 9.7 11.79 9.89Q11.52 10.08 11.16 10.36Q10.79 10.63 10.66 10.68Q10.53 10.73 10.15 10.79Q9.76 10.86 9.54 10.92Q9.32 10.99 9.03 11.09Q8.74 11.19 8.34 11.4Q7.94 11.61 7.48 11.61Q7.02 11.61 6.59 11.52Q6.17 11.43 5.98 11.42Q5.79 11.41 5.67 11.44Q5.54 11.48 5.38 11.55Q5.22 11.61 5.01 11.74Q4.81 11.86 4.46 12.23Q4.12 12.59 3.99 12.69Q3.87 12.8 3.48 12.92Q3.08 13.04 2.76 13.17Q2.44 13.3 2.13 13.27Q1.82 13.25 1.54 13.3Q1.26 13.36 1.2 13.4Q1.14 13.44 1.11 13.52Q1.08 13.59 1.09 13.79Q1.1 13.99 1.25 14.76Q1.4 15.54 1.51 15.89Q1.61 16.23 1.69 16.4Q1.77 16.58 1.84 16.65Q1.9 16.72 1.99 16.73Q2.08 16.75 2.19 16.69Q2.3 16.64 2.35 16.54Q2.4 16.45 2.43 16.14Q2.45 15.84 2.53 15.54Q2.61 15.25 2.71 15.03Q2.8 14.81 2.84 14.63Q2.87 14.46 2.94 14.4Q3.02 14.34 3.51 14.15Q4 13.97 4.84 13.82Q5.68 13.66 5.84 13.62Q6 13.57 6.23 13.48Q6.46 13.38 6.62 13.35Q6.77 13.31 7.09 13.35Q7.4 13.39 7.77 13.35Q8.14 13.3 8.5 13.27Q8.86 13.25 9.15 13.28Q9.45 13.31 9.63 13.31Q9.81 13.31 9.94 13.29Q10.07 13.26 10.32 13.25Q10.56 13.24 11 13.09Q11.43 12.95 11.93 12.68Q12.43 12.41 12.73 12.29Q13.03 12.18 13.12 12.17Q13.21 12.16 13.38 12.18Q13.55 12.2 13.67 12.17Q13.8 12.15 14.04 12.01Q14.29 11.88 14.55 11.81Q14.81 11.74 14.95 11.65Q15.09 11.57 15.19 11.53Q15.29 11.5 15.62 11.45Q15.95 11.39 16.18 11.38Q16.4 11.38 16.6 11.34Q16.8 11.3 16.88 11.33Q16.96 11.36 17.03 11.45Q17.09 11.54 17.14 11.65Q17.18 11.75 17.2 11.89Q17.23 12.02 17.22 12.07Q17.21 12.11 17.13 12.21Q17.04 12.3 16.98 12.44Q16.92 12.59 16.97 12.94Q17.03 13.3 17.05 13.57Q17.07 13.85 17.13 14.12Q17.2 14.4 17.33 14.81Q17.47 15.23 17.53 15.35Q17.59 15.48 17.69 15.59Q17.79 15.71 17.89 15.94Q17.98 16.17 18.1 16.29Q18.21 16.41 18.32 16.5Q18.42 16.59 18.59 16.68Q18.75 16.78 18.89 16.89Q19.03 17.01 19.16 17.07Q19.29 17.13 19.39 17.12Q19.49 17.1 19.61 16.98Q19.74 16.87 19.83 16.81Q19.93 16.76 20.24 16.75Q20.54 16.74 20.59 16.7Q20.64 16.66 20.66 16.59Q20.67 16.53 20.63 16.47Q20.59 16.41 20.47 16.31Q20.34 16.2 20.19 16.11Q20.05 16.01 19.81 15.9Q19.57 15.79 19.32 15.77Q19.06 15.76 18.9 15.72Q18.73 15.69 18.69 15.65Q18.65 15.61 18.59 15.47Q18.53 15.33 18.51 15.24Q18.49 15.15 18.48 14.85Q18.47 14.54 18.53 13.94Q18.59 13.35 18.54 12.82Q18.49 12.3 18.51 12.22Q18.53 12.15 18.62 12.03Q18.7 11.92 18.76 11.66Q18.82 11.41 18.73 11.12Q18.64 10.84 18.81 10.55Q18.97 10.26 19.07 10.17Q19.18 10.08 19.27 10.04Q19.36 9.99 19.59 10.01Q19.82 10.03 20.03 10.01Q20.24 9.99 20.52 10.15Q20.8 10.31 20.88 10.34Q20.95 10.36 21.01 10.35Q21.08 10.34 21.38 10.2Q21.67 10.06 21.77 10.03Q21.87 10.01 21.91 9.95Q21.96 9.9 22 9.75Q22.05 9.6 22.08 9.56Q22.11 9.51 22.28 9.39Q22.44 9.28 22.59 9.24Q22.74 9.2 22.78 9.15Q22.83 9.1 22.88 8.85Q22.93 8.6 22.89 8.24z"/></symbol>
 <symbol id="i-malade" viewBox="0 0 24 24"><path d="M10 13.6V5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0z"/><path d="M12 9v7.5"/></symbol>
 <symbol id="i-blesse" viewBox="0 0 24 24"><g transform="rotate(-40 12 12)"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx=".6"/></g></symbol>
 <symbol id="i-vacances" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 0 1 17 0z"/><path d="M9.2 12C9.2 7.5 10.5 4.7 12 3.5c1.5 1.2 2.8 4 2.8 8.5M12 12v8.5M8.5 20.5h7"/></symbol>
@@ -1204,7 +1207,7 @@ img.ins{-webkit-user-select:none;user-select:none}
 </ul>
 <p data-chrono hidden><button type="button" class="btn2" data-act="biptry">Essayer</button></p>
 <p class="small" data-chrono hidden>Écran éteint, l'app s'arrête : ni vibration ni son. Tu peux garder l'écran allumé avec le réglage du dessus.</p>
-<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.23, 30 décembre 2026</span></p>
+<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.24, 30 décembre 2026</span></p>
 </section>
 
 <section class="view" id="v-stats" aria-label="Statistiques" hidden>
@@ -1388,7 +1391,7 @@ img.ins{-webkit-user-select:none;user-select:none}
 <h2>Planning</h2>
 <ul class="legend">
 <li><svg class="ic c-ok" aria-hidden="true"><use href="#i-muscu"/></svg>Vert : séance faite.</li>
-<li><svg class="ic c-ok" aria-hidden="true"><use href="#i-pdc"/></svg>Pompe : séance PDC, au poids du corps.</li>
+<li><svg class="ic icL c-ok" aria-hidden="true"><use href="#i-pdc"/></svg>Pompe : séance PDC, au poids du corps.</li>
 <li><svg class="ic c-ok" aria-hidden="true"><use href="#i-abdos"/></svg>Tablettes : des abdos, à part ou pendant une séance.</li>
 <li><svg class="ic c-malade" aria-hidden="true"><use href="#i-malade"/></svg>Terre cuite : malade, et les absences que tu comptes comme malade.</li>
 <li><svg class="ic c-blesse" aria-hidden="true"><use href="#i-blesse"/></svg>Porphyre : blessé ou douleur.</li>
@@ -2055,7 +2058,7 @@ const fmtNum = v => String(v).replace('.', ',');
 const fmtSets = v => nf1.format(v);
 function fmtTon(kg) { return kg >= 10000 ? nf1.format(kg / 1000) + ' t' : nf0.format(kg) + ' kg'; }
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const icon = (id, cls) => '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+const icon = (id, cls) => '<svg class="ic' + (id === 'pdc' ? ' icL' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
 const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let insN = 0;
 const insIds = INS.map(row => row.map(m => Array.from(m.matchAll(/ id="([^"]+)"/g), x => x[1])));
