@@ -1202,7 +1202,7 @@ img.ins{-webkit-user-select:none;user-select:none}
 </ul>
 <p data-chrono hidden><button type="button" class="btn2" data-act="biptry">Essayer</button></p>
 <p class="small" data-chrono hidden>Écran éteint, l'app s'arrête : ni vibration ni son. Tu peux garder l'écran allumé avec le réglage du dessus.</p>
-<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.20, 29 décembre 2026</span></p>
+<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.21, 30 décembre 2026</span></p>
 </section>
 
 <section class="view" id="v-stats" aria-label="Statistiques" hidden>
@@ -3817,6 +3817,7 @@ function openAdd(d) {
   const sub = fut ? no : 'Séance ' + n + ' de la semaine' + (r ? ' · reprend la séance ' + n + ' du ' + fmtDay(r.d) : '');
   sheet(head(cap(fmtLong(d)), 'Ajouter') + '<ul class="menu">'
     + menuItem('new:muscu', icon('muscu', 'c-ok'), 'Séance de muscu', sub, fut)
+    + menuItem('new:abdos', icon('abdos', 'c-ok'), 'Séance d\'abdos', fut ? no : 'À part : ne compte pas dans ta semaine', fut)
     + menuItem('new:cardio', icon('cardio', 'c-ok'), 'Cardio', fut ? no : 'Distance, temps et allure', fut)
     + menuItem('statut', icon('absence', 'c-gold'), 'Absence', absSub())
     + menuItem('pesee', icon('pesee', 'c-gold'), 'Pesée', fut ? no : '', fut) + '</ul>', 'add');
@@ -4329,26 +4330,32 @@ function backCard() {
     + (hurt ? '<p>Seulement sans aucune douleur, au repos comme en mouvement. Si une douleur arrive ou revient : arrête, et consulte un professionnel de santé.</p>' : '')
     + (ill ? '<p>Si tu as eu de la fièvre et des courbatures : pas de sport intense pendant 8 jours (<a href="' + CCS_URL + '">Club des cardiologues du sport</a>). Douleur dans la poitrine ou essoufflement anormal à l\'effort : arrête et parles-en à ton médecin. Malaise : 15 ou 112.</p>' : '') + '</div>';
 }
+function abdosLine(e) {
+  const x = e.exos.find(y => CATALOG[y.ex] && CATALOG[y.ex].g !== 3);
+  if (x) return e.type === 'abdos' ? 'Avec « ' + CATALOG[x.ex].name + ' », elle compte dans ta semaine, comme une séance de muscu.' : '';
+  return e.type === 'abdos' || e.exos.length ? 'Que des abdos : elle va dans tes statistiques, sans compter dans ta semaine ni dans ta série.' : '';
+}
 function topHtml(e) {
   const others = data.seances.some(q => validSeance(q) && q.type === e.type && q.id !== edId() && (q.exos || []).length), fold = !e.id && doneSets() > 0 && !e.wide;
   const mus = '<button type="button" class="mline" data-act="edmap" aria-label="Muscles de la séance : ouvrir la carte"><b>Muscles</b><span id="edMapTxt">' + esc(musLine()) + '</span>' + icon('next', 'chev') + '</button>';
-  let h = '';
+  const al = abdosLine(e), abd = e.type === 'abdos';
+  let h = al ? '<p class="small abl">' + esc(al) + '</p>' : '';
   if (fold) {
-    h += '<button type="button" class="ftop" data-act="edtop" aria-expanded="' + !!e.open + '"><b>' + esc(e.nom || 'Séance ' + e.slot) + '</b><span>' + (e.refS ? 'repère : ' + fmtDay(e.refS.d) : 'sans repère') + '</span>' + icon('next', 'chev') + '</button>';
+    h += '<button type="button" class="ftop" data-act="edtop" aria-expanded="' + !!e.open + '"><b>' + esc(e.nom || (abd ? 'Séance d\'abdos' : 'Séance ' + e.slot)) + '</b><span>' + (e.refS ? 'repère : ' + fmtDay(e.refS.d) : 'sans repère') + '</span>' + icon('next', 'chev') + '</button>';
     if (!e.open) return h;
   }
   if (e.type === 'muscu') {
     h += '<label>Nom de la séance<input id="edNom" maxlength="40" autocomplete="off" placeholder="Séance ' + e.slot + '" value="' + esc(e.nom) + '"></label>';
     h += '<div class="chips" role="group" aria-label="Noms rapides">' + nomChoices().map(n => '<button type="button" data-act="nom" data-n="' + esc(n) + '" aria-pressed="' + (e.nom === n) + '">' + esc(n) + '</button>').join('') + '</div>';
   }
-  if (e.refS) h += '<div class="refbar"><span>Repère : <b>séance ' + e.refS.n + ' du ' + fmtDay(e.refS.d) + '</b>' + (e.refS.nom ? ' (' + esc(e.refS.nom) + ')' : '') + '</span><button class="link" type="button" data-act="refpick">Changer</button></div>';
-  else if (others) h += '<div class="refbar"><span>Pas de séance ' + e.slot + ' la semaine d\'avant.</span><button class="link" type="button" data-act="refpick">Reprendre une séance</button></div>';
+  if (e.refS) h += '<div class="refbar"><span>Repère : <b>séance ' + (abd ? 'd\'abdos' : e.refS.n) + ' du ' + fmtDay(e.refS.d) + '</b>' + (e.refS.nom ? ' (' + esc(e.refS.nom) + ')' : '') + '</span><button class="link" type="button" data-act="refpick">Changer</button></div>';
+  else if (others) h += '<div class="refbar"><span>Pas de séance ' + (abd ? 'd\'abdos' : e.slot) + ' la semaine d\'avant.</span><button class="link" type="button" data-act="refpick">Reprendre une séance</button></div>';
   return h + mus;
 }
 function renderEd() {
   const e = ed, body = $('#edBody'), top = body.scrollTop;
   $('#edSub').textContent = (e.type === 'cardio' ? 'Cardio' : TYPE_LABEL[e.type]) + ' · ' + fmtDay(e.d) + ' · S' + isoWeek(e.d);
-  $('#edTitle').textContent = e.type === 'cardio' ? 'Sortie de course' : 'Séance ' + e.slot;
+  $('#edTitle').textContent = e.type === 'cardio' ? 'Sortie de course' : e.type === 'abdos' ? 'Séance d\'abdos' : 'Séance ' + e.slot;
   e.back = backState();
   let h = backCard();
   if (e.type === 'cardio') {
