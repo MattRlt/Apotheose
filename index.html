@@ -128,6 +128,7 @@ a{color:var(--gold2)}
 .wsum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px;font-size:14px;color:var(--mute)}
 .wsum b{color:var(--ink);font-weight:600}
 .wsum .ok{color:var(--gold2)}
+.wsum .wn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .wsum .rg{flex-basis:100%;font-size:15px;color:var(--ink)}
 .wrow{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:8px 6px;border-top:1px solid var(--line);border-radius:6px;cursor:pointer}
 .wrow.sel{background:rgba(217,178,95,.07);box-shadow:inset 3px 0 0 var(--gold)}
@@ -1085,6 +1086,7 @@ img.ins{-webkit-user-select:none;user-select:none}
 <symbol id="i-muscu" viewBox="0 0 24 24"><path d="M3.5 9.5v5M6.5 7v10M17.5 7v10M20.5 9.5v5M6.5 12h11"/></symbol>
 <symbol id="i-cardio" viewBox="0 0 24 24"><path d="M2.5 12.5h4l2.2-5 3.6 10 2.4-6h6.8"/></symbol>
 <symbol id="i-abdos" viewBox="0 0 24 24"><rect x="7" y="3.5" width="10" height="17" rx="3"/><path d="M7 9.2h10M7 14.8h10M12 3.5v17"/></symbol>
+<symbol id="i-pdc" viewBox="0 0 24 24"><path d="M2.5 19h19M3.9 19v-2.4l11.3-6.2V19"/><circle cx="19.1" cy="7.2" r="2.1"/></symbol>
 <symbol id="i-malade" viewBox="0 0 24 24"><path d="M10 13.6V5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0z"/><path d="M12 9v7.5"/></symbol>
 <symbol id="i-blesse" viewBox="0 0 24 24"><g transform="rotate(-40 12 12)"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx=".6"/></g></symbol>
 <symbol id="i-vacances" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 0 1 17 0z"/><path d="M9.2 12C9.2 7.5 10.5 4.7 12 3.5c1.5 1.2 2.8 4 2.8 8.5M12 12v8.5M8.5 20.5h7"/></symbol>
@@ -1202,7 +1204,7 @@ img.ins{-webkit-user-select:none;user-select:none}
 </ul>
 <p data-chrono hidden><button type="button" class="btn2" data-act="biptry">Essayer</button></p>
 <p class="small" data-chrono hidden>Écran éteint, l'app s'arrête : ni vibration ni son. Tu peux garder l'écran allumé avec le réglage du dessus.</p>
-<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.22, 30 décembre 2026</span></p>
+<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.23, 30 décembre 2026</span></p>
 </section>
 
 <section class="view" id="v-stats" aria-label="Statistiques" hidden>
@@ -1386,6 +1388,8 @@ img.ins{-webkit-user-select:none;user-select:none}
 <h2>Planning</h2>
 <ul class="legend">
 <li><svg class="ic c-ok" aria-hidden="true"><use href="#i-muscu"/></svg>Vert : séance faite.</li>
+<li><svg class="ic c-ok" aria-hidden="true"><use href="#i-pdc"/></svg>Pompe : séance PDC, au poids du corps.</li>
+<li><svg class="ic c-ok" aria-hidden="true"><use href="#i-abdos"/></svg>Tablettes : des abdos, à part ou pendant une séance.</li>
 <li><svg class="ic c-malade" aria-hidden="true"><use href="#i-malade"/></svg>Terre cuite : malade, et les absences que tu comptes comme malade.</li>
 <li><svg class="ic c-blesse" aria-hidden="true"><use href="#i-blesse"/></svg>Porphyre : blessé ou douleur.</li>
 <li><svg class="ic c-pause" aria-hidden="true"><use href="#i-vacances"/></svg>Bleu : vacances, et les absences que tu comptes comme des vacances.</li>
@@ -1762,7 +1766,11 @@ const isAbs = id => { const c = CATALOG[id]; return !!c && (c.m.some(m => m === 
 const didEx = e => countSeries(e).length > 0 || !!(e && CATALOG[e.ex] && /^reps non not/.test(e.note || ''));
 const hasAbs = s => s.type === 'abdos' || s.type === 'muscu' && (s.exos || []).some(e => e && isAbs(e.ex) && didEx(e));
 const sKind = s => s.type === 'muscu' && s.pdc ? 'abdos' : s.type;
-function absIn(seances, a, b) { let n = 0, m = 0; for (const s of seances) if (validSeance(s) && s.d >= a && s.d <= b && hasAbs(s)) { n++; if (sKind(s) === 'muscu') m++; } return { n, m }; }
+function absIn(seances, a, b) {
+  let n = 0, m = 0, p = 0;
+  for (const s of seances) if (validSeance(s) && s.d >= a && s.d <= b) { if (s.type === 'muscu' && s.pdc) p++; if (hasAbs(s)) { n++; if (sKind(s) === 'muscu') m++; } }
+  return { n, m, p };
+}
 const validStatut = x => x && typeof x.type === 'string' && (!!STATUTS[x.type] || ABS_ID.test(x.type)) && isDay(x.d) && isDay(x.f) && x.f >= x.d;
 const validPesee = w => w && num(w.kg) && w.kg >= 35 && w.kg <= 200 && isDay(w.d);
 const validExo = x => !!(x && typeof x.name === 'string' && x.name.trim() && [0, 1, 2, 3].includes(x.g) && MODES[x.mode]
@@ -2095,6 +2103,7 @@ const stShort = t => { const i = stInfo(t), b = ABS_BASE[t]; return STATUT_SHORT
 const stIcon = (t, extra) => icon(stInfo(t).icon, 'c-' + stInfo(t).fam + (extra ? ' ' + extra : ''));
 const NOMS = ['Push', 'Dos-biceps', 'Jambes', 'Upper'];
 const sLabel = s => s.type === 'muscu' && s.pdc ? (hasAbs(s) ? 'Abdos + PDC' : 'PDC') : TYPE_LABEL[s.type];
+const sIc = s => s.type === 'muscu' && s.pdc ? 'pdc' : s.type;
 const absTxt = x => 'abdos' + (!x.m ? ' à part' : x.m === x.n ? ' en muscu' : ', dont ' + x.m + ' en muscu');
 function seanceTitle(s) {
   if (s.type === 'cardio') return 'Cardio' + (RUN_KINDS[s.kind] ? ' · ' + RUN_KINDS[s.kind] : '');
@@ -2921,7 +2930,7 @@ function cellHtml(d, out, now) {
   let ics = '', bands = '';
   if (day) {
     const stT = [...new Set(day.st.map(x => x.type))];
-    const sT = ['muscu', 'cardio', 'abdos'].filter(t => day.s.some(s => s.type === t || t === 'abdos' && hasAbs(s)));
+    const sT = ['muscu', 'pdc', 'cardio', 'abdos'].filter(t => day.s.some(s => sIc(s) === t || t === 'abdos' && hasAbs(s)));
     ics = stT.map(t => stIcon(t)).concat(sT.map(t => icon(t, 'c-ok'))).slice(0, 3).join('');
     bands = [...new Set(day.st.map(x => stInfo(x.type).fam))].map(f => '<i class="b-' + f + '"></i>').join('') + (day.s.length ? '<i class="b-ok"></i>' : '');
     for (const t of stT) parts.push(stInfo(t).label);
@@ -2941,6 +2950,7 @@ function weekRange(wk) {
   return wk.slice(0, 7) === e.slice(0, 7) ? Number(wk.slice(8)) + ' – ' + fmtDM(e) : fmtDM(wk) + ' – ' + fmtDM(e);
 }
 const byText = (wk, kind) => { const w = calc.wst[wk]; return w ? w.by.filter(t => (stInfo(t).rule === 'pause') === (kind === 'low')).map(t => stInfo(t).label).join(', ') : ''; };
+const wn = (ic, n, t) => '<span class="wn">' + icon(ic, 'c-ok') + '<span><b>' + n + '</b> ' + t + '</span></span>';
 const weekOf = wk => calc.weeks[wk] || { m: 0, a: 0, c: 0, ok: false, q: calc.wst[wk] && calc.wst[wk].low ? 2 : 4, pre: wk < calc.s0 };
 function toValidate(w, wk) {
   if (calc.wst[wk] && calc.wst[wk].freeze) return 'Semaine gelée (' + esc(byText(wk, 'freeze').toLowerCase()) + ') : rien à rattraper, ta série ne casse pas';
@@ -2966,7 +2976,7 @@ function renderCal(dir) {
   } else {
     const wk = weekKey(anchor), w = weekOf(wk), ab = absIn(data.seances, wk, addDays(wk, 6));
     $('#calTitle').textContent = 'Semaine ' + isoWeek(wk);
-    h = '<div class="wsum"><span class="rg">' + weekRange(wk) + '</span>' + icon('muscu', 'c-ok') + '<span><b>' + w.m + '</b> muscu</span>' + icon('cardio', 'c-ok') + '<span><b>' + w.c + '</b> cardio</span>' + (ab.n ? icon('abdos', 'c-ok') + '<span><b>' + ab.n + '</b> ' + absTxt(ab) + '</span>' : '');
+    h = '<div class="wsum"><span class="rg">' + weekRange(wk) + '</span>' + wn('muscu', w.m - ab.p, 'muscu') + (ab.p ? wn('pdc', ab.p, 'PDC') : '') + wn('cardio', w.c, 'cardio') + (ab.n ? wn('abdos', ab.n, absTxt(ab)) : '');
     if (w.ok) h += '<span class="ok">' + diaHtml(wk) + ' Semaine validée</span>';
     else if (w.pre) h += '<span>Avant la saison : tes séances comptent pour tes records et ton grade' + (wk === weekKey(now) ? '. La saison démarre le ' + fmtD(calc.s0) + '.' : '') + '</span>';
     else if (wk === weekKey(now)) h += '<span>' + toValidate(w, wk) + '</span>';
@@ -3007,7 +3017,7 @@ function renderCounts() {
     if (isRest(d, day)) rest++;
   }
   for (let wk = weekKey(first); wk <= last; wk = addDays(wk, 7)) { const th = addDays(wk, 3); if (th >= first && th <= last && calc.weeks[wk] && calc.weeks[wk].ok) wv++; }
-  const out = [chip('muscu', 'c-ok', c.muscu, 'muscu'), chip('cardio', 'c-ok', c.cardio, 'cardio'), ...(ab.n ? [chip('abdos', 'c-ok', ab.n, absTxt(ab))] : []),
+  const out = [chip('muscu', 'c-ok', c.muscu - ab.p, 'muscu'), ...(ab.p ? [chip('pdc', 'c-ok', ab.p, 'PDC')] : []), chip('cardio', 'c-ok', c.cardio, 'cardio'), ...(ab.n ? [chip('abdos', 'c-ok', ab.n, absTxt(ab))] : []),
     ...(last < calc.s0 ? [] : ['<span><i class="dia on" aria-hidden="true"></i><b>' + wv + '</b> sem. validée' + (wv > 1 ? 's' : '') + '</span>'])];
   for (const t of stOrder(st)) out.push(chipSt(t, st[t]));
   if (rest) out.push(chip('repos', 'c-rest', rest, 'j repos'));
@@ -3026,7 +3036,7 @@ function dayItems(d, compact) {
       seen.add(x.id);
       li.push(item('st:' + x.id, stIcon(x.type), stInfo(x.type).label, (x.d === x.f ? '' : 'Du ' + fmtDM(x.d) + ' au ' + fmtDM(x.f)) + (x.note ? (x.d === x.f ? '' : ' · ') + x.note : '')));
     }
-    for (const s of day.s) li.push(item('s:' + s.id, icon(s.type, 'c-ok'), seanceTitle(s), seanceSummary(s)));
+    for (const s of day.s) li.push(item('s:' + s.id, icon(sIc(s), 'c-ok'), seanceTitle(s), seanceSummary(s)));
     for (const w of day.w) li.push(item('w:' + w.id, icon('pesee', 'c-gold'), 'Pesée · ' + nf1.format(w.kg) + ' kg', ''));
   }
   if (li.length) return '<ul class="items">' + li.join('') + '</ul>';
@@ -3512,7 +3522,7 @@ function renderStats() {
   const i0 = v => nf0.format(v);
   const eff = N => N.muscu + N.cardio, runs = data.seances.filter(s => validSeance(s) && s.type === 'cardio' && s.d >= P.a && s.d <= P.b), timed = runs.filter(s => num(s.sec)).length, nokm = runs.filter(s => !num(s.km)).length;
   const ab = absIn(data.seances, P.a, P.b);
-  let h = tile('Séances', i0(eff(S.n)), S.n.muscu + ' muscu · ' + S.n.cardio + ' cardio' + (ab.n ? '<br>' + ab.n + ' ' + absTxt(ab) : ''), g(eff(S.n), Q && eff(Q.n), i0));
+  let h = tile('Séances', i0(eff(S.n)), S.n.muscu - ab.p + ' muscu · ' + (ab.p ? ab.p + ' PDC · ' : '') + S.n.cardio + ' cardio' + (ab.n ? '<br>' + ab.n + ' ' + absTxt(ab) : ''), g(eff(S.n), Q && eff(Q.n), i0));
   h += tile('Séries', i0(S.sets), i0(S.reps) + ' reps' + (S.restN ? ' · repos moy. ' + fmtT(S.restSum / S.restN) : ''), g(S.sets, Q && Q.sets, i0));
   h += tile('Tonnage', fmtTon(S.ton), S.tonMach > 0 ? 'dont ' + fmtTon(S.tonMach) + ' sur machines et poulies' : 'kilos soulevés', g(S.ton, Q && Q.ton, fmtTon));
   h += tile('Course', nf1.format(S.km) + ' km', S.runs ? plural(S.runs, 'sortie') + (nokm ? ', dont ' + nokm + ' sans distance' : '') + (S.runSec ? ' · ' + fmtDur(S.runSec) + (timed < S.runs ? ' sur ' + timed + ' chronométrée' + (timed > 1 ? 's' : '') : '') : '') : 'aucune sortie', g(S.km, Q && Q.km, v => nf1.format(v) + ' km'));
@@ -3826,7 +3836,7 @@ function openAdd(d) {
   const sub = fut ? no : 'Séance ' + n + ' de la semaine' + (r ? ' · reprend la séance ' + n + ' du ' + fmtDay(r.d) : '');
   sheet(head(cap(fmtLong(d)), 'Ajouter') + '<ul class="menu">'
     + menuItem('new:muscu', icon('muscu', 'c-ok'), 'Séance de muscu', sub, fut)
-    + menuItem('new:abdos', icon('abdos', 'c-ok'), 'Séance PDC', fut ? no : 'Abdos et poids du corps', fut)
+    + menuItem('new:abdos', icon('pdc', 'c-ok'), 'Séance PDC', fut ? no : 'Abdos et poids du corps', fut)
     + menuItem('new:cardio', icon('cardio', 'c-ok'), 'Cardio', fut ? no : 'Distance, temps et allure', fut)
     + menuItem('statut', icon('absence', 'c-gold'), 'Absence', absSub())
     + menuItem('pesee', icon('pesee', 'c-gold'), 'Pesée', fut ? no : '', fut) + '</ul>', 'add');
