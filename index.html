@@ -1202,7 +1202,7 @@ img.ins{-webkit-user-select:none;user-select:none}
 </ul>
 <p data-chrono hidden><button type="button" class="btn2" data-act="biptry">Essayer</button></p>
 <p class="small" data-chrono hidden>Écran éteint, l'app s'arrête : ni vibration ni son. Tu peux garder l'écran allumé avec le réglage du dessus.</p>
-<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.21, 30 décembre 2026</span></p>
+<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.22, 30 décembre 2026</span></p>
 </section>
 
 <section class="view" id="v-stats" aria-label="Statistiques" hidden>
@@ -1352,7 +1352,7 @@ img.ins{-webkit-user-select:none;user-select:none}
 <h2>Placer une série sur un barème</h2>
 <p>Les barèmes donnent une charge sur 1 répétition. Pour y placer une série de 2 à 10 répétitions, l'app utilise la formule d'Epley : charge × (1 + reps ÷ 30), seulement de 1 à 10 répétitions : une étude conclut qu'il ne faut pas dépasser 10 répétitions dans ce type de formule linéaire (<a href="https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf">Reynolds, Gordon et Robergs, 2006</a>). Haltères : charge d'un haltère. Exercices lestés : la formule s'applique à <span data-bar="ref">77,5 kg</span> plus le lest, puis on retire les <span data-bar="ref">77,5 kg</span> : un poids de référence, le même pour tout le monde. C'est un choix de l'app. Ton maximum estimé n'est jamais affiché : l'app ne montre que tes vraies séries, pour ne pas faire croire à une charge que tu n'as pas soulevée. La fiche d'un exercice donne les charges de chaque rang pour le nombre de reps que tu choisis, de 1 à 10. Dips et tractions : avec ou sans lest, un rang demande le même niveau, en reps ou en lest.</p>
 <h2>Assiduité</h2>
-<p>Une semaine est validée dès 4 séances, muscu et course mélangées comme tu veux. Une séance d'abdos seule est notée et compte dans tes statistiques, pas dans les 4. Une absence change la règle selon ce que tu as choisi pour elle dans les Paramètres. Comme des vacances : 2 séances suffisent ; en dessous, la série casse. Comme malade : une semaine sous le quota n'est pas validée, mais elle gèle ta série sans la casser. Juste notée : rien ne change. Au départ, Malade et Blessé ou douleur comptent comme malade, Vacances comme des vacances ; tu peux en ajouter, comme Déplacement, en choisissant leur règle. Le ski compte comme des vacances : choisis Vacances et écris « ski » en note (le ski n'est pas une séance). Pas de décharge : tes vacances en tiennent lieu. Ta série compte les semaines validées d'affilée depuis la semaine 1 de 2027 (lundi 4 janvier) ; avant, seuls tes records comptent. L'assiduité ne donne et ne bloque aucun grade.</p>
+<p>Une semaine est validée dès 4 séances, muscu et course mélangées comme tu veux. Une séance qui n'a que des abdos est notée et compte dans tes statistiques, pas dans les 4 ; avec un autre exercice, même des pompes, elle compte. Ton nombre d'abdos additionne toutes les séances où tu en fais : à part, avec du poids du corps ou pendant ta muscu. Une absence change la règle selon ce que tu as choisi pour elle dans les Paramètres. Comme des vacances : 2 séances suffisent ; en dessous, la série casse. Comme malade : une semaine sous le quota n'est pas validée, mais elle gèle ta série sans la casser. Juste notée : rien ne change. Au départ, Malade et Blessé ou douleur comptent comme malade, Vacances comme des vacances ; tu peux en ajouter, comme Déplacement, en choisissant leur règle. Le ski compte comme des vacances : choisis Vacances et écris « ski » en note (le ski n'est pas une séance). Pas de décharge : tes vacances en tiennent lieu. Ta série compte les semaines validées d'affilée depuis la semaine 1 de 2027 (lundi 4 janvier) ; avant, seuls tes records comptent. L'assiduité ne donne et ne bloque aucun grade.</p>
 <h2>Statistiques</h2>
 <ul>
 <li>Séries : les séries de travail, « jusqu'à l'échec » et « max de répétitions » comprises. Touche le numéro d'une série pour choisir son type. Une dégressive (D) prolonge la série du dessus, sans repos : son tonnage et ses répétitions comptent, mais pas comme une série à part, ni pour les records et les rangs.</li>
@@ -1616,10 +1616,11 @@ const EX_CLASSES = [['Pectoraux', ['pecs']], ['Épaules', ['delt_av', 'delt_cote
   ['Quadriceps', ['quadriceps']], ['Ischio-jambiers', ['ischios']], ['Fessiers et adducteurs', ['fessiers', 'adducteurs']], ['Mollets', ['mollets']], ['Lombaires', ['lombaires']], ['Abdos et gainage', ['abdos', 'obliques']]];
 const EX_REST = 'Corps entier et autres';
 const classOf = id => { const m = CATALOG[id].m[0], c = m && EX_CLASSES.find(x => x[1].includes(m)); return c ? c[0] : EX_REST; };
-function exLists(q, first) {
+const EX_ABS = 'Abdos et gainage', EX_PDC = 'Poids du corps';
+function exLists(q, pdc) {
   const w = q ? q.split(/\s+/).filter(Boolean) : [], plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const T = EX_CLASSES.map(x => x[0]).concat(EX_REST), order = first ? [first].concat(T.filter(t => t !== first)) : T, by = {};
-  for (const id of Object.keys(CATALOG)) { const c = CATALOG[id]; if (w.length) { const n = plain(c.name + ' ' + (c.alias || '')); if (!w.every(x => n.includes(x))) continue; } const k = classOf(id); (by[k] = by[k] || []).push(id); }
+  const T = EX_CLASSES.map(x => x[0]).concat(EX_REST), order = pdc ? [EX_ABS, EX_PDC].concat(T.filter(t => t !== EX_ABS)) : T, by = {};
+  for (const id of Object.keys(CATALOG)) { const c = CATALOG[id]; if (w.length) { const n = plain(c.name + ' ' + (c.alias || '')); if (!w.every(x => n.includes(x))) continue; } const k = pdc && c.mode === 'pdc' && classOf(id) !== EX_ABS ? EX_PDC : classOf(id); (by[k] = by[k] || []).push(id); }
   return order.filter(t => by[t]).map(t => [t, by[t]]);
 }
 const SEC_SRC = { couche_barre: ['delt_av', 'triceps'], presse_conv: ['delt_av', 'triceps'], militaire_halt: ['triceps'], militaire_machine: ['triceps'],
@@ -1757,6 +1758,11 @@ function cleanSeries(e) {
 }
 const workSeries = e => cleanSeries(e).filter(x => !x.w);
 const countSeries = e => cleanSeries(e).filter((x, k) => !x.w && !(x.t === 'd' && k > 0));
+const isAbs = id => { const c = CATALOG[id]; return !!c && (c.m.some(m => m === 'abdos' || m === 'obliques') || !!c.custom && c.g === 3); };
+const didEx = e => countSeries(e).length > 0 || !!(e && CATALOG[e.ex] && /^reps non not/.test(e.note || ''));
+const hasAbs = s => s.type === 'abdos' || s.type === 'muscu' && (s.exos || []).some(e => e && isAbs(e.ex) && didEx(e));
+const sKind = s => s.type === 'muscu' && s.pdc ? 'abdos' : s.type;
+function absIn(seances, a, b) { let n = 0, m = 0; for (const s of seances) if (validSeance(s) && s.d >= a && s.d <= b && hasAbs(s)) { n++; if (sKind(s) === 'muscu') m++; } return { n, m }; }
 const validStatut = x => x && typeof x.type === 'string' && (!!STATUTS[x.type] || ABS_ID.test(x.type)) && isDay(x.d) && isDay(x.f) && x.f >= x.d;
 const validPesee = w => w && num(w.kg) && w.kg >= 35 && w.kg <= 200 && isDay(w.d);
 const validExo = x => !!(x && typeof x.name === 'string' && x.name.trim() && [0, 1, 2, 3].includes(x.g) && MODES[x.mode]
@@ -1965,7 +1971,7 @@ function statsOf(data, a, b, now, weeks) {
     }
     muscleSets(s.exos, out.mus);
     const prim = new Set();
-    for (const e of s.exos || []) { const c = e && CATALOG[e.ex]; if (c && countSeries(e).length) for (const m of c.m) prim.add(m); }
+    for (const e of s.exos || []) { const c = e && CATALOG[e.ex]; if (c && didEx(e)) for (const m of c.m) prim.add(m); }
     for (const m of prim) if (out.mus[m]) out.mus[m].ses++;
   }
   for (const x of data.statuts || []) {
@@ -2088,9 +2094,11 @@ const STATUT_SHORT = { malade: 'malade', blesse: 'blessé', vacances: 'vacances'
 const stShort = t => { const i = stInfo(t), b = ABS_BASE[t]; return STATUT_SHORT[t] && (!b || i.label === b.label) ? STATUT_SHORT[t] : i.label.toLowerCase(); };
 const stIcon = (t, extra) => icon(stInfo(t).icon, 'c-' + stInfo(t).fam + (extra ? ' ' + extra : ''));
 const NOMS = ['Push', 'Dos-biceps', 'Jambes', 'Upper'];
+const sLabel = s => s.type === 'muscu' && s.pdc ? (hasAbs(s) ? 'Abdos + PDC' : 'PDC') : TYPE_LABEL[s.type];
+const absTxt = x => 'abdos' + (!x.m ? ' à part' : x.m === x.n ? ' en muscu' : ', dont ' + x.m + ' en muscu');
 function seanceTitle(s) {
   if (s.type === 'cardio') return 'Cardio' + (RUN_KINDS[s.kind] ? ' · ' + RUN_KINDS[s.kind] : '');
-  return TYPE_LABEL[s.type] + (s.nom ? ' · ' + s.nom : '');
+  return sLabel(s) + (s.nom ? ' · ' + s.nom : '');
 }
 function seanceSummary(s) {
   if (s.type === 'cardio') {
@@ -2104,7 +2112,7 @@ function seanceSummary(s) {
   if (!ex.length) return 'Sans détail';
   const n = ex.reduce((a, e) => a + cleanSeries(e).filter((q, k) => !(q.t === 'd' && k)).length, 0);
   const pain = ex.some(e => (Array.isArray(e.tg) && e.tg.includes('douleur')) || (Array.isArray(e.series) && e.series.some(q => q && Array.isArray(q.tg) && q.tg.includes('douleur'))));
-  return ex.length + ' exercice' + (ex.length > 1 ? 's' : '') + ' · ' + n + ' série' + (n > 1 ? 's' : '') + (pain ? ' · douleur notée' : '');
+  return ex.length + ' exercice' + (ex.length > 1 ? 's' : '') + ' · ' + n + ' série' + (n > 1 ? 's' : '') + (sKind(s) === 'muscu' && hasAbs(s) ? ' · avec abdos' : '') + (pain ? ' · douleur notée' : '');
 }
 function setText(mode, x) {
   if (mode === 'sec') return x.sec + ' s';
@@ -2838,7 +2846,7 @@ function ascShut() {
   if (ascHist) { ascHist = false; history.back(); }
   ascOn = false; document.body.style.overflow = fin || ed ? 'hidden' : ''; if (curView === 'rangs' && !fx) $('#ascGo').focus({ preventScroll: true }); mtLive(); }
 function ofWeek(type, wk, excludeId) {
-  return data.seances.filter(s => validSeance(s) && s.type === type && weekKey(s.d) === wk && s.id !== excludeId).sort(sortS);
+  return data.seances.filter(s => validSeance(s) && sKind(s) === type && weekKey(s.d) === wk && s.id !== excludeId).sort(sortS);
 }
 function slotOf(type, d, t, excludeId) {
   return ofWeek(type, weekKey(d), excludeId).filter(s => s.d < d || (s.d === d && (s.t || 0) < t)).length + 1;
@@ -2864,19 +2872,19 @@ function lastFor(ex, d, excludeId) {
 function lastNamed(nom, d, excludeId) {
   let best = null;
   for (const s of data.seances) {
-    if (!validSeance(s) || s.type !== 'muscu' || s.id === excludeId || s.d > d || s.nom !== nom || !(s.exos || []).length) continue;
+    if (!validSeance(s) || sKind(s) !== 'muscu' || s.id === excludeId || s.d > d || s.nom !== nom || !(s.exos || []).length) continue;
     if (!best || sortS(s, best) > 0) best = s;
   }
   return best;
 }
 function nomChoices() {
-  const seen = [], list = data.seances.filter(s => validSeance(s) && s.type === 'muscu' && s.nom).sort(sortS).reverse();
+  const seen = [], list = data.seances.filter(s => validSeance(s) && sKind(s) === 'muscu' && s.nom).sort(sortS).reverse();
   for (const s of list) { if (!seen.includes(s.nom)) seen.push(s.nom); if (seen.length >= 6) break; }
   for (const n of NOMS) if (!seen.includes(n) && seen.length < 6) seen.push(n);
   return seen;
 }
 function recentExos(type, d, excludeId, limit) {
-  const out = [], list = data.seances.filter(s => validSeance(s) && s.type === type && s.id !== excludeId && s.d <= d && Array.isArray(s.exos)).sort(sortS).reverse();
+  const out = [], list = data.seances.filter(s => validSeance(s) && sKind(s) === type && s.id !== excludeId && s.d <= d && Array.isArray(s.exos)).sort(sortS).reverse();
   for (const s of list) {
     for (const e of s.exos) if (e && CATALOG[e.ex] && !out.includes(e.ex)) out.push(e.ex);
     if (out.length >= limit) break;
@@ -2913,11 +2921,11 @@ function cellHtml(d, out, now) {
   let ics = '', bands = '';
   if (day) {
     const stT = [...new Set(day.st.map(x => x.type))];
-    const sT = ['muscu', 'cardio', 'abdos'].filter(t => day.s.some(s => s.type === t));
+    const sT = ['muscu', 'cardio', 'abdos'].filter(t => day.s.some(s => s.type === t || t === 'abdos' && hasAbs(s)));
     ics = stT.map(t => stIcon(t)).concat(sT.map(t => icon(t, 'c-ok'))).slice(0, 3).join('');
     bands = [...new Set(day.st.map(x => stInfo(x.type).fam))].map(f => '<i class="b-' + f + '"></i>').join('') + (day.s.length ? '<i class="b-ok"></i>' : '');
     for (const t of stT) parts.push(stInfo(t).label);
-    for (const s of day.s) parts.push(seanceTitle(s));
+    for (const s of day.s) parts.push(seanceTitle(s) + (sKind(s) === 'muscu' && hasAbs(s) ? ' avec abdos' : ''));
     if (day.w.length) parts.push('pesée');
   }
   if (!out && isRest(d, day)) { cls.push('off'); ics = icon('repos'); parts.push('repos'); }
@@ -2956,9 +2964,9 @@ function renderCal(dir) {
     }
     h += '</div>';
   } else {
-    const wk = weekKey(anchor), w = weekOf(wk);
+    const wk = weekKey(anchor), w = weekOf(wk), ab = absIn(data.seances, wk, addDays(wk, 6));
     $('#calTitle').textContent = 'Semaine ' + isoWeek(wk);
-    h = '<div class="wsum"><span class="rg">' + weekRange(wk) + '</span>' + icon('muscu', 'c-ok') + '<span><b>' + w.m + '</b> muscu</span>' + icon('cardio', 'c-ok') + '<span><b>' + w.c + '</b> cardio</span>' + (w.a ? icon('abdos', 'c-ok') + '<span><b>' + w.a + '</b> abdos seuls</span>' : '');
+    h = '<div class="wsum"><span class="rg">' + weekRange(wk) + '</span>' + icon('muscu', 'c-ok') + '<span><b>' + w.m + '</b> muscu</span>' + icon('cardio', 'c-ok') + '<span><b>' + w.c + '</b> cardio</span>' + (ab.n ? icon('abdos', 'c-ok') + '<span><b>' + ab.n + '</b> ' + absTxt(ab) + '</span>' : '');
     if (w.ok) h += '<span class="ok">' + diaHtml(wk) + ' Semaine validée</span>';
     else if (w.pre) h += '<span>Avant la saison : tes séances comptent pour tes records et ton grade' + (wk === weekKey(now) ? '. La saison démarre le ' + fmtD(calc.s0) + '.' : '') + '</span>';
     else if (wk === weekKey(now)) h += '<span>' + toValidate(w, wk) + '</span>';
@@ -2991,7 +2999,7 @@ function renderCounts() {
   const pre = today() < calc.s0, streak = pre ? '<span>Saison 1 : <b>' + fmtDM(calc.s0) + '</b></span>' : '<span><i class="dia on" aria-hidden="true"></i>Série : <b>' + calc.streak + '</b> sem.</span>';
   if (calMode !== 'mois') { $('#counts').innerHTML = streak; return; }
   const [first, last] = monthBounds(), now = today();
-  const c = { muscu: 0, cardio: 0, abdos: 0 }, st = {};
+  const c = { muscu: 0, cardio: 0, abdos: 0 }, ab = absIn(data.seances, first, last), st = {};
   let rest = 0, wv = 0;
   for (const d of eachDay(first, last)) {
     const day = days[d];
@@ -2999,7 +3007,7 @@ function renderCounts() {
     if (isRest(d, day)) rest++;
   }
   for (let wk = weekKey(first); wk <= last; wk = addDays(wk, 7)) { const th = addDays(wk, 3); if (th >= first && th <= last && calc.weeks[wk] && calc.weeks[wk].ok) wv++; }
-  const out = [chip('muscu', 'c-ok', c.muscu, 'muscu'), chip('cardio', 'c-ok', c.cardio, 'cardio'), ...(c.abdos ? [chip('abdos', 'c-ok', c.abdos, 'abdos seuls')] : []),
+  const out = [chip('muscu', 'c-ok', c.muscu, 'muscu'), chip('cardio', 'c-ok', c.cardio, 'cardio'), ...(ab.n ? [chip('abdos', 'c-ok', ab.n, absTxt(ab))] : []),
     ...(last < calc.s0 ? [] : ['<span><i class="dia on" aria-hidden="true"></i><b>' + wv + '</b> sem. validée' + (wv > 1 ? 's' : '') + '</span>'])];
   for (const t of stOrder(st)) out.push(chipSt(t, st[t]));
   if (rest) out.push(chip('repos', 'c-rest', rest, 'j repos'));
@@ -3503,7 +3511,8 @@ function renderStats() {
   const g = (c, p, f) => Q ? gap(c, p, f) : '';
   const i0 = v => nf0.format(v);
   const eff = N => N.muscu + N.cardio, runs = data.seances.filter(s => validSeance(s) && s.type === 'cardio' && s.d >= P.a && s.d <= P.b), timed = runs.filter(s => num(s.sec)).length, nokm = runs.filter(s => !num(s.km)).length;
-  let h = tile('Séances', i0(eff(S.n)), S.n.muscu + ' muscu · ' + S.n.cardio + ' cardio' + (S.n.abdos ? ' · +\u00a0' + plural(S.n.abdos, 'séance') + ' d\'abdos seule' + (S.n.abdos > 1 ? 's' : '') : ''), g(eff(S.n), Q && eff(Q.n), i0));
+  const ab = absIn(data.seances, P.a, P.b);
+  let h = tile('Séances', i0(eff(S.n)), S.n.muscu + ' muscu · ' + S.n.cardio + ' cardio' + (ab.n ? '<br>' + ab.n + ' ' + absTxt(ab) : ''), g(eff(S.n), Q && eff(Q.n), i0));
   h += tile('Séries', i0(S.sets), i0(S.reps) + ' reps' + (S.restN ? ' · repos moy. ' + fmtT(S.restSum / S.restN) : ''), g(S.sets, Q && Q.sets, i0));
   h += tile('Tonnage', fmtTon(S.ton), S.tonMach > 0 ? 'dont ' + fmtTon(S.tonMach) + ' sur machines et poulies' : 'kilos soulevés', g(S.ton, Q && Q.ton, fmtTon));
   h += tile('Course', nf1.format(S.km) + ' km', S.runs ? plural(S.runs, 'sortie') + (nokm ? ', dont ' + nokm + ' sans distance' : '') + (S.runSec ? ' · ' + fmtDur(S.runSec) + (timed < S.runs ? ' sur ' + timed + ' chronométrée' + (timed > 1 ? 's' : '') : '') : '') : 'aucune sortie', g(S.km, Q && Q.km, v => nf1.format(v) + ' km'));
@@ -3817,7 +3826,7 @@ function openAdd(d) {
   const sub = fut ? no : 'Séance ' + n + ' de la semaine' + (r ? ' · reprend la séance ' + n + ' du ' + fmtDay(r.d) : '');
   sheet(head(cap(fmtLong(d)), 'Ajouter') + '<ul class="menu">'
     + menuItem('new:muscu', icon('muscu', 'c-ok'), 'Séance de muscu', sub, fut)
-    + menuItem('new:abdos', icon('abdos', 'c-ok'), 'Séance d\'abdos', fut ? no : 'À part : ne compte pas dans ta semaine', fut)
+    + menuItem('new:abdos', icon('abdos', 'c-ok'), 'Séance PDC', fut ? no : 'Abdos et poids du corps', fut)
     + menuItem('new:cardio', icon('cardio', 'c-ok'), 'Cardio', fut ? no : 'Distance, temps et allure', fut)
     + menuItem('statut', icon('absence', 'c-gold'), 'Absence', absSub())
     + menuItem('pesee', icon('pesee', 'c-gold'), 'Pesée', fut ? no : '', fut) + '</ul>', 'add');
@@ -3940,7 +3949,7 @@ const blankSet = () => ({ kg: '', reps: '', sec: '', w: false, t: '', c: 0, tg: 
 const okT = t => SET_T[t] ? t : '', okC = c => Number.isInteger(c) && c > 0 ? Math.min(9, c) : 0, okTg = l => Array.isArray(l) ? l.filter(g => TAGS[g]) : [];
 const okS = v => typeof v === 'string' ? v : '';
 const toInput = x => ({ kg: num(x.kg) ? fmtNum(x.kg) : '', reps: Number.isInteger(x.reps) ? String(x.reps) : '', sec: num(x.sec) ? String(x.sec) : '', w: !!x.w, t: okT(x.t), c: okC(x.c), tg: okTg(x.tg), n: okS(x.n), done: true, more: unknown(x, SET_KEYS) });
-const SET_KEYS = ['kg', 'reps', 'sec', 'w', 't', 'c', 'tg', 'n'], EXO_KEYS = ['ex', 'series', 'lie', 'sup', 'repos', 'note', 'tg', 'mach'], SEA_KEYS = ['id', 'type', 'd', 't', 'nom', 'note', 'exos', 'kind', 'km', 'sec', 'tg', 'zone'];
+const SET_KEYS = ['kg', 'reps', 'sec', 'w', 't', 'c', 'tg', 'n'], EXO_KEYS = ['ex', 'series', 'lie', 'sup', 'repos', 'note', 'tg', 'mach'], SEA_KEYS = ['id', 'type', 'd', 't', 'nom', 'note', 'exos', 'kind', 'km', 'sec', 'tg', 'zone', 'pdc'];
 function unknown(o, keys) { const l = Object.keys(o).filter(k => !keys.includes(k)); return l.length ? Object.fromEntries(l.map(k => [k, o[k]])) : undefined; }
 const fromRefSets = ser => (ser.length ? ser : [{}]).map(x => Object.assign(blankSet(), { w: !!x.w, t: okT(x.t), c: okC(x.c) }));
 const chronoOn = () => prefs.chrono === true;
@@ -3960,16 +3969,16 @@ function exFromRef(e, d) {
   return { ex: e.ex, lie: !!e.lie, sup: e.sup === 'superset' ? 'superset' : 'biset', series: fromRefSets(ser), ref: { d, series: ser, repos: e.repos }, repos: 0, note: '', tg: [], mach: okS(e.mach) };
 }
 function useRef(r) {
-  ed.refS = { id: r.id, d: r.d, n: slotOf(r.type, r.d, r.t || 0, r.id), nom: r.nom || '' };
+  ed.refS = { id: r.id, d: r.d, n: slotOf(sKind(r), r.d, r.t || 0, r.id), nom: r.nom || '' };
   if (!ed.nomTouched) ed.nom = r.nom || '';
   ed.exos = (r.exos || []).filter(e => e && CATALOG[e.ex]).map(e => exFromRef(e, r.d));
 }
 function openSeance(type, d, s) {
   if (s) {
-    ed = { id: s.id, nid: s.id, type: s.type, d: s.d, t: num(s.t) ? s.t : Date.now(), nom: s.nom || '', nomTouched: true, note: s.note || '', kind: RUN_KINDS[s.kind] ? s.kind : 'ef',
+    ed = { id: s.id, nid: s.id, type: sKind(s), d: s.d, t: num(s.t) ? s.t : Date.now(), nom: s.nom || '', nomTouched: true, note: s.note || '', kind: RUN_KINDS[s.kind] ? s.kind : 'ef',
       km: num(s.km) ? fmtNum(s.km) : '', time: num(s.sec) ? fmtT(s.sec) : '', tg: okTg(s.tg), zone: ZONES[s.zone] ? s.zone : '', exos: [], refS: null };
-    ed.slot = slotOf(s.type, s.d, ed.t, s.id);
-    const r = s.type !== 'cardio' ? refSeance(s.type, s.d, ed.slot, s.id) : null;
+    ed.slot = slotOf(ed.type, s.d, ed.t, s.id);
+    const r = s.type !== 'cardio' ? refSeance(ed.type, s.d, ed.slot, s.id) : null;
     if (r) ed.refS = { id: r.id, d: r.d, n: ed.slot, nom: r.nom || '' };
     ed.keep = (s.exos || []).filter(e => e && e.ex && !CATALOG[e.ex]);
     ed.exos = (s.exos || []).filter(e => e && CATALOG[e.ex]).map(e => {
@@ -4078,7 +4087,7 @@ function paintKept() {
 }
 function draftText(dr) {
   const e = dr.ed, ex = (e.exos || []).filter(x => x && CATALOG[x.ex]), done = ex.reduce((a, x) => a + (x.series || []).filter(s => s && s.done).length, 0);
-  return cap(fmtDay(e.d)) + ' · ' + (e.type === 'cardio' ? 'Cardio' : TYPE_LABEL[e.type] + (e.nom ? ' ' + e.nom : '') + ' · ' + plural(ex.length, 'exercice') + (done ? ', ' + plural(done, 'série validée', 'séries validées') : ''));
+  return cap(fmtDay(e.d)) + ' · ' + (e.type === 'cardio' ? 'Cardio' : (e.type === 'abdos' ? 'PDC' : TYPE_LABEL[e.type]) + (e.nom ? ' ' + e.nom : '') + ' · ' + plural(ex.length, 'exercice') + (done ? ', ' + plural(done, 'série validée', 'séries validées') : ''));
 }
 function renderDraftBar() {
   const dr = curDraft(), bar = $('#draftBar');
@@ -4331,31 +4340,32 @@ function backCard() {
     + (ill ? '<p>Si tu as eu de la fièvre et des courbatures : pas de sport intense pendant 8 jours (<a href="' + CCS_URL + '">Club des cardiologues du sport</a>). Douleur dans la poitrine ou essoufflement anormal à l\'effort : arrête et parles-en à ton médecin. Malaise : 15 ou 112.</p>' : '') + '</div>';
 }
 function abdosLine(e) {
-  const x = e.exos.find(y => CATALOG[y.ex] && CATALOG[y.ex].g !== 3);
-  if (x) return e.type === 'abdos' ? 'Avec « ' + CATALOG[x.ex].name + ' », elle compte dans ta semaine, comme une séance de muscu.' : '';
-  return e.type === 'abdos' || e.exos.length ? 'Que des abdos : elle va dans tes statistiques, sans compter dans ta semaine ni dans ta série.' : '';
+  const l = e.exos.filter(y => CATALOG[y.ex]), ab = l.some(y => isAbs(y.ex));
+  if (l.length && l.every(y => isAbs(y.ex))) return 'Que des abdos : elle entre dans ton nombre d\'abdos, sans compter dans ta semaine ni dans ta série.';
+  if (e.type !== 'abdos') return '';
+  return !l.length ? 'Que des abdos, elle ne compte pas dans ta semaine. Avec un autre exercice, elle compte.' : ab ? 'Abdos + PDC : elle compte dans ta semaine et dans ton nombre d\'abdos.' : 'Elle compte dans ta semaine.';
 }
 function topHtml(e) {
-  const others = data.seances.some(q => validSeance(q) && q.type === e.type && q.id !== edId() && (q.exos || []).length), fold = !e.id && doneSets() > 0 && !e.wide;
+  const others = data.seances.some(q => validSeance(q) && sKind(q) === e.type && q.id !== edId() && (q.exos || []).length), fold = !e.id && doneSets() > 0 && !e.wide;
   const mus = '<button type="button" class="mline" data-act="edmap" aria-label="Muscles de la séance : ouvrir la carte"><b>Muscles</b><span id="edMapTxt">' + esc(musLine()) + '</span>' + icon('next', 'chev') + '</button>';
   const al = abdosLine(e), abd = e.type === 'abdos';
   let h = al ? '<p class="small abl">' + esc(al) + '</p>' : '';
   if (fold) {
-    h += '<button type="button" class="ftop" data-act="edtop" aria-expanded="' + !!e.open + '"><b>' + esc(e.nom || (abd ? 'Séance d\'abdos' : 'Séance ' + e.slot)) + '</b><span>' + (e.refS ? 'repère : ' + fmtDay(e.refS.d) : 'sans repère') + '</span>' + icon('next', 'chev') + '</button>';
+    h += '<button type="button" class="ftop" data-act="edtop" aria-expanded="' + !!e.open + '"><b>' + esc(e.nom || (abd ? 'Séance PDC' : 'Séance ' + e.slot)) + '</b><span>' + (e.refS ? 'repère : ' + fmtDay(e.refS.d) : 'sans repère') + '</span>' + icon('next', 'chev') + '</button>';
     if (!e.open) return h;
   }
   if (e.type === 'muscu') {
     h += '<label>Nom de la séance<input id="edNom" maxlength="40" autocomplete="off" placeholder="Séance ' + e.slot + '" value="' + esc(e.nom) + '"></label>';
     h += '<div class="chips" role="group" aria-label="Noms rapides">' + nomChoices().map(n => '<button type="button" data-act="nom" data-n="' + esc(n) + '" aria-pressed="' + (e.nom === n) + '">' + esc(n) + '</button>').join('') + '</div>';
   }
-  if (e.refS) h += '<div class="refbar"><span>Repère : <b>séance ' + (abd ? 'd\'abdos' : e.refS.n) + ' du ' + fmtDay(e.refS.d) + '</b>' + (e.refS.nom ? ' (' + esc(e.refS.nom) + ')' : '') + '</span><button class="link" type="button" data-act="refpick">Changer</button></div>';
-  else if (others) h += '<div class="refbar"><span>Pas de séance ' + (abd ? 'd\'abdos' : e.slot) + ' la semaine d\'avant.</span><button class="link" type="button" data-act="refpick">Reprendre une séance</button></div>';
+  if (e.refS) h += '<div class="refbar"><span>Repère : <b>séance ' + (abd ? 'PDC' : e.refS.n) + ' du ' + fmtDay(e.refS.d) + '</b>' + (e.refS.nom ? ' (' + esc(e.refS.nom) + ')' : '') + '</span><button class="link" type="button" data-act="refpick">Changer</button></div>';
+  else if (others) h += '<div class="refbar"><span>Pas de séance ' + (abd ? 'PDC' : e.slot) + ' la semaine d\'avant.</span><button class="link" type="button" data-act="refpick">Reprendre une séance</button></div>';
   return h + mus;
 }
 function renderEd() {
   const e = ed, body = $('#edBody'), top = body.scrollTop;
-  $('#edSub').textContent = (e.type === 'cardio' ? 'Cardio' : TYPE_LABEL[e.type]) + ' · ' + fmtDay(e.d) + ' · S' + isoWeek(e.d);
-  $('#edTitle').textContent = e.type === 'cardio' ? 'Sortie de course' : e.type === 'abdos' ? 'Séance d\'abdos' : 'Séance ' + e.slot;
+  $('#edSub').textContent = (e.type === 'abdos' ? EX_PDC : TYPE_LABEL[e.type]) + ' · ' + fmtDay(e.d) + ' · S' + isoWeek(e.d);
+  $('#edTitle').textContent = e.type === 'cardio' ? 'Sortie de course' : e.type === 'abdos' ? 'Séance PDC' : 'Séance ' + e.slot;
   e.back = backState();
   let h = backCard();
   if (e.type === 'cardio') {
@@ -4605,7 +4615,7 @@ function renderPick(q) {
     const rec = recentExos(ed.type, ed.d, edId(), 14).filter(id => !inUse.includes(id)).slice(0, 8);
     if (rec.length) h += '<div class="pick"><h3>Récents</h3>' + rec.map(pickRow).join('') + '</div>';
   }
-  for (const [t, items] of exLists(qn, ed && ed.type === 'abdos' ? 'Abdos et gainage' : '')) {
+  for (const [t, items] of exLists(qn, !!ed && ed.type === 'abdos')) {
     n += items.length;
     h += '<div class="pick"><h3>' + t + '</h3>' + items.map(pickRow).join('') + '</div>';
   }
@@ -4625,7 +4635,7 @@ function addExo(id) {
 }
 let nx = null;
 function openNewEx(name) {
-  nx = { id: newId(), name: cap((name || '').trim().slice(0, 40)), g: ed && ed.type === 'abdos' ? 3 : 0, mode: 'kg', m: '', s: [] };
+  nx = { id: newId(), name: cap((name || '').trim().slice(0, 40)), g: ed && ed.type === 'abdos' ? 3 : 0, mode: ed && ed.type === 'abdos' ? 'pdc' : 'kg', m: '', s: [] };
   renderNewEx();
 }
 function syncNewEx() {
@@ -4660,10 +4670,10 @@ async function saveNewEx() {
   toast(savedTxt('Exercice ' + name, 'Exercice créé : ' + name + '.', true));
 }
 function openRefPicker() {
-  const list = data.seances.filter(s => validSeance(s) && s.type === ed.type && s.id !== edId() && (s.exos || []).length).sort(sortS).reverse().slice(0, 24);
+  const list = data.seances.filter(s => validSeance(s) && sKind(s) === ed.type && s.id !== edId() && (s.exos || []).length).sort(sortS).reverse().slice(0, 24);
   let h = head('Reprendre une séance', hasInput() ? 'Tes saisies de cette séance seront remplacées' : '');
   h += '<div class="pick"><button type="button" data-act="refnone">Séance vide<small>Sans repère : tu ajoutes tes exercices un par un</small></button>' + (list.length ? list.map(s => {
-    const n = slotOf(s.type, s.d, s.t || 0, s.id);
+    const n = ed.type === 'abdos' ? 'PDC' : slotOf(sKind(s), s.d, s.t || 0, s.id);
     return '<button type="button" data-act="useref" data-id="' + esc(s.id) + '">S' + isoWeek(s.d) + ' · séance ' + n + (s.nom ? ' · ' + esc(s.nom) : '') + '<small>' + fmtDay(s.d) + ' · ' + esc(seanceSummary(s)) + '</small></button>';
   }).join('') : '<p class="small">Aucune séance détaillée pour l\'instant.</p>') + '</div>';
   sheet(h, 'ref');
@@ -4739,7 +4749,8 @@ function buildSeance() {
     }
     if (e.keep && e.keep.length) for (const k of e.keep) exos.push(k);
     if (exos.length) obj.exos = exos;
-    obj.type = exos.length && exos.every(x => CATALOG[x.ex] && CATALOG[x.ex].g === 3) ? 'abdos' : 'muscu';
+    obj.type = exos.length && exos.every(x => isAbs(x.ex)) ? 'abdos' : 'muscu';
+    if (e.type === 'abdos') obj.pdc = true;
     if (e.nom.trim()) obj.nom = e.nom.trim().slice(0, 40);
   }
   if (e.note.trim()) obj.note = e.note.trim().slice(0, 500);
@@ -5079,7 +5090,7 @@ function csvSeries() {
     for (const [k, q] of (ser.length ? ser : [{}]).entries()) {
       const w = !!q.w, d = !w && q.t === 'd' && k > 0, empty = !ser.length;
       if (!w && !d && !empty) n++;
-      rows.push([s.d, 'S' + isoWeek(s.d), s.type, s.nom || '', c.name, typeof e.mach === 'string' ? e.mach : '', empty ? '' : w ? 'É' : d ? 'D' : n,
+      rows.push([s.d, 'S' + isoWeek(s.d), s.type === 'muscu' && s.pdc ? 'pdc' : s.type, s.nom || '', c.name, typeof e.mach === 'string' ? e.mach : '', empty ? '' : w ? 'É' : d ? 'D' : n,
         empty ? '' : w ? 'échauffement' : d ? 'dégressive' : TYP[q.t] || 'normale', csvNum(q.kg), Number.isInteger(q.c) && q.c > 0 ? q.c : '',
         c.mode === 'halt' ? 'par haltère' : c.mode === 'lest' ? 'lest' : c.mode === 'kg' ? (c.uni ? 'par bras' : '') : c.mode === 'sec' ? '' : 'poids du corps',
         Number.isInteger(q.reps) ? q.reps : '', num(q.sec) ? q.sec : '', num(e.repos) && e.repos > 0 ? e.repos : '', tags(q.tg), typeof q.n === 'string' ? q.n : '',
@@ -5719,8 +5730,12 @@ const setsIn = (s, ex, mach) => (s && Array.isArray(s.exos) ? s.exos : []).filte
 function lastWith(ex, me, mach) {
   return data.seances.filter(q => validSeance(q) && q.id !== me.id && sortS(q, me) < 0 && setsIn(q, ex, mach).length).sort(sortS).pop() || null;
 }
+function absDone(obj, id, wk) {
+  const l = data.seances.filter(q => q.id !== id), a = obj.d.slice(0, 8) + '01', b = addDays(a, 31).slice(0, 8) + '01';
+  return { w: 1 + absIn(l, wk, addDays(wk, 6)).n, m: 1 + absIn(l, a, addDays(b, -1)).n };
+}
 function finFacts(e, obj, ch, id) {
-  const wk = weekKey(obj.d), A = ch.after, B = ch.before, w = A.weeks[wk] || { m: 0, c: 0, a: 0, q: 4, pre: wk < A.s0 }, z = A.wst[wk], F = { type: obj.type, d: obj.d, nom: obj.nom || '', id, ch, wk, n: weekCount(w), q: w.q || 4, ok: !!w.ok, pre: !!w.pre, abdos: obj.type === 'abdos',
+  const wk = weekKey(obj.d), A = ch.after, B = ch.before, w = A.weeks[wk] || { m: 0, c: 0, a: 0, q: 4, pre: wk < A.s0 }, z = A.wst[wk], F = { type: obj.type, d: obj.d, nom: obj.nom || '', id, ch, wk, n: weekCount(w), q: w.q || 4, ok: !!w.ok, pre: !!w.pre, abdos: obj.type === 'abdos', ab: hasAbs(obj) ? absDone(obj, id, wk) : null,
     g0: { idx: B.grade.idx, q: B.grade.q, R: B.grade.R }, g1: { idx: A.grade.idx, q: A.grade.q, R: A.grade.R }, rec: [], up: [], vs: [], sets: 0, reps: 0, ton: 0, pain: false, again: 0, quiet: 0, back: e.back || null, obj };
   F.newWeek = ch.added.some(l => l.k === 'week' && weekKey(l.d) === wk);
   F.streak = wk === weekKey(today()) ? A.streak : 0;
@@ -5777,7 +5792,7 @@ const finDia = F => Array.from({ length: F.q }, (_, i) => '<i class="dia' + (i <
 const plateHtml = (r, i, small) => '<div class="plate" style="--i:' + i + '"><span>' + esc(r.name) + '</span><b>' + esc(nbx(r.txt)) + '</b><small>' + esc(small) + '</small></div>';
 function finHtml(F, safe) {
   const o = F.obj, run = F.type === 'cardio', title = run ? 'Sortie terminée' : 'Séance terminée', ill = F.back && F.back.k === 'on';
-  let h = '<p class="fink">' + esc(run ? 'Cardio' + (RUN_KINDS[o.kind] ? ' · ' + RUN_KINDS[o.kind] : '') : F.nom || TYPE_LABEL[F.type]) + ' · ' + fmtDay(F.d) + '</p><h2 id="finTitle" tabindex="-1">' + title + '</h2>'
+  let h = '<p class="fink">' + esc(run ? 'Cardio' + (RUN_KINDS[o.kind] ? ' · ' + RUN_KINDS[o.kind] : '') : F.nom || sLabel(o)) + ' · ' + fmtDay(F.d) + '</p><h2 id="finTitle" tabindex="-1">' + title + '</h2>'
     + '<p class="fins' + (safe ? '' : ' warn') + '">' + (demo ? 'Exemple : rien n\'est enregistré.' : lastPut.sent ? 'Enregistrée.' : lastPut.safe ? 'Gardée sur ce téléphone : envoi dès que le réseau revient.' : 'Pas encore en ligne : laisse l\'app ouverte jusqu\'au retour du réseau.') + '</p>';
   if (run) h += '<div class="fin3"><div><b>' + nf2.format(o.km) + '</b><span>km</span></div><div><b>' + (o.sec ? fmtT(o.sec) : '–') + '</b><span>temps</span></div><div><b>' + (o.sec ? fmtT(o.sec / o.km) : '–') + '</b><span>par km</span></div></div>';
   else if (F.sets) h += '<div class="fin3"><div><b>' + F.sets + '</b><span>série' + (F.sets > 1 ? 's' : '') + '</span></div><div><b>' + nf0.format(F.reps) + '</b><span>répétitions</span></div><div><b>' + (F.ton ? fmtTon(F.ton) : '–') + '</b><span>tonnage</span></div></div>';
@@ -5802,6 +5817,7 @@ function finHtml(F, safe) {
     if (F.pre) h += '<p class="finp">' + plural(F.n, 'séance') + ' cette semaine. La saison 1 part le ' + fmtLong(calc.s0) + '. D\'ici là, tes séances comptent pour tes records et ton grade.</p>';
     else h += '<div class="finw">' + dia + '<p>' + (F.ok ? '<b>Semaine validée</b> : ' + plural(F.n, 'séance') + ' pour ' + F.q + ' demandées.' : F.gel ? '<b>Semaine gelée</b> (' + esc(F.gel) + ') : rien à rattraper, ta série ne casse pas.' : '<b>' + F.n + ' sur ' + F.q + '</b>' + (F.abdos ? ' : une séance d\'abdos seuls est notée, sans compter dans les ' + F.q + '.' : cur ? ' : encore ' + plural(F.q - F.n, 'séance') + ' avant dimanche soir.' : '.')) + '</p></div>';
   }
+  if (F.ab) h += '<h3>Tes abdos</h3><p class="finp"><b>' + F.ab.w + ' fois</b> dans la semaine, <b>' + F.ab.m + ' fois</b> dans le mois' + (F.abdos ? '' : ', cette séance comprise') + '.</p>';
   const d = F.g1.idx - F.g0.idx, moved = d !== 0 || Math.abs(F.g1.q - F.g0.q) > .004;
   if (moved && F.g1.R < 7) h += '<h3>Ton grade</h3><p class="finp"><b>' + gradeName(F.g1.idx) + '</b> · ' + (F.g1.R === F.g0.R ? Math.floor(F.g0.q * 100 + 1e-6) + ' % → ' : '') + Math.floor(F.g1.q * 100 + 1e-6) + ' % vers ' + RANKS[F.g1.R + 1] + (d > 0 ? '. Avant : ' + gradeName(F.g0.idx) + '.' : '') + '</p><div class="fing"><i class="was" style="width:' + (F.g1.R === F.g0.R ? F.g0.q : 0) * 100 + '%"></i><i class="now" style="--a:' + (F.g1.R === F.g0.R ? F.g0.q : 0) + ';--b:' + F.g1.q + '"></i></div>';
   return h;
