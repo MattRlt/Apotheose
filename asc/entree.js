@@ -4,7 +4,7 @@
 const A = window.Asc, $ = s => A.racine.querySelector(s), scene = A.scene, son = $('#son'), feuille = $('#feuille'), calme = Vue.calme, mode = () => scene.dataset.mode;
 const attend = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
 const icone = () => { const o = Son.oui; son.setAttribute('aria-pressed', o); son.setAttribute('aria-label', o ? 'Couper le son' : 'Mettre le son'); };
-const bruits = () => ['tonnerre1', 'tonnerre2', 'tonnerre3', 'divin', 'divine', 'explosion'].reduce((q, n) => q.then(() => Son.charge(n)), Promise.resolve());
+const bruits = () => (A.fem ? ['divine'] : ['tonnerre1', 'tonnerre2', 'tonnerre3', 'divin', 'divine', 'explosion']).reduce((q, n) => q.then(() => Son.charge(n)), Promise.resolve());
 son.addEventListener('click', () => {
   Son.met(!Son.oui); icone(); if (A.surSon) A.surSon(Son.oui); Cine.muet(!Son.oui); if (!Son.oui) return;
   const m = mode(), p = Math.min(7, Monde.place()); if (m === 'repos' || m === 'demo') Vue.ambiance(); if (m === 'monde') { Son.place(p, 1, .4); Son.prepare(Math.round(p)); }

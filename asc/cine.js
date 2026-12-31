@@ -1,7 +1,7 @@
 
 'use strict';
 (() => {
-const A = window.Asc, $ = s => A.racine.querySelector(s), scene = A.scene, { charge, Passage, PLAN } = window.Insignes, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const A = window.Asc, $ = s => A.racine.querySelector(s), scene = A.scene, { charge } = window.Insignes, Passage = A.Passage || window.Insignes.Passage, PLAN = A.plans || window.Insignes.PLAN, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const plan = n => PLAN[n] || PLAN.monde;
 const P = {
   humain: { ombre: '#5E7378', y: .57, t: .42, cote: 'haut', monde: 0, im: 'fosse', vers: 'Humain I', lieu: 'La Fosse, −10 935 m' },
@@ -13,8 +13,9 @@ const P = {
   titan: { ombre: '#A8683A', a: 17, b: 18, y: .36, t: .56, ya: .333, ta: .44, cote: 'haut', fin: 18, monde: 6, im: 'cratere', film: 'fosse', de: 'Demi-dieu III', vers: 'Titan I', lieu: 'Le Cratère, 8 849 m', mot: "Les chaînes ont cédé." },
   dieu: { a: 20, b: 21, y: .205, t: .52, cote: 'bas', fin: 19.5, monde: 7, im: 'assemblee', film: 'olympe', de: 'Titan III', vers: 'Dieu I', lieu: "L'Olympe", mot: "Ils t'attendaient.", suit: [[11.5, .235, .37], [12.2, .245, .36], [12.6, .272, .36], [12.9, .283, .355], [13.2, .277, .35], [13.5, .27, .34]], feu: [.5633, .5, .15] }
 }, ORDRE = ['', 'initie', 'guerrier', 'champion', 'heros', 'demidieu', 'titan', 'dieu'], NOMS = ['humain', ...ORDRE.slice(1)], PAL = ['I', 'II', 'III'],
-  nomG = g => ['Humain', 'Initié', 'Guerrier', 'Champion', 'Héros', 'Demi-dieu', 'Titan', 'Dieu'][Math.floor(g / 3)] + ' ' + PAL[g % 3];
-const COUPS = [1.68, 1.45, 1.26, 1.2, 1.17, 1.67, 1.25, 2.01], motif = r => A.app ? 'palier-' + NOMS[r] : 'palier', frappeA = r => A.app ? COUPS[r] : 1.2;
+  RG = A.rangs || ['Humain', 'Initié', 'Guerrier', 'Champion', 'Héros', 'Demi-dieu', 'Titan', 'Dieu'], nomG = g => RG[Math.floor(g / 3)] + ' ' + PAL[g % 3];
+if (A.cine) for (const k in A.cine) P[k] = A.cine[k];
+const COUPS = A.coups || [1.68, 1.45, 1.26, 1.2, 1.17, 1.67, 1.25, 2.01], motif = r => A.app ? 'palier-' + NOMS[r] : 'palier', frappeA = r => A.app ? COUPS[r] : 1.2;
 function sonne(r, impact, deja) { const e = frappeA(r) - impact + (deja || 0); Son.coup(motif(r), .9, Math.max(0, -e), 1, Math.max(0, e)); }
 const boite = $('#cine'), toile = $('#ct'), ctx = toile.getContext('2d'), titre = $('#cti'), choix = $('#cch'), faits = $('#cfa'), films = {}, vues = {}, paires = {}, garde = [];
 let vif = 0, id = 0, h = 0, av = 0, courant = null, Q = null, bref = 0, tb = 0, pas = null, gel = 0, o = {}, vibre = 0, saut = 0, net = Math.min(devicePixelRatio || 1, 2), lent = 0, vus = 0, avant = null;
@@ -38,7 +39,7 @@ function cadre(q, l0, h0) {
 const suis = t => { if (!pas || !pas.film) return; const s = Q && Q.suit, p = plan(courant), v = Math.max(0, Math.min(1, (t - p.eclat - .3) / 1.2)); pas.glisse(v * v * (3 - 2 * v)); if (!s || (pas.la0 && t < p.eclat + 1.5)) return; let y = pas.y0, x = pas.W / 2; if (t < p.impact && t > s[0][0] - 1) { let i = 0; while (i < s.length - 2 && t > s[i + 1][0]) i++; const [a, b] = [s[i], s[i + 1]], u = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))), m = j => a[j] + (b[j] - a[j]) * u; y = pas.haut + m(1) * pas.l; x += (m(2) - .5) * pas.l / 2; } pas.cx = x; pas.cy = y; };
 const dims = c => { toile.width = Math.round(c.W * c.d); toile.height = Math.round(c.H * c.d); };
 function ancien() { const q = Q; faits.className = ''; titre.style.cssText = ''; titre.innerHTML = `<p class="de">${q.de}</p>`; if (q.cote === 'bas') { const c = cadre(q); titre.style.cssText = `top:${Math.round(c.cya + c.Sa * (.5 + (q.sous || 0)))}px;bottom:auto`; } }
-function patiente(q, g) { enleve(); const c = cadre(q); avant = new Image(); avant.className = 'avant'; avant.alt = ''; avant.src = 'i/' + window.Insignes.nomDe(g) + (A.app ? '-m' : '') + '.webp'; avant.style.cssText = `width:${c.Sa}px;height:${c.Sa}px;left:${(c.W - c.Sa) / 2}px;top:${c.cya - c.Sa / 2}px`; boite.prepend(avant); }
+function patiente(q, g) { enleve(); const c = cadre(q); avant = new Image(); avant.className = 'avant'; avant.alt = ''; avant.src = window.Insignes.dossier() + window.Insignes.nomDe(g) + (A.app ? '-m' : '') + '.webp'; avant.style.cssText = `width:${c.Sa}px;height:${c.Sa}px;left:${(c.W - c.Sa) / 2}px;top:${c.cya - c.Sa / 2}px`; boite.prepend(avant); }
 function enleve() { if (avant) avant.remove(); avant = null; }
 async function monte(n) {
   const [X, B] = await vues[n], q = Q, ok = !calme && films[n].readyState >= 2;  if (!ok) delete q.ya; const c = cadre(q); dims(c);
@@ -47,6 +48,7 @@ async function monte(n) {
   return ok;
 }
 function peintMonde(p, q, f, l, { W, H, haut: Y }) {
+  if (A.peintMonde) { A.peintMonde(p, q, f, l, { W, H, haut: Y }, ctx); return; }
   const e0 = Math.max((W + 26) / f.width, (H + 26) / f.height), L = f.width * e0, h0 = f.height * e0, X = (W - L) / 2, I = p.p.impact, [ux, uy, us] = q.feu || [.5, .739, 0], fx = X + ux * L, fy = Y + uy * h0; p.img = f;
   p.decorClair = t => {
     const ti = t - I, z = 1 + .055 * Math.min(1, t / 7) + .03 * Math.exp(-Math.abs(ti) * 3), x = X + .5 * L * (1 - z), y = Y + .739 * h0 * (1 - z), px = x + ux * L * z, py = y + uy * h0 * z, v = .88 + .12 * Math.sin(t * 9.1) * Math.sin(t * 5.3 + 1), m = t < I ? (t / I) ** 2 : 0, k = ti > 0 ? Math.exp(-ti * 1.5) : m; ctx.globalAlpha = 1; ctx.drawImage(f, x, y, L * z, h0 * z);

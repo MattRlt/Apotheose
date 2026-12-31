@@ -3,19 +3,20 @@
 (() => {
 const A = window.Asc, $ = s => A.racine.querySelector(s), scene = A.scene, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lerp = (a, b, t) => a + (b - a) * t, borne = (x, a, b) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { const t = borne((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mod = (a, b) => (a % b + b) % b;
-const D = A.plan, L0 = D.L, H0 = D.H, NUES = D.nues, R = D.rangs, C = A.trace, chemin = C.at;
+const FM = !!A.fem, LU = FM ? [] : A.plan.couches, D = A.plan, L0 = D.L, H0 = D.H, NUES = D.nues, R = D.rangs, C = A.trace, chemin = C.at;
 let CAMP = A.camp, YCAMP = 0;
 const yCamp = v => { const i = Math.min(7, Math.floor(v + .002)); return i >= 7 || v - i < .004 ? R[i][6] : Math.round(borne(chemin(v)[1] - 421, R[i + 1][6] + 60, R[i][6] - 60)); };
 const vue = $('#vue'), def = $('#defile'), toile = $('#toile'), air = $('#air'), c = air.getContext('2d'), camps = $('#camps'), cap = $('#cap'), pied = $('#pied'), ech = $('#ech'), aide = $('#aide'), revient = $('#revient'), altM = $('#m'), altG = $('#g');
 const pc = (v, t) => (v / t * 100).toFixed(4) + '%';
-toile.innerHTML = '<div id="fond">' + D.tuiles.map(([n, y, h]) => `<img id="${n}" data-src="${A.base}g/${n}.webp" alt="" decoding="async" style="top:${pc(y, H0)};height:calc(${pc(h, H0)} + 1px)">`).join('') + D.couches.map(([n, x, y, w, h]) => `<img class="lu" id="${n}" data-src="${A.base}g/${n}.webp" alt="" decoding="async" style="left:${pc(x, L0)};top:${pc(y, H0)};width:${pc(w, L0)};height:${pc(h, H0)}">`).join('') + '</div>'
+toile.innerHTML = '<div id="fond">' + D.tuiles.map(([n, y, h]) => `<img id="${n}" data-src="${A.base}g/${n}.webp" alt="" decoding="async" style="top:${pc(y, H0)};height:calc(${pc(h, H0)} + 1px)">`).join('') + LU.map(([n, x, y, w, h]) => `<img class="lu" id="${n}" data-src="${A.base}g/${n}.webp" alt="" decoding="async" style="left:${pc(x, L0)};top:${pc(y, H0)};width:${pc(w, L0)};height:${pc(h, H0)}">`).join('') + '</div>'
   + NUES.map(([n, y, w, d, p], i) => `<div class="nu" style="top:${pc(y, H0)};width:${w}%;left:${(100 - w) / 2}%;--p:${p}%"><img data-src="${A.base}g/${n}.webp" alt="" decoding="async" style="animation-duration:${d}s;animation-delay:-${7 + 11 * i}s"></div>`).join('')
   + '<svg id="route" viewBox="0 0 ' + L0 + ' ' + H0 + '" preserveAspectRatio="none" aria-hidden="true"><path class="r1"/><path class="r2"/><path class="r3"/></svg><canvas id="flm" aria-hidden="true"></canvas>';
-camps.innerHTML = R.map((r, i) => `<button class="et" data-monde="${i}" style="--c:${r[3]}" aria-label="${r[0]}, ${r[1]}, ${r[2]}. Ouvrir ce monde"><img src="${A.base}a/i-${r[8]}.webp" alt="" width="44" height="44"><span><b>${r[0]}</b><i>${r[1]}</i></span></button>`).join('') + '<button class="moi" id="moi"><b>Ton camp</b><span></span></button>';
+const encre = i => FM ? A.mondes[i].c : R[i][3];
+camps.innerHTML = R.map((r, i) => `<button class="et" data-monde="${i}" style="--c:${encre(i)}" aria-label="${r[0]}, ${r[1]}, ${r[2]}. Ouvrir ce monde"><img src="${A.rond(r[8])}" alt="" width="44" height="44"><span><b>${r[0]}</b><i>${r[1]}</i></span></button>`).join('') + '<button class="moi" id="moi"><b>Ton camp</b><span></span></button>';
 ech.innerHTML = '<i></i><s></s><u></u>' + R.map((r, i) => `<button data-etage="${i}" style="top:${(100 - i / 7 * 100).toFixed(2)}%" aria-label="Aller à : ${r[0]}, ${r[1]}"></button>`).join('');
 toile.append(camps);
 const et = [...camps.querySelectorAll('.et')], moi = $('#moi'), curs = ech.querySelector('u'), flm = $('#flm'), fc = flm.getContext('2d'), lum = {};
-D.couches.forEach(([n, , y, , h]) => { lum[n] = { e: $('#' + n), a: y, b: y + h, o: -1, v: 1 }; });
+LU.forEach(([n, , y, , h]) => { lum[n] = { e: $('#' + n), a: y, b: y + h, o: -1, v: 1 }; });
 const entre2 = (N, a, b, v) => { let i = 0; while (i < N.length - 2 && (N[i + 1][a] - v) * (N[1][a] - N[0][a]) < 0) i++; const A = N[i], B = N[i + 1]; return lerp(A[b], B[b], borne((v - A[a]) / (B[a] - A[a]), 0, 1)); };
 const YE = R.map((r, i) => [chemin(i)[1], i]), surChemin = y => entre2(YE, 0, 1, y);
 let VUES = []; const place = y => entre2(VUES, 0, 1, y), hauteur = p => entre2(VUES, 1, 0, p);
@@ -43,18 +44,27 @@ function pose(v, libre) {
 const repos = () => ({ x: 585, y: YCAMP, s: 1 }), melange = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), s: Math.exp(lerp(Math.log(a.s), Math.log(b.s), t)) });
 const cadre = i => ({ x: lerp(585, chemin(i)[0], .55), y: R[i][6], s: R[i][7] });
 function suit(p) { const i = Math.min(6, Math.floor(p)), f = p - i, v = melange(cadre(i), cadre(i + 1), f); v.s *= 1 - .14 * Math.sin(Math.PI * f); return v; }
-let divO = 0, gloO = 0, onde = -9, choc = -9, proch = 5, frap = -9, frapK = 1, qui = 'l-ecl', coups = 0;
+let divO = 0, gloO = 0, onde = -9, choc = -9, proch = FM ? 1e12 : 5, frap = -9, frapK = 1, qui = 'l-ecl', coups = 0;
 const pose1 = (n, o) => { const l = lum[n]; if (!l) return; const on = o > .004 && l.a * tr.k + tr.y < H + 40 && l.b * tr.k + tr.y > -40; if (on !== l.v) { l.v = on; l.e.style.display = on ? '' : 'none'; } if (on && Math.abs(o - l.o) > .004) { l.o = o; l.e.style.opacity = o.toFixed(3); } };
 function lumieres(t) {
   Peintre.lueurs(t, pose1);
   const o = frapK * Peintre.eclair(t - frap); pose1('l-ecl', qui === 'l-ecl' ? o : 0); pose1('l-ecl2', qui === 'l-ecl2' ? o : 0);
   pose1('l-gloire', Math.min(1, .13 + .07 * Math.sin(t * .7) + gloO)); pose1('l-divin', divO);
 }
-function frappe(t, k, son) { frap = t; frapK = k || 1; qui = qui === 'l-ecl' ? 'l-ecl2' : 'l-ecl'; proch = t + 6.5 + 6 * Math.random(); if (son && window.Son) Son.coup('tonnerre' + (1 + coups++ % 3), son, .18, .92 + .16 * Math.random()); }
-const { X, Y, vu, pt, meteo, orage, oiseaux } = Peintre(c, tr), { V1, V4, V5, tire, flamme: flammeA } = Peintre;
-const rayons = (n, g) => { const e = document.createElement('canvas'); e.width = e.height = 512; const q = e.getContext('2d'); q.translate(256, 256); for (const [a, b, d] of tire(n, g)) { const u = a * 6.283, l = .012 + .05 * b * b, r = 150 + 106 * d, f = q.createRadialGradient(0, 0, 60, 0, 0, r); f.addColorStop(0, 'rgba(255,214,130,0)'); f.addColorStop(.30, 'rgba(255,202,110,.13)'); f.addColorStop(1, 'rgba(255,176,70,0)'); q.fillStyle = f; q.beginPath(); q.moveTo(0, 0); q.lineTo(r * Math.cos(u - l), r * Math.sin(u - l)); q.lineTo(r * Math.cos(u + l), r * Math.sin(u + l)); q.fill(); } return e; };
-let RA = null; const SX = 585, SY = 590;
+function frappe(t, k, son) { if (FM) return;  frap = t; frapK = k || 1; qui = qui === 'l-ecl' ? 'l-ecl2' : 'l-ecl'; proch = t + 6.5 + 6 * Math.random(); if (son && window.Son) Son.coup('tonnerre' + (1 + coups++ % 3), son, .18, .92 + .16 * Math.random()); }
+const { X, Y, vu, pt, pose: posee, meteo, orage, oiseaux } = Peintre(c, tr), { V1, V4, V5, VB, VR, VJ, PETALES, tire, flamme: flammeA } = Peintre;
+const rayons = (n, g) => { const e = document.createElement('canvas'); e.width = e.height = 512; const q = e.getContext('2d'); q.translate(256, 256); for (const [a, b, d] of tire(n, g)) { const u = a * 6.283, l = .012 + .05 * b * b, r = 150 + 106 * d, f = q.createRadialGradient(0, 0, 60, 0, 0, r); f.addColorStop(0, FM ? 'rgba(255,255,255,0)' : 'rgba(255,214,130,0)'); f.addColorStop(.30, FM ? 'rgba(255,255,255,.40)' : 'rgba(255,202,110,.13)'); f.addColorStop(1, FM ? 'rgba(255,238,190,0)' : 'rgba(255,176,70,0)'); q.fillStyle = f; q.beginPath(); q.moveTo(0, 0); q.lineTo(r * Math.cos(u - l), r * Math.sin(u - l)); q.lineTo(r * Math.cos(u + l), r * Math.sin(u + l)); q.fill(); } return e; };
+let RA = null; const SX = FM ? 700 : 585, SY = FM ? 500 : 590;
+const VOL = FM ? tire(96, 131) : [];
+function gloireF(t) {
+  const s = Math.sqrt(Math.min(2.2, tr.k / .352)), x = X(SX), y = Y(SY);
+  if (gloO > .02) { RA = RA || [rayons(46, 101), rayons(34, 211)]; const l = 1080 * tr.k; if (vu(x, y, l)) RA.forEach((e, i) => { c.save(); c.globalAlpha = Math.min(1, gloO * (i ? .7 : .85)); c.translate(x, y); c.rotate(t * (i ? -.035 : .045)); c.drawImage(e, -l, -l, 2 * l, 2 * l); c.restore(); }); }
+  if (choc > 0 && choc < 1) { const l = (160 + 1900 * (1 - Math.pow(1 - choc, 2.4))) * tr.k, a = Math.pow(1 - choc, 1.4); for (const [w, o, q] of [[120, .16, '#FFFFFF'], [44, .40, '#FFD9E6'], [12, .90, '#FFFFFF']]) { c.globalAlpha = o * a; c.lineWidth = w * tr.k; c.strokeStyle = q; c.beginPath(); c.arc(x, y, l, 0, 6.29); c.stroke(); } }
+  if (choc > 0 && choc < 3.6) { const u = choc / 3.6, e = 1 - Math.pow(1 - Math.min(1, u * 1.5), 2.6); for (const [a, b, d, f, h] of VOL) { const n = a * 6.283, r = (110 + 980 * b) * e; posee(PETALES[Math.floor(h * 4.99)], SX + r * Math.cos(n) + 40 * Math.sin(t * 1.3 + f * 9) * u, SY + .92 * r * Math.sin(n) + 620 * u * u * (.5 + d), (4.6 + 4.6 * d) * s, ss(0, .05, u) * ss(1, .72, u), t * (1 + 2 * f) + a * 20, .3 + .7 * Math.abs(Math.cos(t * (1.4 + f) + b * 20))); } }
+  if (onde > -2) { for (let j = 0; j < 26; j++) { const u = onde + j * .012; if (u < 0 || u > 7) continue; const [px, py] = chemin(u); pt(j < 3 ? VB : VR, px, py, (11 - .32 * j) * s, .95 * (1 - j / 26)); } for (let i = 0; i < 8; i++) { const d = onde - i, g = d > 0 ? Math.exp(-((d / .16) ** 2)) : Math.exp(d / .5); if (g > .03) { const [px, py] = chemin(i); pt(VJ, px, py, 190 * tr.k, .7 * g); pt(VB, px, py, 90 * tr.k, .9 * g); } } }
+}
 function gloire(t) {
+  if (FM) return gloireF(t);
   if (gloO > .02) { RA = RA || [rayons(70, 101), rayons(54, 211)]; const x = X(SX), y = Y(SY), l = 1080 * tr.k; if (vu(x, y, l)) RA.forEach((e, i) => { c.save(); c.globalAlpha = Math.min(1, gloO * (i ? .85 : 1)); c.translate(x, y); c.rotate(t * (i ? -.045 : .06)); c.drawImage(e, -l, -l, 2 * l, 2 * l); c.restore(); }); }
   if (choc > 0 && choc < 1) { const l = (160 + 2300 * (1 - Math.pow(1 - choc, 2.4))) * tr.k, a = Math.pow(1 - choc, 1.6); c.strokeStyle = '#FFE9B8'; for (const [w, o] of [[230, .035], [150, .05], [84, .08], [36, .11], [13, .12]]) { c.globalAlpha = o * a; c.lineWidth = w * tr.k; c.beginPath(); c.arc(X(SX), Y(SY), l, 0, 6.29); c.stroke(); } }
   if (onde > -2) { const e = Math.sqrt(tr.k / .352) * 1.5; for (let j = 0; j < 26; j++) { const u = onde + j * .012; if (u < 0 || u > 7) continue; const [x, y] = chemin(u); pt(j < 3 ? V5 : V1, x, y, (7.5 - .22 * j) * e, .95 * (1 - j / 26)); } for (let i = 0; i < 8; i++) { const d = onde - i, g = d > 0 ? Math.exp(-((d / .16) ** 2)) : Math.exp(d / .5); if (g > .03) { const [x, y] = chemin(i); pt(V4, x, y, 210 * tr.k, .85 * g); pt(V5, x, y, 84 * tr.k, .8 * g); } } }
@@ -64,11 +74,11 @@ function traceFixe() { const { P, q } = C, d = L => L.map(([x, y], i) => (i ? 'L
 function route(p, a) {
   if (a < .02) return; const { P, q } = C, n = P.length, e = Math.sqrt(tr.k / .352); c.lineJoin = c.lineCap = 'round'; const [fx, fy] = chemin(p); c.beginPath(); let d = 0;
   for (let i = 0; i < n && q[i] < p; i++) { const x = X(P[i][0]), y = Y(P[i][1]); if (!vu(x, y, 200)) { d = 0; continue; } d ? c.lineTo(x, y) : c.moveTo(x, y); d = 1; } if (d) c.lineTo(X(fx), Y(fy));
-  c.globalCompositeOperation = 'lighter'; for (const [l, s, o] of [[8, '#C2701A', .20], [3.6, '#E7A23C', .42], [1.5, '#FFE7AE', .95]]) { c.globalAlpha = o * a; c.lineWidth = l * e; c.strokeStyle = s; c.stroke(); }
+  if (!FM) c.globalCompositeOperation = 'lighter'; for (const [l, s, o] of FM ? [[9, '#FFFFFF', .62], [4.6, '#FF8FA6', .62], [2, '#D9507A', .95]] : [[8, '#C2701A', .20], [3.6, '#E7A23C', .42], [1.5, '#FFE7AE', .95]]) { c.globalAlpha = o * a; c.lineWidth = l * e; c.strokeStyle = s; c.stroke(); }
 }
 function dessine(t) {
   c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, W, H); const enFilm = vue.classList.contains('film');
-  oiseaux(t); if (enFilm) route(prog, trace); c.globalCompositeOperation = 'lighter'; if (gloO > .02 || onde > -2 || choc > 0) gloire(t); if (!calme) meteo(t, gloO);
+  oiseaux(t); if (enFilm) route(prog, trace); if (!FM) c.globalCompositeOperation = 'lighter'; if (gloO > .02 || onde > -2 || choc > 0) gloire(t); if (!calme) meteo(t, gloO);
   const [x, y] = chemin(prog); if (enFilm) { if (vu(X(x), Y(y), 160)) flammeA(c, X(x), Y(y), 1.25 * Math.sqrt(tr.k / .352), t); }
   else if (vu(X(x), Y(y), 200)) { const df = flm.width / LF; fc.setTransform(df, 0, 0, df, 0, 0); fc.globalCompositeOperation = 'source-over'; fc.globalAlpha = 1; fc.clearRect(0, 0, LF, HF); flammeA(fc, LF / 2, HF - PF, 1.25, t); }
   c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
@@ -87,7 +97,7 @@ function tour(ms) {
 }
 function reveille() { act = performance.now(); vue.classList.remove('dort'); if (!rq && ouverte && !calme) rq = requestAnimationFrame(tour); }
 function fixe() { divO = gloO = 0; onde = choc = -9; repose(); lumieres(3); dessine(3); situe(performance.now()); }
-let ditI = -1; function dit(i) { if (i === ditI) return; ditI = i; if (i < 0) { cap.classList.remove('la'); return; } const r = R[i]; cap.classList.remove('la'); cap.classList.toggle('dieu', i === 7); void cap.offsetWidth; cap.style.setProperty('--c', r[3]); cap.innerHTML = `<b>${r[0]}</b><span>${r[1]}, ${r[2]}</span>`; cap.classList.add('la'); }
+let ditI = -1; function dit(i) { if (i === ditI) return; ditI = i; if (i < 0) { cap.classList.remove('la'); return; } const r = R[i]; cap.classList.remove('la'); cap.classList.toggle('dieu', i === 7); void cap.offsetWidth; cap.style.setProperty('--c', encre(i)); cap.innerHTML = `<b>${r[0]}</b><span>${r[1]}, ${r[2]}</span>`; cap.classList.add('la'); }
 const mode = m => { scene.dataset.mode = m; sonP = -9; }, enFilm = o => vue.classList.toggle('film', o);
 let fin = null, horloge = null, gel = null;
 async function plan(nom, duree, image) {
@@ -116,7 +126,7 @@ async function toute() {
   const passe = await plan('toute', 21, (u, t) => {
     prog = etape(u, P); const q = etape(u - .05, P), e = ss(0, .8, u); let v = suit(q); v.s *= 1 + .04 * Math.sin(u * 1.4); if (e < 1) v = melange(d, v, e);
     const w = u - 12; if (w > 0) { v = { x: 585, y: 760, s: 1.05 + .09 * ss(0, 3.4, w) }; const g = ss(3.9, 7.7, w); if (g > 0) { const y = lerp(760, b.y, g); v = { x: 585, y, s: lerp(1.14, 1, g) }; } } else if (u > 10.35) v = melange(v, { x: 585, y: 760, s: 1.05 }, ss(10.6, 11.9, u));
-    trace = 1; secoue = u > 12 ? 13 * Math.exp(-(u - 12) * 2.8) : u > 9.15 && u < 10.4 ? 3.2 * Math.exp(-(u - 9.15) * 2.6) : 0; pose(v); if (u > 3.32) fois('o', () => frappe(t, 1.1));
+    trace = 1; secoue = FM ? 0 : u > 12 ? 13 * Math.exp(-(u - 12) * 2.8) : u > 9.15 && u < 10.4 ? 3.2 * Math.exp(-(u - 9.15) * 2.6) : 0; pose(v); if (u > 3.32) fois('o', () => frappe(t, 1.1));
     gloO = w < 0 ? .30 * ss(10.4, 11.55, u) * (1 - .9 * ss(11.65, 11.95, u)) : ss(.10, .62, w) * lerp(1, .82, ss(.8, 3, w)) * (1 - ss(5.4, 8.0, w)); choc = w > 0 ? w / 1.5 : -9;
     divO = w < 0 ? 0 : Math.min(1, Math.max(w < .16 ? w / .03 : w < .24 ? 1 - (w - .16) / .08 * .55 : w < .30 ? .45 + (w - .24) / .06 * .5 : .95 * Math.exp(-(w - .30) / .48), w > 2.25 ? .85 * Math.exp(-(w - 2.25) / .4) : 0));
     if (w > 3.6) { const g = ss(3.7, 7.5, w); prog = surChemin(lerp(YE[7][0], chemin(CAMP)[1], g)); onde = prog; } else onde = -9;

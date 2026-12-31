@@ -1,9 +1,9 @@
 
 'use strict';
 (() => {
-const MONDES = ['fosse', 'rivage', 'defile', 'stade', 'elysees', 'voute', 'cratere', 'olympe'];
+const MONDES = window.Asc && window.Asc.sons || ['fosse', 'rivage', 'defile', 'stade', 'elysees', 'voute', 'cratere', 'olympe'];
 const MARGE = .1, DUREE = { m: 24, a: 16 };
-const NM = [1.5, 1.35, 1, .95, 1, .95, .85, .9], NA = [.95, .95, .62, .7, .9, .8, .62, .75];
+const NM = window.Asc && window.Asc.fem ? [1.3, 1.2, 1.1, 1, 1, 1.15, .9, .8] : [1.5, 1.35, 1, .95, 1, .95, .85, .9], NA = window.Asc && window.Asc.fem ? [.8, .8, .8, .7, .8, .8, .75, .75] : [.95, .95, .62, .7, .9, .8, .62, .75];
 const AC = window.AudioContext || window.webkitAudioContext, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
 const A = window.Asc;
 let ctx = null, maitre = null, sortie = null, oui = false, T0 = 0, tab = {};
