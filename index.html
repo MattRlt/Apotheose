@@ -1082,6 +1082,29 @@ table.scale tr.cut td{padding-top:16px;white-space:normal;font-size:14px;color:v
 .sonB{position:absolute;top:-5px;right:-11px;width:44px;height:44px;display:grid;place-items:center;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--gold);cursor:pointer}
 .sonB .ic{width:23px;height:23px}
 .sonB[aria-pressed=false]{color:var(--mute)}
+.nbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.nbs button{min-height:48px;padding:0;border:1px solid var(--line2);border-radius:8px;background:#17130F;color:var(--ink);font:400 20px/1 'Castoro Titling',Georgia,serif;cursor:pointer}
+.nbs [aria-checked=true]{border-color:var(--gold);background:#2A2117;color:var(--gold2)}
+.sm7{display:grid;grid-template-columns:minmax(0,1fr) 12px;align-items:center;gap:9px}
+.sm7 span{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:3px;border:1px solid var(--gold);border-radius:8px}
+.sm7 i{display:grid;justify-items:center;align-content:start;gap:1px;height:40px;padding:2px 0;border-radius:5px;background:var(--cell);font-style:normal}
+.sm7 em{font:400 13px/1.2 Spectral,Georgia,serif;color:var(--dim)}
+.sm7 i.on{background:linear-gradient(var(--ok-bg),var(--ok-bg)),var(--cell);color:var(--ok)}
+.sm7 i.on em{color:var(--ink)}
+.sm7 .ic{width:16px;height:16px;stroke-width:1.8;--ep:.6}
+.sm7 .dia{width:10px;height:10px}
+#pfQt{margin:10px 0 0}
+#pfQt b{color:var(--ink);font-weight:600}
+.rgl{margin:12px 0 0;border-top:1px solid var(--line)}
+.rgl .item{padding:7px 0}
+.rgl+.sws{margin:0 0 10px}
+.rgl+.sws button{min-height:56px}
+.rgl .item{min-height:56px}
+.sheet[data-k=regl]>div{padding-top:12px;padding-bottom:0}
+.sheet[data-k=regl] .lbl{margin-top:6px}
+.sheet[data-k=regl] .small{margin:0}
+.sheet[data-k=regl] #pfQt{margin:8px 0 0}
+.sheet[data-k=regl] .acts{position:sticky;bottom:0;margin:0;padding:12px 0 calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(transparent,#15110D 10px)}
 .depart{position:fixed;inset:0;z-index:40;overflow:hidden;background:#0C0E0B;color:var(--ink);text-align:center;transition:opacity .45s ease-out}
 .depart.part{opacity:0;pointer-events:none}
 .dpm{position:absolute;top:0;left:50%;width:min(100vw,560px);aspect-ratio:1170/10700;transform:translate(-50%,0);will-change:transform}
@@ -1332,6 +1355,9 @@ table.scale tr.cut td{padding-top:16px;white-space:normal;font-size:14px;color:v
 :root[data-uni=f] .lx[aria-checked=true]>i::after{border-color:#FFE9F1}
 :root[data-uni=f] .lxf{background:#FEFDFD}
 :root[data-uni=f] .crs td.toi{background:rgba(245,163,182,0.21)}
+:root[data-uni=f] .nbs button{background:#FEFCFD}
+:root[data-uni=f] .nbs [aria-checked=true]{background:#FCF2F6}
+:root[data-uni=f] .sheet[data-k=regl] .acts{background:linear-gradient(transparent,#FEFDFD 10px)}
 :root[data-uni=f] .depart{background:#FEFEFE}
 :root[data-uni=f] .dpm::after{background:linear-gradient(180deg,rgba(254,254,254,0),#FEFEFE)}
 :root[data-uni=f] .dpo{background:linear-gradient(180deg,rgba(255,255,255,0.62),rgba(255,255,255,0) 30%)}
@@ -1683,7 +1709,7 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 </ul>
 <p data-chrono hidden><button type="button" class="btn2" data-act="biptry">Essayer</button></p>
 <p class="small" data-chrono hidden>Écran éteint, l'app s'arrête : ni vibration ni son. Tu peux garder l'écran allumé avec le réglage du dessus.</p>
-<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.27, 31 décembre 2026</span></p>
+<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.28, 31 décembre 2026</span></p>
 </section>
 
 <section class="view" id="v-stats" aria-label="Statistiques" hidden>
@@ -3826,12 +3852,14 @@ function sheet(html, kind) {
 function closeSheet() {
   derriere(false);
   const b = $('#sheet');
-  const essai = sheetKind === 'profil';
+  const essai = sheetKind === 'profil', k = typeof depart !== 'undefined' && depart ? sheetKind : '';
   sheetEx = null; sheetKind = '';
   if (essai) voirUni();
+  if (k === 'liste') { departRegl(); return; }
   if (b.hidden || sheetT) return;
   b.classList.add('out');
   sheetT = setTimeout(() => { sheetT = 0; b.hidden = true; b.classList.remove('out'); $('#shBox').innerHTML = ''; }, 160);
+  if (k === 'regl') departFini();
 }
 const sheetOpen = () => !$('#sheet').hidden && !sheetT;
 const head = (title, sub) => '<div class="shead"><div>' + (sub ? '<p class="small">' + esc(sub) + '</p>' : '') + '<h2 id="shTitle">' + esc(title) + '</h2></div><button class="close" type="button" data-close aria-label="Fermer">×</button></div>';
@@ -5952,7 +5980,26 @@ const pfQ = () => {
   const l = pfEdit.sem, n = l && l.length ? l[l.length - 1].n : 0;
   return n && !(profil && n === SEM_DEF[profil.sexe]) ? n : SEM_DEF[pfEdit.sexe] || SEM_DEF.h;
 };
-function stepSem(d) { pfEdit.q = Math.max(SEM_MIN, Math.min(SEM_MAX, pfQ() + d)); $('#pfQ').textContent = pfQ(); }
+const SEM_J = { 2: 'm--c---', 3: 'm-c-m--', 4: 'mc-m-m-', 5: 'mcm-mc-', 6: 'mcmcmm-', 7: 'mcmcmcm' };
+const semVue = n => '<div class="sm7" aria-hidden="true"><span>' + [...SEM_J[n]].map((x, k) => '<i' + (x === '-' ? '' : ' class="on"') + '><em>' + 'LMMJVSD'[k] + '</em>' + (x === '-' ? '' : '<svg class="ic"><use href="#i-' + (x === 'm' ? 'muscu' : 'cardio') + '"/></svg>') + '</i>').join('') + '</span><b class="dia on"></b></div>';
+const semTxt = n => 'Ta semaine est validée à partir de <b id="pfQ">' + n + '</b> séances, muscu ou course, les jours que tu veux. En vacances, ' + suffit(semBas(n)) + '.';
+function semChoix() {
+  const n = pfQ();
+  let b = '';
+  for (let k = SEM_MIN; k <= SEM_MAX; k++) b += '<button type="button" role="radio" data-sq="' + k + '" aria-checked="' + (k === n) + '" aria-label="' + nSea(k) + ' par semaine">' + k + '</button>';
+  return '<p class="lbl" id="pfQl">Séances par semaine</p><div class="nbs" role="radiogroup" aria-labelledby="pfQl">' + b + '</div><div id="pfQv">' + semVue(n) + '</div><p class="small" id="pfQt" aria-live="polite">' + semTxt(n) + '</p>';
+}
+function paintSem() {
+  if (!$('#pfQt')) return;
+  const n = pfQ();
+  $$('[data-sq]').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.sq) === n)));
+  $('#pfQv').innerHTML = semVue(n); $('#pfQt').innerHTML = semTxt(n);
+}
+function pickSem(n) {
+  if (!pfEdit || !(n >= SEM_MIN && n <= SEM_MAX)) return;
+  pfEdit.q = n; paintSem();
+  if (sheetKind === 'regl' && profil) ecritProfil(Object.assign({}, profil, { sem: n === SEM_DEF[SEXE] ? [] : [{ k: '', n }] }));
+}
 function semNeuf(old, n, sexe) {
   if (today() < calc.s0 || !profil) return n === SEM_DEF[sexe] ? [] : [{ k: '', n }];
   const k = weekKey(today()), l = cleanSem(old).filter(x => x.k < k);
@@ -5968,13 +6015,13 @@ function profilFields() {
     + '<p class="lbl" id="pfUl">Univers</p><div class="duo" role="radiogroup" aria-labelledby="pfUl">'
     + [['h', 'Héros'], ['f', 'Déesses']].map(([k, t]) => '<button type="button" class="rule" role="radio" data-pfu="' + k + '" aria-checked="' + ((p.uni || p.sexe) === k) + '"><b>' + t + '</b></button>').join('') + '</div>'
     + '<div class="fields"><label>Année de naissance<input type="text" inputmode="numeric" id="pfA" maxlength="4" autocomplete="bday-year" value="' + esc(p.ne || '') + '"></label></div>'
-    + '<div class="crans"><span>Séances par semaine<small>Muscu et course ensemble : c\'est ce nombre qui valide ta semaine</small></span><span class="stp"><button type="button" data-sm="-1" aria-label="Une séance de moins">−</button><b id="pfQ" aria-live="polite">' + pfQ() + '</b><button type="button" data-sm="1" aria-label="Une séance de plus">+</button></span></div>'
+    + (typeof depart !== 'undefined' && depart ? '' : semChoix())
     + '<p class="small">Muscu : les mêmes barèmes à tout âge et à tout poids de corps. Course : ils changent avec l\'âge.</p>' + (typeof donneesHtml === 'function' ? donneesHtml() : '') + '<p class="err" id="pfErr" role="alert"></p>';
 }
 function openProfil() { pfEdit = Object.assign({ nom: '', sexe: 'h', ne: '' }, profil || {}); renderProfil('Enregistrer'); }
-function renderProfil(ok) { sheet(head('Ton profil', '') + profilFields() + '<div class="acts"><button class="btn" type="button" data-act="pfsave">' + ok + '</button></div>', 'profil'); }
+function renderProfil(ok, etape) { sheet(head('Ton profil', etape || '') + profilFields() + '<div class="acts"><button class="btn" type="button" data-act="pfsave">' + ok + '</button></div>', 'profil'); }
 function syncProfil() { if ($('#pfN')) { pfEdit.nom = $('#pfN').value; pfEdit.ne = $('#pfA').value.trim(); } }
-const pfPaint = () => { $$('[data-pfs]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pfs === pfEdit.sexe))); $$('[data-pfu]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pfu === (pfEdit.uni || pfEdit.sexe)))); if ($('#pfQ')) $('#pfQ').textContent = pfQ(); };
+const pfPaint = () => { $$('[data-pfs]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pfs === pfEdit.sexe))); $$('[data-pfu]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pfu === (pfEdit.uni || pfEdit.sexe)))); paintSem(); };
 function pickSexe(k) { syncProfil(); pfEdit.sexe = k; pfPaint(); voirUni(); }
 function pickUni(k) { syncProfil(); pfEdit.uni = k; pfPaint(); voirUni(); }
 async function saveProfil() {
@@ -6030,7 +6077,8 @@ async function saveListe() {
   if (demo) { const met = x => { setListe(x); paintBareme(); refresh(); }; met(l); closeSheet(); toast(dit(), () => met(old)); return; }
   if (!db || !prefsReady) { toast('Tes réglages ne sont pas encore chargés : réessaie dans un instant.'); return; }
   if (!(await ecritProfil(Object.assign({}, was, { ex: l })))) return;
-  closeSheet(); toast(dit(), () => { ecritProfil(was); });
+  const debut = typeof depart !== 'undefined' && depart;
+  closeSheet(); if (!debut) toast(dit(), () => { ecritProfil(was); });
 }
 const NOM_GR = { 'Bas du corps': ['jambes'], 'Haut du corps': ['dos', 'epaules', 'pecs'] };
 const exosDuNom = n => (NOM_GR[n] || []).flatMap(id => GROUPS.find(g => g.id === id).ex);
@@ -6547,7 +6595,7 @@ function touQuoi(t, av) {
     const x = ed && ed.exos[Number(q.i)], s = x && x.series[Number(q.j)];
     return !s ? '' : s.done ? (recOf(Number(q.i), Number(q.j)) ? 'garde' : 'coche') : s.ask ? 'refus' : 'decoche';
   }
-  const pas = Number(q.sm || q.ca || q.rp || q.pfa || (A === 'scran' ? q.dir : 0));
+  const pas = Number(q.ca || q.rp || q.pfa || (A === 'scran' ? q.dir : 0));
   if (pas) return pas > 0 ? 'plus' : 'moins';
   if (b.matches('a[href^="#"]')) return 'onglet';
   if (b.matches('a')) return '';
@@ -7323,7 +7371,18 @@ function closeDepart() {
   p.classList.add('part');
   setTimeout(() => { p.remove(); document.documentElement.classList.remove('dpOn'); }, doux ? 0 : 500);
 }
-function departProfil() { if (depart) depart.fin(); pfEdit = Object.assign({ nom: '', sexe: UNI, uni: UNI, ne: '' }, profil || {}); renderProfil('Entrer'); }
+function departProfil() { if (depart) depart.fin(); pfEdit = Object.assign({ nom: '', sexe: UNI, uni: UNI, ne: '' }, profil || {}); renderProfil('Suivant', 'Étape 1 sur 2'); }
+function departRegl() {
+  if (!depart) return;
+  pfEdit = Object.assign({}, profil || { nom: '', sexe: SEXE, ne: '' });
+  const sw = (act, nom, txt) => '<li><button type="button" role="switch" data-act="' + act + '" aria-checked="false"><span><b>' + nom + '</b><small>' + txt + '</small></span><i></i></button></li>';
+  sheet(head('Tes réglages', 'Étape 2 sur 2') + semChoix()
+    + '<ul class="items rgl"><li><button type="button" class="item" data-act="liste"><span class="tx"><b>Exercices de ton grade</b><small data-bar="liste">' + listeTxt() + '</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button></li></ul>'
+    + '<ul class="sws">' + sw('son', 'Musique et bruitages', 'La musique se tait pendant tes séances') + sw('chrono', 'Chrono de repos', 'Il part à chaque série validée') + '</ul>'
+    + '<p class="small">Tout se change dans Menu, Paramètres, avec le reste : absences, vibrations, univers.</p>'
+    + '<div class="acts"><button class="btn" type="button" data-act="rgok">Entrer</button></div>', 'regl');
+  paintSon();
+}
 function departFini() {
   if (!depart) return;
   if (prefs.intro !== 'vue') savePrefs({ intro: 'vue' });
@@ -7750,8 +7809,8 @@ document.addEventListener('click', ev => {
   if (pfu) { pickUni(pfu.dataset.pfu); return; }
   const lxb = t.closest('[data-lx]');
   if (lxb) { pickLx(lxb.dataset.lx); return; }
-  const smb = t.closest('[data-sm]');
-  if (smb) { stepSem(Number(smb.dataset.sm)); return; }
+  const sqb = t.closest('[data-sq]');
+  if (sqb) { pickSem(Number(sqb.dataset.sq)); return; }
   const cab = t.closest('[data-ca]');
   if (cab) { stepCourse(Number(cab.dataset.ca)); return; }
   const avb = t.closest('[data-av]');
@@ -7801,7 +7860,7 @@ document.addEventListener('click', ev => {
     if (A === 'loadpick') { pickLoad(); return; }
     if (A === 'loadgo') { doLoad(); return; }
     if (A === 'profil') { openProfil(); return; }
-    if (A === 'pfsave') { saveProfil().then(ok => { if (!ok) return; closeSheet(); if (typeof departFini === 'function' && depart) departFini(); else toast('Profil enregistré : barèmes ' + barQui() + ', ' + AGE + ' ans. Tes grades sont recalculés.'); }); return; }
+    if (A === 'pfsave') { saveProfil().then(ok => { if (!ok) return; closeSheet(); if (typeof departRegl === 'function' && depart) departRegl(); else toast('Profil enregistré : barèmes ' + barQui() + ', ' + AGE + ' ans. Tes grades sont recalculés.'); }); return; }
     if (A === 'liste') { openListe(); return; }
     if (A === 'lxdef') { lxDepart(); return; }
     if (A === 'lxsave') { saveListe(); return; }
@@ -7820,6 +7879,7 @@ document.addEventListener('click', ev => {
     if (A === 'cpdelgo') { cpDelGo(act); return; }
     if (A === 'dpu') { departChoix(act.dataset.u); return; }
     if (A === 'dpgo') { departProfil(); return; }
+    if (A === 'rgok') { closeSheet(); return; }
     if (A === 'dpici') { surPlace = true; paintDepart(); return; }
     if (A === 'inst') { installe(); return; }
     if (A === 'avis') { openAvis(); return; }
