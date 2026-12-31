@@ -1040,6 +1040,44 @@ img.ins{-webkit-user-select:none;user-select:none}
 #v-parametres .items{margin:4px 0 6px}
 #sauvBar{border-color:var(--line2)}
 .quick button:disabled{opacity:.38;cursor:default}
+.lxg h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 0 4px;font:400 17px/1.2 'Castoro Titling',Georgia,serif;letter-spacing:.08em;color:var(--gold2)}
+.lxg h3 small{font:14px/1.2 Spectral,Georgia,serif;letter-spacing:0;text-align:right;color:var(--mute)}
+.lx{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;width:100%;min-height:56px;padding:10px 2px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:16px/1.3 Spectral,Georgia,serif;text-align:left;cursor:pointer}
+.lx>span{display:grid;gap:2px}
+.lx b{font-weight:600}
+.lx[aria-checked=false] b{font-weight:500;color:var(--mute)}
+.lx small{font-size:14px;color:var(--mute)}
+.lx>i{display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border:1.5px solid #8A795D;border-radius:6px}
+.lx[aria-checked=true]>i{border-color:var(--gold);background:var(--gold)}
+.lx[aria-checked=true]>i::after{content:"";width:7px;height:13px;border-style:solid;border-color:#1A130B;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+.lx .lxb{display:flex;flex-wrap:wrap;gap:1px 12px}
+.lxb em{font-style:italic}
+.lxf{position:sticky;bottom:calc((env(safe-area-inset-bottom) + 18px)*-1);margin:14px -18px calc((env(safe-area-inset-bottom) + 18px)*-1);padding:12px 18px calc(env(safe-area-inset-bottom) + 14px);border-top:1px solid var(--line2);background:#15110D}
+.lxf p{margin:0;font-size:15px;line-height:1.35}
+.lxf .acts{margin-top:10px}
+.lxf .btn:disabled,.lxf .btn2:disabled{opacity:.45;cursor:default}
+.lxi{margin-top:6px}
+.grv{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 2px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--mute);font:16px/1.3 Spectral,Georgia,serif;text-align:left;cursor:pointer}
+.grv .ins{width:44px;height:44px;opacity:.35;filter:grayscale(1)}
+.grv b{flex:1;font:400 17px/1.2 'Castoro Titling',Georgia,serif;letter-spacing:.08em;color:var(--ink)}
+.grv small{font-size:14px}
+.grv .chev{width:18px;height:18px;color:var(--dim)}
+table.scale td.nw{display:table-cell;font-size:15px;color:var(--ink)}
+table.scale .link{min-height:32px;padding:0;text-align:left;font-size:15px;line-height:1.25;color:var(--ink)}
+table.scale tr.cut td{padding-top:16px;white-space:normal;font-size:14px;color:var(--mute)}
+.crs{table-layout:fixed;margin:10px 0 20px}
+.crs th:first-child{width:42%;white-space:normal;font-size:15px;color:var(--gold2)}
+.crs td{padding:7px 4px}
+.crs .rk{display:flex;align-items:center;gap:8px;white-space:normal}
+.crs .rk .ins{flex:none;width:30px;height:30px;margin:0}
+.crs td b{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+.crs td small{font-size:13px;color:var(--mute)}
+.crs td em{display:block;font-style:normal;font-weight:600;font-size:14px;color:var(--gold2)}
+.crs td.toi{background:rgba(217,178,95,.14)}
+.rules p .link{display:inline;min-height:0;padding:0;font-size:16px}
+.crans .stp{flex:none}
+.rules .crans .stp b{min-width:58px}
+.stp button:disabled{opacity:.35;cursor:default}
 .depart{position:fixed;inset:0;z-index:40;overflow:hidden;background:#0C0E0B;color:var(--ink);text-align:center;transition:opacity .45s ease-out}
 .depart.part{opacity:0;pointer-events:none}
 .dpm{position:absolute;top:0;left:50%;width:min(100vw,560px);aspect-ratio:1170/10700;transform:translate(-50%,0);will-change:transform}
@@ -1275,6 +1313,11 @@ img.ins{-webkit-user-select:none;user-select:none}
 :root[data-uni=f] .vscene canvas,:root[data-uni=f] .vscene .ins{filter:drop-shadow(0 14px 18px rgba(150,70,112,0.198))}
 :root[data-uni=f] .exbar{background:#FCF1F5}
 :root[data-uni=f] .exbar i{background:linear-gradient(90deg,#F99BAF,#FFB0BD)}
+:root[data-uni=f] .lx>i{border:1.5px solid #EE91A9}
+:root[data-uni=f] .lx[aria-checked=true]>i{background:var(--gold-f)}
+:root[data-uni=f] .lx[aria-checked=true]>i::after{border-color:#FFE9F1}
+:root[data-uni=f] .lxf{background:#FEFDFD}
+:root[data-uni=f] .crs td.toi{background:rgba(245,163,182,0.21)}
 :root[data-uni=f] .depart{background:#FEFEFE}
 :root[data-uni=f] .dpm::after{background:linear-gradient(180deg,rgba(254,254,254,0),#FEFEFE)}
 :root[data-uni=f] .dpo{background:linear-gradient(180deg,rgba(255,255,255,0.62),rgba(255,255,255,0) 30%)}
@@ -1470,6 +1513,9 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 :root[data-uni=f] .chart .grid{stroke:#F0DBE5}
 :root[data-uni=f] .dgrid rect.g-rest,:root[data-uni=f] .glg .g-rest{fill:#F6D8E3;background:#F6D8E3}
 :root[data-uni=f] .dgrid rect.g-none{fill:#FBF4F7}
+:root[data-uni=f] .grv{border-color:color-mix(in oklab,var(--acc) 26%,#fff)}
+:root[data-uni=f] .lx[aria-checked=true]>i{border-color:var(--gold);background:var(--gold)}
+:root[data-uni=f] .lx[aria-checked=true]>i::after{border-color:#fff}
 </style>
 </head>
 <body>
@@ -1548,6 +1594,7 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 <div class="card" id="nextCard"><h2 id="nextTitle">Prochain grade</h2><div id="nextBody"></div></div>
 <h2 class="sec">Tes groupes</h2>
 <div id="groups"></div>
+<ul class="items lxi"><li><button type="button" class="item" data-act="liste"><svg class="ic" aria-hidden="true"><use href="#i-muscu"/></svg><span class="tx"><b>Choisir tes exercices de rang</b><small data-bar="liste">11 exercices dans 5 groupes</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button></li></ul>
 <p class="foot"><a href="#records">Tous tes records, muscle par muscle</a></p>
 <h2 class="sec">Assiduité</h2>
 <div class="card" id="assid"></div>
@@ -1588,7 +1635,7 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 <a class="back" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg>Menu</a>
 <h1 class="title">Paramètres</h1>
 <h2 class="sec">Profil</h2>
-<ul class="items"><li><button type="button" class="item" data-act="profil"><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><span class="tx"><b>Ton profil</b><small data-bar="moi">barèmes hommes, 27 ans</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button></li><li data-uf hidden><button type="button" class="item" data-act="deesses"><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><span class="tx"><b>Ta déesse</b><small id="deesseTxt">Suit ton rang</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button></li></ul>
+<ul class="items"><li><button type="button" class="item" data-act="profil"><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><span class="tx"><b>Ton profil</b><small data-bar="moi">barèmes hommes, 27 ans</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button></li><li><button type="button" class="item" data-act="liste"><svg class="ic" aria-hidden="true"><use href="#i-muscu"/></svg><span class="tx"><b>Tes exercices de rang</b><small data-bar="liste">11 exercices dans 5 groupes</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button></li><li data-uf hidden><button type="button" class="item" data-act="deesses"><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><span class="tx"><b>Ta déesse</b><small id="deesseTxt">Suit ton rang</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button></li></ul>
 <ul class="items" id="paCpt" hidden><li><button type="button" class="item" data-act="compte"><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><span class="tx"><b>Compte et sauvegarde en ligne</b><small id="cptTx2">Pas de compte</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button></li></ul>
 <h2 class="sec">Absences</h2>
 <p class="small">Ce qui t'empêche de t'entraîner. Dans le calendrier : touche un jour, Ajouter, puis Absence, et choisis-la dans la liste. Chacune a sa règle pour ta semaine.</p>
@@ -1602,7 +1649,7 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 </ul>
 <p data-chrono hidden><button type="button" class="btn2" data-act="biptry">Essayer</button></p>
 <p class="small" data-chrono hidden>Écran éteint, l'app s'arrête : ni vibration ni son. Tu peux garder l'écran allumé avec le réglage du dessus.</p>
-<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.25, 31 décembre 2026</span></p>
+<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.26, 31 décembre 2026</span></p>
 </section>
 
 <section class="view" id="v-stats" aria-label="Statistiques" hidden>
@@ -1700,6 +1747,7 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 <h1 class="title">Comment c'est calculé</h1>
 <h2>Ton grade</h2>
 <p>Ton grade suit tes perfs, pas tes présences : il n'y a plus d'XP. Tu tiens un grade quand 4 de tes 5 groupes (pecs, dos, épaules, jambes, cardio) sont à ce rang. Un grade atteint reste acquis.</p>
+<p>Tu choisis les exercices qui comptent : <button type="button" class="link" data-act="liste"><span data-bar="liste">11 exercices dans 5 groupes</span></button>. Coche, décoche, ajoute quand tu veux, tant qu'il reste un exercice dans quatre groupes. Avec une nouvelle liste, ton grade est relu depuis ta première séance.</p>
 <p>La jauge vers le grade suivant est la moyenne, sur tes 4 meilleurs groupes, de leur avancée entre ce rang et le suivant. Les paliers I, II et III en sont les trois tiers. Au grade <span data-rg="7">Dieu</span>, le cinquième groupe donne le palier : II quand il atteint <span data-rg="6">Titan</span>, III quand il atteint <span data-rg="7">Dieu</span>.</p>
 <h2>L'ascension</h2>
 <p>Ton grade se lit comme une montée, <span data-uh>du point le plus profond des océans</span><span data-uf hidden>du jardin de Perséphone, aussi bas que le fond des océans,</span> jusqu'à l'Olympe, avec un monde par rang. Entre deux mondes, ton camp suit ta jauge : à 90 % entre 1 770 et 3 540 m, il est à 3 360 m. C'est une façon de lire ton grade, rien d'autre : aucun barème ne change.</p>
@@ -1721,7 +1769,8 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 <h2>Rang d'un exercice et d'un groupe</h2>
 <ul>
 <li>Un exercice prend le rang de ta meilleure perf. Un rang atteint reste acquis. Si tu corriges une perf ou supprimes une séance, tout est recalculé sur tes données corrigées : le grade suit la perf corrigée. Tes séances comptent : la meilleure série de travail de chaque exercice de barème est retenue.</li>
-<li>Un groupe prend la moyenne des rangs de tous ses exercices de référence, arrondie vers le bas. Un exercice jamais testé compte comme <span data-rg="0">Humain</span> : tester ne fait jamais baisser, éviter un exercice ne rapporte rien.</li>
+<li>Un groupe prend la moyenne des rangs de ses exercices cochés, arrondie vers le bas. Un exercice coché et jamais testé compte comme <span data-rg="0">Humain</span> : le tester ne fait jamais baisser.</li>
+<li>Décocher un point faible fait monter la moyenne de son groupe. C'est pour ça qu'il faut toujours quatre groupes : le grade récompense un niveau complet.</li>
 <li id="grpRule"></li>
 <li>Course : une sortie de 5 à 5,2 km compte pour le 5 km, de 10 à 10,4 km pour le 10 km, avec son temps total.</li>
 </ul>
@@ -1740,19 +1789,25 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 <tr><td data-rg="0">Humain</td><td>avant le départ, ou pas encore testé</td></tr>
 </tbody>
 </table>
-<p>Les groupes de référence : 120 hommes et 52 femmes entraînés en salle pour le couché, 91 hommes et 17 femmes pour le squat, 48 hommes pour le militaire, 38 hommes pour les dips et les pompes. Leurs charges ont été mesurées par des chercheurs, pas déclarées. Les études sont plus bas, exercice par exercice. Les tractions, la course et, chez les femmes, les pompes viennent de militaires.</p>
+<p>Les groupes de référence : 120 hommes et 52 femmes entraînés en salle pour le couché, 91 hommes et 17 femmes pour le squat, 48 hommes pour le militaire, 38 hommes pour les dips et les pompes. Pour les autres, des groupes plus petits : hip thrust 16 hommes et 36 femmes, fentes bulgares 112 hommes et 12 femmes, rowing 14 et 14, soulevé de terre roumain 24 hommes. Leurs charges ont été mesurées par des chercheurs, pas déclarées. Les études sont plus bas, exercice par exercice. Les tractions, la course et, chez les femmes, les pompes viennent de militaires.</p>
+<p>Deux barèmes sont provisoires, faute de mesure publiée : le hip thrust à la machine et les fentes bulgares à un haltère.</p>
 <p>Ces parts sont un calcul (loi normale), pas un comptage. <span data-rg="3">Champion</span> commence un demi-écart-type sous la moyenne de chaque groupe, puis chaque rang ajoute 0,7 écart-type, jusqu'à <span data-rg="7">Dieu</span>. Pour les charges, l'écart-type vaut 25 % de la moyenne, comme chez les 120 hommes du couché : <span data-rg="7">Dieu</span> vaut donc environ 1,6 fois la charge moyenne. <span data-rg="1">Initié</span> vaut environ la moitié de la charge moyenne, ou une première rep, et <span data-rg="2">Guerrier</span> est à mi-chemin. Chaque charge est ensuite mise à un poids qui existe en salle : haltères pairs, barre de 5 en 5. Cette règle est un choix de l'app. Pas de catégorie de poids : ton poids de corps ne change rien à ton rang.</p>
 <p>Barèmes <span data-bar="qui">hommes</span>, <span data-bar="age">27 ans</span>. Charges sur 1 répétition, par haltère pour les haltères. Course : la vitesse de référence de ton âge vaut 100 % ; <span data-rg="1">Initié</span> commence à 40 %, <span data-rg="2">Guerrier</span> à 46 %, <span data-rg="3">Champion</span> à 52,5 %, puis chaque rang ajoute 5 points, jusqu'à 72,5 % pour <span data-rg="7">Dieu</span>.</p>
 <table class="scale">
 <thead><tr><th>Exercice</th><th data-rg="1">Initié</th><th data-rg="3">Champion</th><th data-rg="7">Dieu</th></tr></thead>
 <tbody id="scaleBody"></tbody>
 </table>
-<p>D'où vient chaque échelle :</p>
+<p>Touche un exercice pour voir ses sept rangs.</p>
+<h2 id="laCourse">La course, rang par rang</h2>
+<p>Le temps à tenir pour chaque rang, et l'allure au kilomètre. Ces temps changent avec l'âge.</p>
+<div class="crans"><span>Âge<small id="caTxt">le tien</small></span><span class="stp"><button type="button" data-ca="-1" aria-label="Un an de moins">−</button><b id="caN" aria-live="polite">27 ans</b><button type="button" data-ca="1" aria-label="Un an de plus">+</button></span></div>
+<div id="crsBody"></div>
+<h2>D'où vient chaque échelle</h2>
 <ul id="scaleSrc"></ul>
 <h2>Placer une série sur un barème</h2>
-<p>Les barèmes donnent une charge sur 1 répétition. Pour y placer une série de 2 à 10 répétitions, l'app utilise la formule d'Epley : charge × (1 + reps ÷ 30), seulement de 1 à 10 répétitions : une étude conclut qu'il ne faut pas dépasser 10 répétitions dans ce type de formule linéaire (<a href="https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf">Reynolds, Gordon et Robergs, 2006</a>). Haltères : charge d'un haltère. Exercices lestés : la formule s'applique à <span data-bar="ref">77,5 kg</span> plus le lest, puis on retire les <span data-bar="ref">77,5 kg</span> : un poids de référence, le même pour tout le monde. C'est un choix de l'app. Ton maximum estimé n'est jamais affiché : l'app ne montre que tes vraies séries, pour ne pas faire croire à une charge que tu n'as pas soulevée. La fiche d'un exercice donne les charges de chaque rang pour le nombre de reps que tu choisis, de 1 à 10. Dips et tractions : avec ou sans lest, un rang demande le même niveau, en reps ou en lest.</p>
+<p>Les barèmes donnent une charge sur 1 répétition. Pour y placer une série de 2 à 10 répétitions, l'app utilise la formule d'Epley : charge × (1 + reps ÷ 30), seulement de 1 à 10 répétitions (une série plus longue compte comme 10) : une étude conclut qu'il ne faut pas dépasser 10 répétitions dans ce type de formule linéaire (<a href="https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf">Reynolds, Gordon et Robergs, 2006</a>). Haltères : charge d'un haltère. Exercices lestés : la formule s'applique à <span data-bar="ref">77,5 kg</span> plus le lest, puis on retire les <span data-bar="ref">77,5 kg</span> : un poids de référence, le même pour tout le monde. C'est un choix de l'app. Ton maximum estimé n'est jamais affiché : l'app ne montre que tes vraies séries, pour ne pas faire croire à une charge que tu n'as pas soulevée. La fiche d'un exercice donne les charges de chaque rang pour le nombre de reps que tu choisis, de 1 à 10. Dips et tractions : avec ou sans lest, un rang demande le même niveau, en reps ou en lest.</p>
 <h2>Assiduité</h2>
-<p>Une semaine est validée dès 4 séances, muscu et course mélangées comme tu veux. Une séance qui n'a que des abdos est notée et compte dans tes statistiques, pas dans les 4 ; avec un autre exercice, même des pompes, elle compte. Ton nombre d'abdos additionne toutes les séances où tu en fais : à part, avec du poids du corps ou pendant ta muscu. Une absence change la règle selon ce que tu as choisi pour elle dans les Paramètres. Comme des vacances : 2 séances suffisent ; en dessous, la série casse. Comme malade : une semaine sous le quota n'est pas validée, mais elle gèle ta série sans la casser. Juste notée : rien ne change. Au départ, Malade et Blessé ou douleur comptent comme malade, Vacances comme des vacances ; tu peux en ajouter, comme Déplacement, en choisissant leur règle. Le ski compte comme des vacances : choisis Vacances et écris « ski » en note (le ski n'est pas une séance). Pas de décharge : tes vacances en tiennent lieu. Ta série compte les semaines validées d'affilée depuis la semaine 1 de 2027 (lundi 4 janvier) ; avant, seuls tes records comptent. L'assiduité ne donne et ne bloque aucun grade.</p>
+<p>Une semaine est validée dès <span data-bar="sem">4 séances</span>, muscu et course mélangées comme tu veux. Ce nombre se règle dans ton profil ; les semaines passées gardent le leur. Une séance qui n'a que des abdos est notée et compte dans tes statistiques, pas dans ce nombre ; avec un autre exercice, même des pompes, elle compte. Ton nombre d'abdos additionne toutes les séances où tu en fais : à part, avec du poids du corps ou pendant ta muscu. Une absence change la règle selon ce que tu as choisi pour elle dans les Paramètres. Comme des vacances : <span data-bar="semb">2 séances suffisent</span> ; en dessous, la série casse. Comme malade : une semaine sous le quota n'est pas validée, mais elle gèle ta série sans la casser. Juste notée : rien ne change. Au départ, Malade et Blessé ou douleur comptent comme malade, Vacances comme des vacances ; tu peux en ajouter, comme Déplacement, en choisissant leur règle. Le ski compte comme des vacances : choisis Vacances et écris « ski » en note (le ski n'est pas une séance). Pas de décharge : tes vacances en tiennent lieu. Ta série compte les semaines validées d'affilée depuis la semaine 1 de 2027 (lundi 4 janvier) ; avant, seuls tes records comptent. L'assiduité ne donne et ne bloque aucun grade.</p>
 <h2>Statistiques</h2>
 <ul>
 <li>Séries : les séries de travail, « jusqu'à l'échec » et « max de répétitions » comprises. Touche le numéro d'une série pour choisir son type. Une dégressive (D) prolonge la série du dessus, sans repos : son tonnage et ses répétitions comptent, mais pas comme une série à part, ni pour les records et les rangs.</li>
@@ -1946,15 +2001,20 @@ let UNI = 'h';
 const FEM = () => UNI === 'f', MED = () => FEM() ? 'f/' : '';
 const PAL = ['I', 'II', 'III'];
 let AGE = 27, SEXE = 'h';
+const SEM_DEF = { h: 4, f: 3 };
+let SEMS = [];
+const semOf = k => SEMS.reduce((n, x) => x.k <= k ? x.n : n, SEM_DEF[SEXE]), SEM = () => semOf('9999');
+const semBas = n => Math.min(2, Math.max(1, n - 1)), quotaOf = (k, low) => low ? semBas(semOf(k)) : semOf(k);
+const nSea = n => n + ' séance' + (n > 1 ? 's' : ''), suffit = n => nSea(n) + (n > 1 ? ' suffisent' : ' suffit');
 const GROUP_RULE = 'all', KBEST = 3;
 const GROUPS = [
-  { id: 'pecs', name: 'Pecs', ex: ['couche_barre', 'couche_halt', 'pompes', 'dips', 'dips_lest'] },
-  { id: 'dos', name: 'Dos', ex: ['tractions', 'tractions_lest'] },
-  { id: 'epaules', name: 'Épaules', ex: ['militaire_halt'] },
-  { id: 'jambes', name: 'Jambes', ex: ['squat'] },
-  { id: 'cardio', name: 'Cardio', ex: ['run5', 'run10'] },
+  { id: 'pecs', name: 'Pecs', tout: ['couche_barre', 'couche_halt', 'pompes', 'dips', 'dips_lest'], ex: [] },
+  { id: 'dos', name: 'Dos', tout: ['tractions', 'tractions_lest', 'rowing_halt', 'rowing_barre'], ex: [] },
+  { id: 'epaules', name: 'Épaules', tout: ['militaire_halt'], ex: [] },
+  { id: 'jambes', name: 'Jambes', tout: ['squat', 'hip_thrust_mach', 'hip_thrust', 'sdt_jt', 'sdt_roumain', 'fentes_bulg1', 'fentes_bulg'], ex: [] },
+  { id: 'cardio', name: 'Cardio', tout: ['run5', 'run10'], ex: [] },
 ];
-const EX = {
+const BX = {
   couche_barre: { name: 'Développé couché barre', kind: 'rm' },
   couche_halt: { name: 'Développé couché haltères', kind: 'rm', per: true },
   pompes: { name: 'Pompes', kind: 'reps' },
@@ -1962,13 +2022,21 @@ const EX = {
   dips_lest: { name: 'Dips lestés', kind: 'lest' },
   tractions: { name: 'Tractions', kind: 'reps' },
   tractions_lest: { name: 'Tractions lestées', kind: 'lest' },
+  rowing_halt: { name: 'Rowing haltères', kind: 'rm', per: true },
+  rowing_barre: { name: 'Rowing barre', kind: 'rm' },
   militaire_halt: { name: 'Développé militaire haltères', kind: 'rm', per: true },
   squat: { name: 'Squat', kind: 'rm' },
+  hip_thrust_mach: { name: 'Hip thrust à la machine', kind: 'rm', prov: true },
+  hip_thrust: { name: 'Hip thrust barre', kind: 'rm' },
+  sdt_jt: { name: 'Soulevé de terre jambes tendues haltères', kind: 'rm', per: true },
+  sdt_roumain: { name: 'Soulevé de terre roumain barre', kind: 'rm' },
+  fentes_bulg1: { name: 'Fentes bulgares à un haltère', kind: 'rm', per: true, un: true, prov: true },
+  fentes_bulg: { name: 'Fentes bulgares à deux haltères', kind: 'rm', per: true },
   run5: { name: '5 km', kind: 'time' },
   run10: { name: '10 km', kind: 'time' },
 };
-const GROUP_OF = {};
-for (const g of GROUPS) for (const e of g.ex) GROUP_OF[e] = g;
+const EX = {}, GROUP_OF = {};
+for (const g of GROUPS) for (const e of g.tout) GROUP_OF[e] = g;
 const MUSCLES = [
   ['pecs', 'Pectoraux', 'Pecs'], ['delt_av', 'Deltoïdes avant', 'Delt. avant'], ['delt_cote', 'Deltoïdes côté', 'Delt. côté'], ['delt_arr', 'Deltoïdes arrière', 'Delt. arrière'],
   ['dorsaux', 'Dorsaux', 'Dorsaux'], ['trapezes', 'Trapèzes', 'Trapèzes'], ['biceps', 'Biceps', 'Biceps'], ['triceps', 'Triceps', 'Triceps'], ['avant_bras', 'Avant-bras', 'Avant-bras'],
@@ -1979,25 +2047,25 @@ const MUSCLE = {};
 for (const m of MUSCLES) MUSCLE[m.id] = m;
 const CAT_GROUPS = ['Poussée', 'Tirage', 'Jambes', 'Abdos et gainage'];
 const CATALOG = {
-  couche_barre: { name: 'Développé couché barre', g: 0, mode: 'kg', rank: 'couche_barre', m: ['pecs'], s: ['delt_av', 'triceps'] },
-  couche_halt: { name: 'Développé couché haltères', g: 0, mode: 'halt', rank: 'couche_halt', m: ['pecs'], s: ['delt_av', 'triceps'] },
+  couche_barre: { name: 'Développé couché barre', g: 0, mode: 'kg', m: ['pecs'], s: ['delt_av', 'triceps'] },
+  couche_halt: { name: 'Développé couché haltères', g: 0, mode: 'halt', m: ['pecs'], s: ['delt_av', 'triceps'] },
   presse_conv: { name: 'Presse pectoraux convergente', g: 0, mode: 'kg', m: ['pecs'], s: ['delt_av', 'triceps'], mach: true },
   ecarte_poulie: { name: 'Écarté poulie sur banc plat', g: 0, mode: 'kg', m: ['pecs'], s: ['delt_av'], mach: true },
   pec_deck: { name: 'Écarté machine (pec deck)', g: 0, mode: 'kg', m: ['pecs'], s: ['delt_av'], mach: true },
-  militaire_halt: { name: 'Développé militaire haltères', g: 0, mode: 'halt', rank: 'militaire_halt', m: ['delt_av'], s: ['delt_cote', 'triceps'] },
+  militaire_halt: { name: 'Développé militaire haltères', g: 0, mode: 'halt', m: ['delt_av'], s: ['delt_cote', 'triceps'] },
   militaire_machine: { name: 'Développé militaire machine', g: 0, mode: 'kg', m: ['delt_av'], s: ['delt_cote', 'triceps'], mach: true },
   elev_poulie: { name: 'Élévations latérales poulie', g: 0, mode: 'kg', m: ['delt_cote'], s: ['trapezes'], mach: true },
   elev_halt: { name: 'Élévations latérales haltères', g: 0, mode: 'halt', m: ['delt_cote'], s: ['trapezes'] },
   ext_banc: { name: 'Triceps pull-over', alias: 'magique magic extension banc haltère', g: 0, mode: 'halt', m: ['triceps'], s: [] },
-  dips: { name: 'Dips', g: 0, mode: 'pdc', rank: 'dips', m: ['triceps', 'pecs'], s: ['delt_av'], bw: true },
-  dips_lest: { name: 'Dips lestés', g: 0, mode: 'lest', rank: 'dips_lest', m: ['triceps', 'pecs'], s: ['delt_av'], bw: true },
+  dips: { name: 'Dips', g: 0, mode: 'pdc', m: ['triceps', 'pecs'], s: ['delt_av'], bw: true },
+  dips_lest: { name: 'Dips lestés', g: 0, mode: 'lest', m: ['triceps', 'pecs'], s: ['delt_av'], bw: true },
   ext_poulie: { name: 'Extension triceps poulie verticale', g: 0, mode: 'kg', m: ['triceps'], s: [], mach: true },
   ext_poulie_h: { name: 'Extension triceps poulie horizontale', g: 0, mode: 'kg', m: ['triceps'], s: [], mach: true },
-  pompes: { name: 'Pompes', g: 0, mode: 'pdc', rank: 'pompes', m: ['pecs'], s: ['delt_av', 'triceps'], bw: true },
+  pompes: { name: 'Pompes', g: 0, mode: 'pdc', m: ['pecs'], s: ['delt_av', 'triceps'], bw: true },
   rowing_barre: { name: 'Rowing barre', g: 1, mode: 'kg', m: ['dorsaux'], s: ['trapezes', 'delt_arr', 'biceps'] },
   rowing_halt: { name: 'Rowing haltères', g: 1, mode: 'halt', m: ['dorsaux'], s: ['trapezes', 'delt_arr', 'biceps'] },
-  tractions: { name: 'Tractions', g: 1, mode: 'pdc', rank: 'tractions', m: ['dorsaux'], s: ['biceps', 'trapezes', 'delt_arr'], bw: true },
-  tractions_lest: { name: 'Tractions lestées', g: 1, mode: 'lest', rank: 'tractions_lest', m: ['dorsaux'], s: ['biceps', 'trapezes', 'delt_arr'], bw: true },
+  tractions: { name: 'Tractions', g: 1, mode: 'pdc', m: ['dorsaux'], s: ['biceps', 'trapezes', 'delt_arr'], bw: true },
+  tractions_lest: { name: 'Tractions lestées', g: 1, mode: 'lest', m: ['dorsaux'], s: ['biceps', 'trapezes', 'delt_arr'], bw: true },
   tirage_haut: { name: 'Tirage grand dorsal poulie haute unilatéral', g: 1, mode: 'kg', m: ['dorsaux'], s: ['biceps', 'trapezes', 'delt_arr'], mach: true, uni: true },
   tirage_horiz: { name: 'Tirage horizontal poulie', g: 1, mode: 'kg', m: ['dorsaux'], s: ['trapezes', 'delt_arr', 'biceps'], mach: true },
   tirage_horiz_mach: { name: 'Tirage horizontal machine', g: 1, mode: 'kg', m: ['dorsaux'], s: ['trapezes', 'delt_arr', 'biceps'], mach: true },
@@ -2008,7 +2076,7 @@ const CATALOG = {
   curl_marteau: { name: 'Curl marteau', g: 1, mode: 'halt', m: ['biceps', 'avant_bras'], s: [] },
   curl_pupitre: { name: 'Curl biceps au pupitre', g: 1, mode: 'kg', m: ['biceps'], s: ['avant_bras'] },
   muscle_up: { name: 'Muscle-up', g: 1, mode: 'pdc', m: ['dorsaux', 'triceps'], s: ['pecs', 'biceps'], bw: true },
-  squat: { name: 'Squat barre', g: 2, mode: 'kg', rank: 'squat', m: ['quadriceps'], s: ['fessiers', 'adducteurs', 'lombaires'] },
+  squat: { name: 'Squat barre', g: 2, mode: 'kg', m: ['quadriceps'], s: ['fessiers', 'adducteurs', 'lombaires'] },
   hack_squat: { name: 'Hack squat', g: 2, mode: 'kg', m: ['quadriceps'], s: ['fessiers'], mach: true },
   sdt_jt: { name: 'Soulevé de terre jambes tendues haltères', alias: 'rdl sdt roumain', g: 2, mode: 'halt', m: ['ischios'], s: ['fessiers', 'lombaires'] },
   leg_ext: { name: 'Leg extension', g: 2, mode: 'kg', m: ['quadriceps'], s: [], mach: true },
@@ -2016,12 +2084,14 @@ const CATALOG = {
   mollets: { name: 'Mollets à la machine', g: 2, mode: 'kg', m: ['mollets'], s: [], mach: true },
   ext_buste_lomb: { name: 'Extension de buste (lombaires)', alias: 'chaise romaine banc bas du dos', g: 2, mode: 'pdc', m: ['lombaires'], s: ['fessiers', 'ischios'] },
   ext_buste_isch: { name: 'Extension de buste (ischios)', alias: 'chaise romaine banc lombaires ischio-jambiers', g: 2, mode: 'pdc', m: ['ischios'], s: ['fessiers', 'lombaires'] },
+  hip_thrust_mach: { name: 'Hip thrust à la machine', alias: 'relevé de bassin fessiers', g: 2, mode: 'kg', m: ['fessiers'], s: ['lombaires', 'ischios'], mach: true, f: true },
   hip_thrust: { name: 'Hip thrust barre', alias: 'relevé de bassin fessiers', g: 2, mode: 'kg', m: ['fessiers'], s: ['lombaires', 'ischios'], f: true },
-  fentes_bulg: { name: 'Fentes bulgares haltères', alias: 'split squat', g: 2, mode: 'halt', m: ['quadriceps', 'fessiers'], s: ['adducteurs'], f: true },
+  fentes_bulg1: { name: 'Fentes bulgares à un haltère', alias: 'split squat', g: 2, mode: 'halt', m: ['quadriceps', 'fessiers'], s: ['adducteurs'], un: true, jb: true, f: true },
+  fentes_bulg: { name: 'Fentes bulgares à deux haltères', alias: 'split squat', g: 2, mode: 'halt', m: ['quadriceps', 'fessiers'], s: ['adducteurs'], jb: true, f: true },
   presse_cuisses: { name: 'Presse à cuisses', alias: 'leg press', g: 2, mode: 'kg', m: ['quadriceps'], s: ['fessiers'], mach: true, f: true },
   sdt_roumain: { name: 'Soulevé de terre roumain barre', alias: 'rdl sdt', g: 2, mode: 'kg', m: ['ischios'], s: ['fessiers', 'lombaires'], f: true },
   abduction: { name: 'Abduction à la machine', alias: 'abducteurs fessiers', g: 2, mode: 'kg', m: ['fessiers'], s: [], mach: true, f: true },
-  kickback: { name: 'Kickback fessiers à la poulie', alias: 'extension de hanche', g: 2, mode: 'kg', m: ['fessiers'], s: ['ischios'], mach: true, uni: true, f: true },
+  kickback: { name: 'Kickback fessiers à la poulie', alias: 'extension de hanche', g: 2, mode: 'kg', m: ['fessiers'], s: ['ischios'], mach: true, uni: true, jb: true, f: true },
   crunch_poulie: { name: 'Crunch poulie', g: 3, mode: 'kg', m: ['abdos'], s: ['obliques'], mach: true },
   releve_barre: { name: 'Relevé de jambes à la barre', g: 3, mode: 'pdc', m: ['abdos'], s: ['obliques'] },
   roulette: { name: 'Roulette abdominale', g: 3, mode: 'pdc', m: ['abdos'], s: ['obliques'] },
@@ -2037,7 +2107,7 @@ const EX_ABS = 'Abdos et gainage', EX_PDC = 'Poids du corps';
 function exLists(q, pdc) {
   const w = q ? q.split(/\s+/).filter(Boolean) : [], plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const T = EX_CLASSES.map(x => x[0]).concat(EX_REST), order = pdc ? [EX_ABS, EX_PDC].concat(T.filter(t => t !== EX_ABS)) : T, by = {};
-  for (const id of Object.keys(CATALOG)) { const c = CATALOG[id]; if (c.f && SEXE !== 'f' && !usedF(id)) continue; if (w.length) { const n = plain(c.name + ' ' + (c.alias || '')); if (!w.every(x => n.includes(x))) continue; } const k = pdc && c.mode === 'pdc' && classOf(id) !== EX_ABS ? EX_PDC : classOf(id); (by[k] = by[k] || []).push(id); }
+  for (const id of Object.keys(CATALOG)) { const c = CATALOG[id]; if (c.f && SEXE !== 'f' && !c.rank && !usedF(id)) continue; if (w.length) { const n = plain(c.name + ' ' + (c.alias || '')); if (!w.every(x => n.includes(x))) continue; } const k = pdc && c.mode === 'pdc' && classOf(id) !== EX_ABS ? EX_PDC : classOf(id); (by[k] = by[k] || []).push(id); }
   return order.filter(t => by[t]).map(t => [t, by[t]]);
 }
 const SEC_SRC = { couche_barre: ['delt_av', 'triceps'], presse_conv: ['delt_av', 'triceps'], militaire_halt: ['triceps'], militaire_machine: ['triceps'],
@@ -2048,9 +2118,9 @@ const TAGS = { dur: 'Série difficile', nrj: "Pas l'énergie", echec: 'Échec :
 const MODES = { kg: 'Charge (barre, machine, poulie)', halt: 'Haltères (charge par haltère)', pdc: 'Poids du corps (répétitions)', lest: 'Poids du corps lesté', sec: 'Durée tenue (secondes)' };
 const RUN_KINDS = { ef: 'Endurance fondamentale', vitesse: 'Vitesse', fractionne: 'Fractionné', test: 'Test' };
 const ABS_RULES = {
-  pause: { label: 'Comme des vacances', bref: '2 séances suffisent pour la semaine', txt: '2 séances suffisent pour valider la semaine ; en dessous, la série casse.' },
-  arret: { label: 'Comme malade', bref: 'ta série de semaines ne casse pas', txt: 'Sous 4 séances, la semaine n\'est pas validée, mais ta série ne casse pas.' },
-  note: { label: 'Juste notée', bref: 'aucun effet sur la semaine', txt: 'Aucun effet : la semaine demande ses 4 séances.' },
+  pause: { label: 'Comme des vacances', get bref() { return suffit(semBas(SEM())) + ' pour la semaine'; }, get txt() { return suffit(semBas(SEM())) + ' pour valider la semaine ; en dessous, la série casse.'; } },
+  arret: { label: 'Comme malade', bref: 'ta série de semaines ne casse pas', get txt() { return 'Sous ' + nSea(SEM()) + ', la semaine n\'est pas validée, mais ta série ne casse pas.'; } },
+  note: { label: 'Juste notée', bref: 'aucun effet sur la semaine', get txt() { return 'Aucun effet : la semaine demande ses ' + nSea(SEM()) + '.'; } },
 };
 const ABS_BASE = {
   malade: { label: 'Malade', rule: 'arret', icon: 'malade' },
@@ -2092,15 +2162,19 @@ const SEUILS = {
     couche_barre: [50, 70, 95, 110, 125, 140, 160], couche_halt: [22, 32, 42, 50, 56, 64, 70], militaire_halt: [18, 26, 32, 38, 42, 48, 54],
     squat: [70, 100, 125, 150, 175, 200, 225], tractions: [1, 8, 16, 19, 23, 26, 30], dips: [1, 11, 22, 29, 37, 45, 53], pompes: [1, 23, 45, 55, 65, 75, 85],
     tractions_lest: [0, 20, 35, 45, 55, 65, 75], dips_lest: [0, 30, 65, 75, 85, 95, 105],
+    rowing_halt: [22, 28, 36, 44, 52, 58, 66], rowing_barre: [45, 65, 80, 100, 115, 130, 145], hip_thrust_mach: [90, 125, 155, 190, 220, 250, 285], hip_thrust: [90, 125, 155, 190, 220, 250, 285],
+    sdt_jt: [32, 44, 54, 66, 76, 88, 98], sdt_roumain: [70, 95, 120, 145, 170, 195, 220], fentes_bulg1: [24, 32, 42, 50, 58, 66, 76], fentes_bulg: [22, 30, 38, 46, 52, 60, 68],
   },
   f: {
     couche_barre: [25, 35, 45, 55, 65, 75, 85], couche_halt: [12, 16, 22, 26, 30, 34, 38], militaire_halt: [8, 12, 16, 20, 24, 28, 32],
-    squat: [45, 65, 80, 95, 110, 125, 140], hip_thrust: [60, 80, 100, 120, 140, 160, 180], tractions: [1, 3, 6, 8, 11, 13, 16], dips: [1, 5, 10, 16, 21, 26, 31], pompes: [1, 12, 23, 32, 40, 49, 58],
+    squat: [45, 65, 80, 95, 110, 125, 140], tractions: [1, 3, 6, 8, 11, 13, 16], dips: [1, 5, 10, 16, 21, 26, 31], pompes: [1, 12, 23, 32, 40, 49, 58],
     tractions_lest: [0, 4, 10, 14, 18, 22, 28], dips_lest: [0, 10, 20, 26, 32, 36, 42],
+    rowing_halt: [12, 18, 22, 26, 30, 36, 40], rowing_barre: [30, 40, 50, 60, 70, 80, 90], hip_thrust_mach: [60, 80, 100, 120, 140, 160, 180], hip_thrust: [60, 80, 100, 120, 140, 160, 180],
+    sdt_jt: [20, 28, 36, 42, 50, 56, 64], sdt_roumain: [45, 60, 80, 95, 110, 125, 140], fentes_bulg1: [14, 18, 24, 28, 34, 38, 42], fentes_bulg: [12, 16, 22, 26, 30, 34, 38],
   },
 };
 const SUR100 = [65, 40, 20, 5, 1];
-const pasDe = ex => EX[ex].per || (EX[ex].kind === 'lest' && SEXE === 'f') ? 2 : 5;
+const pasDe = ex => BX[ex].per || (BX[ex].kind === 'lest' && SEXE === 'f') ? 2 : 5;
 const LEST_REFS = { h: 77.5, f: 57 };
 const PART = [40, 46, 52.5, 57.5, 62.5, 67.5, 72.5], AGE_MIN = 15;
 const TEMPS = {
@@ -2114,44 +2188,53 @@ const TEMPS = {
   },
 };
 let LEST_REF = LEST_REFS.h;
-function setBareme(sexe, age) {
-  SEXE = sexe === 'f' ? 'f' : 'h'; AGE = age;
-  LEST_REF = LEST_REFS[SEXE];
-  const J = GROUPS.find(g => g.id === 'jambes'), f = SEXE === 'f', keep = {};
-  for (const k of ['hip_thrust', 'run5', 'run10']) { keep[k] = EX[k]; delete EX[k]; }
-  J.ex = f ? ['squat', 'hip_thrust'] : ['squat'];
-  if (f) { EX.hip_thrust = { name: 'Hip thrust', kind: 'rm' }; GROUP_OF.hip_thrust = J; CATALOG.hip_thrust.rank = 'hip_thrust'; } else { delete GROUP_OF.hip_thrust; delete CATALOG.hip_thrust.rank; }
-  EX.run5 = keep.run5; EX.run10 = keep.run10;
+const LISTES = { h: ['couche_barre', 'couche_halt', 'pompes', 'dips', 'dips_lest', 'tractions', 'tractions_lest', 'militaire_halt', 'squat', 'run5', 'run10'],
+  f: ['tractions', 'rowing_halt', 'militaire_halt', 'hip_thrust_mach', 'sdt_jt', 'fentes_bulg1', 'run5', 'run10'] };
+const MIN_GR = 4, nbGr = l => GROUPS.filter(g => g.tout.some(e => l.includes(e))).length;
+const listeDef = (l, sexe) => { const d = LISTES[sexe]; return l.length === d.length && d.every(e => l.includes(e)); };
+function cleanListe(l) { const o = Array.isArray(l) ? Object.keys(BX).filter(e => l.includes(e)) : []; return nbGr(o) < MIN_GR ? null : o; }
+function setListe(l) {
+  for (const k of Object.keys(EX)) delete EX[k];
+  for (const id of Object.keys(CATALOG)) delete CATALOG[id].rank;
+  for (const g of GROUPS) { g.ex = g.tout.filter(e => l.includes(e)); for (const e of g.ex) { EX[e] = BX[e]; if (CATALOG[e]) CATALOG[e].rank = e; } }
 }
-const refTime = ex => { const T = TEMPS[SEXE][ex]; return T[Math.max(0, Math.min(T.length - 1, AGE - AGE_MIN))]; };
+function avecListe(l, fn) { const was = Object.keys(EX); setListe(l); try { return fn(); } finally { setListe(was); } }
+function setBareme(sexe, age, liste, sems) {
+  SEXE = sexe === 'f' ? 'f' : 'h'; AGE = age; SEMS = sems || [];
+  LEST_REF = LEST_REFS[SEXE];
+  setListe(cleanListe(liste) || LISTES[SEXE]);
+}
+setListe(LISTES.h);
+function tempsDe(ex, sexe, age) { const T = TEMPS[sexe][ex], r = T[Math.max(0, Math.min(T.length - 1, age - AGE_MIN))]; return PART.map(p => Math.round(r * 100 / p)); }
 const needsBw = () => false;
 function thr(ex) {
-  if (EX[ex].kind === 'time') return PART.map(p => Math.round(refTime(ex) * 100 / p));
+  if (BX[ex].kind === 'time') return tempsDe(ex, SEXE, AGE);
   return SEUILS[SEXE][ex].slice();
 }
-const epley = (load, reps) => reps <= 1 ? load : load * (1 + reps / 30);
+const EPLEY_MAX = 10;
+const epley = (load, reps) => reps <= 1 ? load : load * (1 + Math.min(EPLEY_MAX, reps) / 30);
 function val(p) {
-  const k = EX[p.ex].kind;
+  const k = BX[p.ex].kind;
   if (k === 'rm') return epley(p.kg, p.reps);
   if (k === 'lest') return needsBw(p.ex) ? epley(p.pdc + p.kg, p.reps) - p.pdc : epley(LEST_REF + p.kg, p.reps) - LEST_REF;
   if (k === 'reps') return p.reps;
   return p.sec;
 }
 function rankOf(ex, v, bw) {
-  const t = thr(ex, bw), low = EX[ex].kind === 'time';
+  const t = thr(ex, bw), low = BX[ex].kind === 'time';
   let r = 0;
   for (const x of t) { if (low ? v <= x : v >= x) r++; else break; }
   return r;
 }
 function loadFor(ex, target, reps, bw) {
   const f = reps <= 1 ? 1 : 1 + reps / 30;
-  const b = needsBw(ex) ? bw : LEST_REF, l = EX[ex].kind === 'lest' ? (b + target) / f - b : target / f;
+  const b = needsBw(ex) ? bw : LEST_REF, l = BX[ex].kind === 'lest' ? (b + target) / f - b : target / f;
   return Math.ceil(l / pasDe(ex) - 1e-9) * pasDe(ex) + 0;
 }
 function repsFor(ex, target, load, bw) {
   const b = needsBw(ex) ? bw : LEST_REF;
-  const L = EX[ex].kind === 'lest' ? b + load : load;
-  const T = EX[ex].kind === 'lest' ? b + target : target;
+  const L = BX[ex].kind === 'lest' ? b + load : load;
+  const T = BX[ex].kind === 'lest' ? b + target : target;
   if (L <= 0) return Infinity;
   if (L >= T) return 1;
   const r = Math.max(2, Math.ceil(30 * (T / L - 1) - 1e-9));
@@ -2162,9 +2245,9 @@ const num = v => typeof v === 'number' && Number.isFinite(v);
 function validPerf(p) {
   if (!p || !EX[p.ex] || !isDay(p.d)) return false;
   if (needsBw(p.ex) && (!num(p.pdc) || p.pdc < 35 || p.pdc > 200)) return false;
-  const k = EX[p.ex].kind;
-  if (k === 'rm') return num(p.kg) && p.kg > 0 && p.kg <= 500 && Number.isInteger(p.reps) && p.reps >= 1 && p.reps <= 10;
-  if (k === 'lest') return num(p.kg) && p.kg >= 0 && p.kg <= 200 && Number.isInteger(p.reps) && p.reps >= 1 && p.reps <= 10;
+  const k = BX[p.ex].kind;
+  if (k === 'rm') return num(p.kg) && p.kg > 0 && p.kg <= 500 && Number.isInteger(p.reps) && p.reps >= 1 && p.reps <= 300;
+  if (k === 'lest') return num(p.kg) && p.kg >= 0 && p.kg <= 200 && Number.isInteger(p.reps) && p.reps >= 1 && p.reps <= 300;
   if (k === 'reps') return Number.isInteger(p.reps) && p.reps >= 1 && p.reps <= 300;
   return num(p.sec) && p.sec >= 60 && p.sec <= 36000;
 }
@@ -2202,7 +2285,7 @@ function setCustom(list) {
   }
 }
 function scoreOf(p) { const v = val(p); return { p, v, r: rankOf(p.ex, v, p.pdc) }; }
-const beats = (ex, a, b) => !b || a.r > b.r || (a.r === b.r && (EX[ex].kind === 'time' ? a.v < b.v : a.v > b.v));
+const beats = (ex, a, b) => !b || a.r > b.r || (a.r === b.r && (BX[ex].kind === 'time' ? a.v < b.v : a.v > b.v));
 function bestOf(perfs) {
   const m = {};
   for (const p of perfs) { const s = scoreOf(p); if (beats(p.ex, s, m[p.ex])) m[p.ex] = s; }
@@ -2213,7 +2296,8 @@ function groupState(g, best) {
   const ranks = exs.map(x => x.st ? x.st.r : 0), N = g.ex.length, n = exs.filter(x => x.st).length;
   const sum = ranks.reduce((a, b) => a + b, 0);
   let score;
-  if (GROUP_RULE === 'kbest') score = ranks.slice().sort((a, b) => b - a)[Math.min(KBEST, N) - 1];
+  if (!N) score = 0;
+  else if (GROUP_RULE === 'kbest') score = ranks.slice().sort((a, b) => b - a)[Math.min(KBEST, N) - 1];
   else if (GROUP_RULE === 'tested') score = n ? sum / n : 0;
   else score = sum / N;
   return { g, r: Math.min(7, Math.floor(score + 1e-9)), score, n, N, sum, exs };
@@ -2246,7 +2330,7 @@ function weekStatus(statuts) {
   return out;
 }
 const weekCount = w => w.m + w.c + (COUNT_ABDOS ? w.a : 0);
-const weekOk = w => weekCount(w) >= (w.q || 4);
+const weekOk = w => weekCount(w) >= (w.q || SEM());
 function addDays(d, n) { const dt = dayDate(d); dt.setDate(dt.getDate() + n); return dayStr(dt); }
 function eachDay(a, b, cap = 400) { const out = []; for (let d = a, i = 0; d <= b && i < cap; d = addDays(d, 1), i++) out.push(d); return out; }
 const dayDiff = (a, b) => Math.round((dayDate(b) - dayDate(a)) / 864e5);
@@ -2269,7 +2353,7 @@ function seancePerfs(s, pes) {
     let best = null;
     for (const x of countSeries(e)) {
       const p = Object.assign({ ex: r, pdc, reps: x.reps }, base);
-      if (EX[r].kind !== 'reps') p.kg = x.kg;
+      if (BX[r].kind !== 'reps') p.kg = x.kg;
       if (validPerf(p) && (!best || val(p) > val(best))) best = p;
     }
     if (best) out.push(best);
@@ -2295,7 +2379,7 @@ function replay(data, now) {
   const gr = g0.gs.map(x => x.r);
   const hist = [{ d: '', idx: held, sc: g0.gs.map(x => x.score) }];
   const s0 = isDay(data.season0) ? data.season0 : SEASON0, wst = weekStatus(statuts);
-  const wk = d => { const k = weekKey(d); return weeks[k] || (weeks[k] = { m: 0, a: 0, c: 0, ok: false, q: wst[k] && wst[k].low ? 2 : 4, pre: k < s0 }); };
+  const wk = d => { const k = weekKey(d); return weeks[k] || (weeks[k] = { m: 0, a: 0, c: 0, ok: false, q: quotaOf(k, wst[k] && wst[k].low), pre: k < s0 }); };
   for (const e of ev) {
     if (e.k === 's') {
       const w = wk(e.d);
@@ -2305,7 +2389,7 @@ function replay(data, now) {
       const p = e.p, s = scoreOf(p), b = best[p.ex];
       if (!b) log.push({ d: e.d, k: 'first', ex: p.ex, r: s.r, sid: p.sid });
       else {
-        if (EX[p.ex].kind === 'time' ? s.v < b.v : s.v > b.v) log.push({ d: e.d, k: 'rec', ex: p.ex, sid: p.sid });
+        if (BX[p.ex].kind === 'time' ? s.v < b.v : s.v > b.v) log.push({ d: e.d, k: 'rec', ex: p.ex, sid: p.sid });
         if (s.r > b.r) log.push({ d: e.d, k: 'exup', ex: p.ex, r: s.r, sid: p.sid });
       }
       if (!beats(p.ex, s, b)) continue;
@@ -2341,7 +2425,7 @@ function perfNote(p, best) {
   const s = scoreOf(p), b = best[p.ex], out = [];
   if (!b) out.push('premier test');
   else {
-    if (EX[p.ex].kind === 'time' ? s.v < b.v : s.v > b.v) out.push('record');
+    if (BX[p.ex].kind === 'time' ? s.v < b.v : s.v > b.v) out.push('record');
     if (s.r > b.r) out.push('nouveau rang');
   }
   return out;
@@ -2349,7 +2433,7 @@ function perfNote(p, best) {
 function setTon(c, x) {
   if (c.mode === 'sec' || !Number.isInteger(x.reps)) return 0;
   if (c.mode === 'kg') return (c.uni ? 2 : 1) * x.kg * x.reps;
-  if (c.mode === 'halt') return 2 * x.kg * x.reps;
+  if (c.mode === 'halt') return (c.un ? 1 : 2) * (c.jb ? 2 : 1) * x.kg * x.reps;
   if (c.mode === 'lest') return x.kg * x.reps;
   return 0;
 }
@@ -2500,14 +2584,14 @@ const real = { perfs: [], seances: [], pesees: [], statuts: [], exos: [], mensur
 let data = real, demo = false;
 let db = null, calc = replay(data, today()), days = {}, startDay = '9999-12-31';
 function perfText(p) {
-  const e = EX[p.ex];
-  if (e.kind === 'rm') return fmtKg(p.kg) + ' kg' + (e.per ? ' par haltère' : '') + ' × ' + p.reps;
+  const e = BX[p.ex];
+  if (e.kind === 'rm') return fmtKg(p.kg) + ' kg' + (e.per && !e.un ? ' par haltère' : '') + ' × ' + p.reps;
   if (e.kind === 'lest') return '+' + fmtKg(p.kg) + ' kg × ' + p.reps;
   if (e.kind === 'reps') return plural(p.reps, 'rep');
   return fmtT(p.sec);
 }
 function thrText(ex, t) {
-  const k = EX[ex].kind;
+  const k = BX[ex].kind;
   if (k === 'rm') return nf1.format(t) + ' kg';
   if (k === 'lest') return t > 0 ? '+' + nf1.format(t) + ' kg' : 'sans lest';
   if (k === 'reps') return plural(t, 'rep');
@@ -2520,7 +2604,7 @@ const TYPE_LABEL = { muscu: 'Muscu', cardio: 'Cardio', abdos: 'Abdos' };
 const STATUT_SHORT = { malade: 'malade', blesse: 'blessé', vacances: 'vacances', sport: 'autre sport', deplacement: 'déplacement', decharge: 'décharge' };
 const stShort = t => { const i = stInfo(t), b = ABS_BASE[t]; return STATUT_SHORT[t] && (!b || i.label === b.label) ? STATUT_SHORT[t] : i.label.toLowerCase(); };
 const stIcon = (t, extra) => icon(stInfo(t).icon, 'c-' + stInfo(t).fam + (extra ? ' ' + extra : ''));
-const NOMS = ['Push', 'Dos-biceps', 'Jambes', 'Upper'];
+const NOMS = { h: ['Push', 'Dos-biceps', 'Jambes', 'Upper'], f: ['Bas du corps', 'Haut du corps'] };
 const sLabel = s => s.type === 'muscu' && s.pdc ? (hasAbs(s) ? 'Abdos + PDC' : 'PDC') : TYPE_LABEL[s.type];
 const sIc = s => s.type === 'muscu' && s.pdc ? 'pdc' : s.type;
 const absTxt = x => 'abdos' + (!x.m ? ' à part' : x.m === x.n ? ' en muscu' : ', dont ' + x.m + ' en muscu');
@@ -2550,9 +2634,9 @@ function setText(mode, x) {
 const setsText = (mode, series) => series.map((s, k) => (s.w ? 'échauff. ' : s.t === 'd' && k ? 'dégressive ' : '') + setText(mode, s) + (s.t === 'm' ? ' max' : s.t === 'f' ? ' échec' : '')).join(' · ');
 const plural = (n, one, many) => n + ' ' + (n > 1 ? many || one + 's' : one);
 function logWords(l) {
-  if (l.k === 'first') return EX[l.ex].name + ' : ' + RANKS[l.r] + ' au premier test';
-  if (l.k === 'rec') return 'record sur ' + EX[l.ex].name;
-  if (l.k === 'exup') return EX[l.ex].name + ' passe ' + RANKS[l.r];
+  if (l.k === 'first') return BX[l.ex].name + ' : ' + RANKS[l.r] + ' au premier test';
+  if (l.k === 'rec') return 'record sur ' + BX[l.ex].name;
+  if (l.k === 'exup') return BX[l.ex].name + ' passe ' + RANKS[l.r];
   if (l.k === 'grp') return ({ pecs: 'les pecs passent ', dos: 'le dos passe ', epaules: 'les épaules passent ', jambes: 'les jambes passent ', cardio: 'le cardio passe ' })[l.g] + RANKS[l.r];
   if (l.k === 'week') return l.dech ? 'semaine de décharge validée' : 'semaine validée';
   return gradeName(l.idx);
@@ -3356,7 +3440,7 @@ function lastNamed(nom, d, excludeId) {
 function nomChoices() {
   const seen = [], list = data.seances.filter(s => validSeance(s) && sKind(s) === 'muscu' && s.nom).sort(sortS).reverse();
   for (const s of list) { if (!seen.includes(s.nom)) seen.push(s.nom); if (seen.length >= 6) break; }
-  for (const n of NOMS) if (!seen.includes(n) && seen.length < 6) seen.push(n);
+  for (const n of NOMS[SEXE]) if (!seen.includes(n) && seen.length < 6) seen.push(n);
   return seen;
 }
 function recentExos(type, d, excludeId, limit) {
@@ -3419,11 +3503,11 @@ function weekRange(wk) {
 }
 const byText = (wk, kind) => { const w = calc.wst[wk]; return w ? w.by.filter(t => (stInfo(t).rule === 'pause') === (kind === 'low')).map(t => stInfo(t).label).join(', ') : ''; };
 const wn = (ic, n, t) => '<span class="wn">' + icon(ic, 'c-ok k-' + ic) + '<span><b>' + n + '</b> ' + t + '</span></span>';
-const weekOf = wk => calc.weeks[wk] || { m: 0, a: 0, c: 0, ok: false, q: calc.wst[wk] && calc.wst[wk].low ? 2 : 4, pre: wk < calc.s0 };
+const weekOf = wk => calc.weeks[wk] || { m: 0, a: 0, c: 0, ok: false, q: quotaOf(wk, calc.wst[wk] && calc.wst[wk].low), pre: wk < calc.s0 };
 function toValidate(w, wk) {
   if (calc.wst[wk] && calc.wst[wk].freeze) return 'Semaine gelée (' + esc(byText(wk, 'freeze').toLowerCase()) + ') : rien à rattraper, ta série ne casse pas';
   const left = Math.max(0, w.q - weekCount(w));
-  return 'Reste ' + plural(left, 'séance') + (w.q < 4 ? ' : ' + esc(byText(wk, 'low').toLowerCase()) + ', 2 suffisent cette semaine' : '');
+  return 'Reste ' + plural(left, 'séance') + (calc.wst[wk] && calc.wst[wk].low ? ' : ' + esc(byText(wk, 'low').toLowerCase()) + ', ' + w.q + (w.q > 1 ? ' suffisent' : ' suffit') + ' cette semaine' : '');
 }
 const diaHtml = (wk, label) => '<i class="dia on' + (wk === popWeek ? ' pop' : '') + '"' + (label ? ' role="img" aria-label="Semaine validée"' : ' aria-hidden="true"') + '></i>';
 function renderCal(dir) {
@@ -3568,7 +3652,7 @@ function renderNext() {}
 function startNext() {}
 function painOver() {}
 function nextText(ex, s, bw) {
-  const k = EX[ex].kind, b = num(bw) ? bw : s && s.p.pdc ? s.p.pdc : bw;
+  const k = BX[ex].kind, b = num(bw) ? bw : s && s.p.pdc ? s.p.pdc : bw;
   if (needsBw(ex) && !num(b)) return 'Ajoute une pesée pour voir le barème.';
   const t = thr(ex, b);
   if (!s) return 'Pas encore testé : compte comme ' + RANKS[0] + '. ' + RANKS[1] + ' ' + (k === 'time' ? 'sous ' + fmtT(t[0]) + ', ' + RANKS[7] + ' sous ' + fmtT(t[6]) : k === 'reps' ? 'dès ' + thrText(ex, t[0]) + ', ' + RANKS[7] + ' à ' + thrText(ex, t[6]) : 'avec ' + tryText(ex, 1, null, b)) + '.';
@@ -3580,7 +3664,7 @@ function nextText(ex, s, bw) {
 }
 function exProgress(e, s, bw) {
   if (!s || s.r >= 7) return s ? 1 : 0;
-  const t = thr(e, s.p.pdc || bw), hi = t[s.r], low = EX[e].kind === 'time';
+  const t = thr(e, s.p.pdc || bw), hi = t[s.r], low = BX[e].kind === 'time';
   const lo = s.r > 0 ? t[s.r - 1] : low ? hi * 1.25 : 0;
   const q = low ? (lo - s.v) / (lo - hi) : (s.v - lo) / (hi - lo);
   return Math.max(0, Math.min(1, q));
@@ -3588,7 +3672,7 @@ function exProgress(e, s, bw) {
 function loadsOf(e) {
   if (CATALOG[e] && CATALOG[e].mode === 'halt') return HALT;
   const l = [], pas = pasDe(e);
-  for (let v = EX[e].kind === 'lest' ? pas : 20; v <= 300; v += pas) l.push(v);
+  for (let v = BX[e].kind === 'lest' ? pas : 20; v <= 300; v += pas) l.push(v);
   return l;
 }
 function waysTo(e, x, p, bw) {
@@ -3599,7 +3683,7 @@ function waysTo(e, x, p, bw) {
   return b ? [a, b] : [a];
 }
 function tryText(e, r, st, bw) {
-  const k = EX[e].kind, x = thr(e, bw)[r - 1];
+  const k = BX[e].kind, x = thr(e, bw)[r - 1];
   if (k === 'reps') return plural(x, 'rep');
   if (k === 'time') return 'sous ' + fmtT(x);
   const w = waysTo(e, x, st && st.p, bw), one = o => (k === 'lest' ? '+' : '') + fmtNum(o.kg) + '\u00a0kg\u00a0×\u00a0' + o.reps;
@@ -3616,12 +3700,13 @@ function pathsOf(x, T, bw) {
 const gainsOf = l => l.reduce((a, o) => a + o.gain, 0);
 const LE = { pecs: 'les pecs', dos: 'le dos', epaules: 'les épaules', jambes: 'les jambes', cardio: 'le cardio' };
 function tryRow(o, bw, full) {
-  const time = EX[o.e].kind === 'time', to = tryText(o.e, o.r, o.st, bw).split(' ou ');
+  const time = BX[o.e].kind === 'time', to = tryText(o.e, o.r, o.st, bw).split(' ou ');
   const here = o.st ? RANKS[o.st.r] + (time ? ' en ' : ' avec ') + perfText(o.st.p).replace(' par haltère', '').replace(/ /g, '\u00a0') : 'jamais testé' + (full && o.gain > 1 ? ', +' + o.gain + ' rangs' : '');
-  return '<li><button type="button" data-ex="' + o.e + '"><span><b>' + esc(EX[o.e].name) + '</b><small>' + esc(here) + (o.bare ? ' · après les ' + EX[o.bare].name.toLowerCase() + ' sans lest' : '') + '</small></span><em>'
+  return '<li><button type="button" data-ex="' + o.e + '"><span><b>' + esc(BX[o.e].name) + '</b><small>' + esc(here) + (o.bare ? ' · après les ' + BX[o.bare].name.toLowerCase() + ' sans lest' : '') + '</small></span><em>'
     + (o.st || full ? '<small>' + RANKS[o.r] + (time ? '' : ' avec') + '</small>' : '') + to.map(esc).join('<br>ou ') + '</em></button></li>';
 }
 function nextHtml(gs, T, bw) {
+  gs = gs.filter(x => x.N);
   const n = gs.filter(x => x.r >= T).length, below = gs.filter(x => x.r < T).sort((a, b) => b.score - a.score), nb = Math.max(1, 4 - n), top = below.slice(0, nb), other = below.slice(nb);
   const dots = '<span class="fd" aria-hidden="true">' + [0, 1, 2, 3].map(i => '<i class="dia' + (i < n ? ' on' : '') + '"></i>').join('') + '</span>';
   let h = '<div class="cond2">' + dots + '<span><b>' + n + ' sur 4</b> : il manque ' + (nb === 1 ? LE[top[0].g.id] || top[0].g.name : nb + ' groupes') + '</span></div>' + (T === 1 ? '<p class="small">Charges barre comprise. Échauffe-toi, monte par paliers, et arrête à la moindre douleur.</p>' : '');
@@ -3637,7 +3722,7 @@ function nextHtml(gs, T, bw) {
   h += '<details class="more"><summary>' + (rest.length || other.length ? 'Autres voies' : 'Comment ça compte') + '</summary>'
     + rest.map(o => { const s = gainsOf(o.P.rest); return title(o.x, '+1 rang par ligne, il en faut ' + o.P.need) + rows(o.P.rest) + (s < o.P.need ? '<p class="small">Toutes ensemble : +' + plural(s, 'rang') + '. Pas suffisant sans ' + (o.P.need - s > 1 ? o.P.need - s + ' rangs' : '1 rang') + ' de la liste du dessus.</p>' : ''); }).join('')
     + other.map(x => { const P = pathsOf(x, T, bw), l = P.first.concat(P.rest), s = gainsOf(l); return title(x, left(x, P)) + rows(l, true) + (s < P.need ? '<p class="small">Toutes ensemble : +' + plural(s, 'rang') + '. Pas suffisant d\'un coup : il en manquera ' + (P.need - s) + '.</p>' : ''); }).join('')
-    + '<p class="small">Il faut 4 groupes sur 5 au rang ' + RANKS[T] + ' ; le 5e n\'est pas obligatoire. Un exercice qui monte d\'un rang donne 1 rang à son groupe' + (nb === 1 ? ' : ' + LE[top[0].g.id] + ', ' + left(top[0], pathsOf(top[0], T, bw)) : '') + '. À tenter un jour en forme, après une montée en charge. Barèmes ' + barQui() + ' : <a href="#regles">d\'où ils viennent</a>.</p></details>';
+    + '<p class="small">' + (gs.length > 4 ? 'Il faut 4 groupes sur 5 au rang ' + RANKS[T] + ' ; le 5e n\'est pas obligatoire.' : 'Il faut tes 4 groupes au rang ' + RANKS[T] + ' : ta liste laisse le cinquième vide.') + ' Un exercice qui monte d\'un rang donne 1 rang à son groupe' + (nb === 1 ? ' : ' + LE[top[0].g.id] + ', ' + left(top[0], pathsOf(top[0], T, bw)) : '') + '. À tenter un jour en forme, après une montée en charge. Barèmes ' + barQui() + ' : <a href="#regles">d\'où ils viennent</a>.</p></details>';
   return h;
 }
 let heroKey = '';
@@ -3652,22 +3737,23 @@ function renderRangs() {
   renderMont(g);
   if (R >= 7) {
     $('#nextTitle').textContent = 'Tu es au sommet';
-    $('#nextBody').innerHTML = '<p class="small">' + RANKS[7] + ' est le dernier grade. Le cinquième groupe donne les paliers : II quand il atteint ' + RANKS[6] + ', III quand il atteint ' + RANKS[7] + '.</p>';
+    $('#nextBody').innerHTML = '<p class="small">' + RANKS[7] + ' est le dernier grade. Le cinquième groupe donne les paliers : II quand il atteint ' + RANKS[6] + ', III quand il atteint ' + RANKS[7] + '.' + (gs.every(x => x.N) ? '' : ' Le tien est vide : coche un de ses exercices pour les gagner.') + '</p>';
   } else {
     $('#nextTitle').textContent = 'Pour devenir ' + UP[R + 1];
     $('#nextBody').innerHTML = nextHtml(gs, R + 1, bw);
   }
-  $('#groups').innerHTML = gs.map((x, i) => {
+  $('#groups').innerHTML = gs.filter(x => x.N).concat(gs.filter(x => !x.N)).map((x, i) => {
+    if (!x.N) return '<button type="button" class="grv" data-act="liste" style="--i:' + i + '">' + ins(0, 0, true) + '<b>' + x.g.name + '</b><small>pas dans ta liste</small>' + icon('next', 'chev') + '</button>';
     const gq = x.r >= 7 ? 1 : Math.max(0, Math.min(1, x.score - x.r));
     return '<details class="grp" style="--i:' + i + '" data-g="' + x.g.id + '"' + (openG.has(x.g.id) ? ' open' : '') + '><summary>' + ins(x.r, 0, true) + '<span class="gt"><b>' + x.g.name + '</b><span class="gbar"><i style="width:' + gq * 100 + '%"></i></span></span><span class="gr">' + RANKS[x.r] + (x.n < x.N ? '<small>' + x.n + ' exo' + (x.n > 1 ? 's' : '') + ' sur ' + x.N + '</small>' : '') + '</span>' + icon('next', 'chev') + '</summary>' + x.exs.map(y => exRow(y.e, y.st)).join('') + '</details>';
   }).join('');
   const F = { ok: 'validée', gel: 'gelée (malade ou blessé)', cours: 'en cours', non: 'non validée', avant: 'avant la saison' };
   if (today() < calc.s0) {
     $('#assid').innerHTML = '<p class="big1">Saison 1 : ' + fmtLong(calc.s0) + '</p><p class="small">Le compte des semaines part de là. D\'ici le ' + fmtDM(calc.s0) + ', tes séances comptent pour tes records et ton grade.</p>'
-      + '<p class="small"><i class="dia on" aria-hidden="true"></i> Semaine validée : 4 séances, ou 2 en vacances.</p>';
+      + '<p class="small"><i class="dia on" aria-hidden="true"></i> Semaine validée : ' + nSea(SEM()) + ', ou ' + semBas(SEM()) + ' en vacances.</p>';
   } else $('#assid').innerHTML = '<div class="as3"><div><b>' + calc.weeksOk + '</b><span>semaine' + (calc.weeksOk > 1 ? 's validées' : ' validée') + '</span></div><div><b>' + calc.streak + '</b><span>d\'affilée</span></div><div><b>' + calc.bestStreak + '</b><span>record d\'affilée</span></div></div>'
     + '<div class="frise" role="img" aria-label="Tes 12 dernières semaines">' + calc.frise.map(f => '<span class="fw f-' + f.s + '" title="Semaine ' + isoWeek(f.k) + ' : ' + F[f.s] + '"><i></i><small>' + isoWeek(f.k) + '</small></span>').join('') + '</div>'
-    + '<p class="lg1"><span class="fw f-ok"><i></i></span>validée : 4 séances (2 en vacances)<span class="fw f-gel"><i></i></span>gelée : malade ou blessé, série intacte</p>';
+    + '<p class="lg1"><span class="fw f-ok"><i></i></span>validée : ' + nSea(SEM()) + ' (' + semBas(SEM()) + ' en vacances)<span class="fw f-gel"><i></i></span>gelée : malade ou blessé, série intacte</p>';
   const bil = data.perfs.filter(x => validPerf(x) && x.src === 'bilan'), order = Object.keys(EX);
   bil.sort((a, b) => order.indexOf(a.ex) - order.indexOf(b.ex));
   $('#bil26').hidden = !bil.length; 
@@ -3676,7 +3762,7 @@ function renderRangs() {
 }
 function exRow(e, s) {
   const to = versText(e, s, bwNow());
-  return '<button class="ex' + (s ? '' : ' none') + '" type="button" data-ex="' + e + '"><span class="n">' + EX[e].name + '</span><span class="r">' + (s ? ins(s.r, 0, true) + RANKS[s.r] : 'Non testé · ' + RANKS[0]) + '</span>'
+  return '<button class="ex' + (s ? '' : ' none') + '" type="button" data-ex="' + e + '"><span class="n">' + BX[e].name + '</span><span class="r">' + (s ? ins(s.r, 0, true) + RANKS[s.r] : 'Non testé · ' + RANKS[0]) + '</span>'
     + (s ? '<span class="pf">' + esc(perfText(s.p)) + (to ? ' · ' + to : '') + '</span>' : '') + '</button>';
 }
 function perfWhen(p) {
@@ -3684,7 +3770,7 @@ function perfWhen(p) {
 }
 function histPerf(p) {
   const del = p.src === 'seance' ? '' : '<button class="del" type="button" data-del="perfs/' + esc(p.id) + '">Supprimer</button>';
-  return '<li><span>' + EX[p.ex].name + ' · ' + esc(perfText(p)) + '<br><small>' + perfWhen(p) + '</small></span>' + del + '</li>';
+  return '<li><span>' + BX[p.ex].name + ' · ' + esc(perfText(p)) + '<br><small>' + perfWhen(p) + '</small></span>' + del + '</li>';
 }
 let sheetEx = null, sheetKind = '';
 let sheetT = 0;
@@ -3716,15 +3802,15 @@ function closeSheet() {
 const sheetOpen = () => !$('#sheet').hidden && !sheetT;
 const head = (title, sub) => '<div class="shead"><div>' + (sub ? '<p class="small">' + esc(sub) + '</p>' : '') + '<h2 id="shTitle">' + esc(title) + '</h2></div><button class="close" type="button" data-close aria-label="Fermer">×</button></div>';
 let exReps = 1;
-const isLoad = e => EX[e].kind === 'rm' || EX[e].kind === 'lest';
+const isLoad = e => BX[e].kind === 'rm' || BX[e].kind === 'lest';
 function versText(e, s, bw) {
-  if (!s || s.r >= 7 || (EX[e].kind === 'time' && !s.r)) return '';
+  if (!s || s.r >= 7 || (BX[e].kind === 'time' && !s.r)) return '';
   return Math.min(99, Math.round(exProgress(e, s, bw) * 100)) + '\u00a0% vers ' + RANKS[s.r + 1];
 }
 function recAt(e, n, bw) {
   let m = null;
-  for (const id of Object.keys(CATALOG)) if (CATALOG[id].rank === e) {
-    const rm = exRecords(exHistory(data.seances, id), CATALOG[id].mode).rm;
+  if (CATALOG[e]) {
+    const rm = exRecords(exHistory(data.seances, e), CATALOG[e].mode).rm;
     for (let k = n; k <= 10; k++) if (rm[k] && (!m || rm[k].kg > m.kg || rm[k].kg === m.kg && rm[k].reps > m.reps)) m = rm[k];
   }
   return m && { kg: m.kg, reps: m.reps, r: rankOf(e, val({ ex: e, kg: m.kg, reps: n, pdc: bw }), bw) };
@@ -3739,7 +3825,7 @@ function twinText(e, s) {
   if (s.v < from[0] || s.v > from[6]) return '';
   const x = to[i] + (s.v - from[i]) / (from[i + 1] - from[i]) * (to[i + 1] - to[i]);
   if (e === w) return 'Au barème, elle vaut environ ' + plural(Math.round(x), 'rep') + ' sans lest.';
-  const o = calc.best[w], n = o ? o.p.reps : 8, kg = Math.round((LEST_REF + x) / (n > 1 ? 1 + n / 30 : 1) - LEST_REF);
+  const o = calcDe(w).best[w], n = o ? Math.min(EPLEY_MAX, o.p.reps) : 8, kg = Math.round((LEST_REF + x) / (n > 1 ? 1 + n / 30 : 1) - LEST_REF);
   return kg > 0 ? 'Au barème, elle vaut environ +' + fmtNum(kg) + '\u00a0kg\u00a0×\u00a0' + n + '.' : '';
 }
 const LIEN = (u, t) => '<a href="' + u + '">' + t + '</a>', PMC = 'https://pmc.ncbi.nlm.nih.gov/articles/';
@@ -3754,24 +3840,35 @@ const D_TOUS = {
   couche_halt: 'le couché barre des mêmes personnes, moins 10 % pour les deux haltères réunis, un choix de l\'app (' + L_HALT + ' mesure 17 %)',
   tractions_lest: 'l\'échelle des tractions, convertie en kilos par la formule de l\'app',
   dips_lest: 'l\'échelle des tractions lestées, avec l\'écart entre dips et tractions mesuré à un ' + L_STREET, run5: D_COURSE, run10: D_COURSE,
+  rowing_halt: 'l\'échelle du rowing barre, à 45 % par haltère, la conversion du couché haltères : un choix de l\'app',
+  sdt_jt: 'l\'échelle du soulevé de terre roumain à la barre, à 45 % par haltère, la conversion du couché haltères : un choix de l\'app',
+  hip_thrust_mach: 'provisoire : aucune mesure trouvée sur machine, c\'est l\'échelle du hip thrust à la barre. La charge affichée change d\'une machine à l\'autre : compare-toi sur la même',
+  fentes_bulg: 'l\'échelle des fentes bulgares à la barre, à 45 % par haltère, la conversion du couché haltères : un choix de l\'app',
+  fentes_bulg1: 'provisoire : aucune mesure trouvée avec un seul haltère. C\'est la moitié de la charge des fentes bulgares à la barre, un choix de l\'app',
 };
+const D_FENTES = { h: 'mesurées chez 112 hommes qui s\'entraînent (' + ETUDES(['PMC10437032', 'https://jhk.termedia.pl/Reliability-and-Validity-of-the-Load-Velocity-Relationship-nfor-Predicting-the-1,205096,0,2.html', 'PMC3905302']) + ')', f: 'mesurées chez 12 femmes qui s\'entraînent (' + ETUDES(['PMC3905302']) + ')' };
 const D_SEXE = {
   h: { couche_barre: 'le couché de 120 hommes entraînés en salle (' + ETUDES(['PMC9944492', 'PMC9465738', 'PMC11679921', 'PMC8439697', 'PMC12372150', 'PMC5548165', 'https://mdpi.com/2076-3417/15/20/10874']) + ')',
     squat: 'le squat de 91 hommes entraînés en salle (' + ETUDES(['PMC9944492', 'PMC9465738', 'PMC12127943', 'PMC5548165']) + ')',
     militaire_halt: 'le militaire assis, à la barre guidée, de ' + L_MILI + ', à charge totale égale avec deux haltères, un choix de l\'app',
+    rowing_barre: 'le rowing barre de 14 hommes qui s\'entraînent depuis 2 ans ou plus (' + ETUDES(['PMC10675667']) + ')',
+    hip_thrust: 'le hip thrust de 16 hommes qui s\'entraînent (' + ETUDES(['PMC10048953']) + ')',
+    sdt_roumain: 'le soulevé de terre roumain de 24 hommes qui s\'entraînent (' + ETUDES(['https://pubmed.ncbi.nlm.nih.gov/23867152/']) + ')',
     tractions: 'les tractions de ' + L_MARINES + ' ; en salle, ' + L_SALLE + ' en font 14 en moyenne, contre 18 : cette échelle est donc dure', dips: 'les dips de ' + L_SALLE, pompes: 'les pompes de ' + L_SALLE },
   f: { couche_barre: 'le couché de 52 femmes entraînées en salle (' + ETUDES(['PMC9944492', 'PMC11679921', 'PMC8439697', 'PMC12372150']) + ')',
     squat: 'le squat de 17 femmes entraînées en salle (' + ETUDES(['PMC9944492']) + ')',
     hip_thrust: 'le hip thrust de 36 femmes qui s\'entraînent (' + ETUDES(['https://www.mdpi.com/2075-4663/8/12/151', 'https://www.mdpi.com/1660-4601/20/6/4888']) + '), arrondi à un disque de 10 kg de chaque côté par rang',
+    rowing_barre: 'le rowing barre de 14 femmes qui s\'entraînent depuis 2 ans ou plus (' + ETUDES(['PMC10675667']) + ')',
+    sdt_roumain: 'aucune mesure trouvée chez les femmes ; c\'est l\'échelle des hommes à 65 %, l\'écart entre 16 femmes et 16 hommes au soulevé de terre (' + ETUDES(['PMC10048953']) + ')',
     militaire_halt: 'l\'échelle des hommes à 56 %, l\'écart entre les charges des femmes et des hommes chez ' + L_APPLI + ' qui notent leurs séances ; aucune étude trouvée sur des femmes en salle',
     tractions: 'les tractions des ' + L_PFT + ' femmes, avec les écarts mesurés chez ' + L_FEMMES, pompes: 'les pompes de ' + L_FEMMES + ' femmes',
     dips: 'aucune mesure trouvée chez les femmes ; c\'est l\'échelle des tractions, avec l\'écart entre dips et tractions de ' + L_SALLE },
 };
-const dOu = e => D_TOUS[e] || D_SEXE[SEXE][e];
+const dOu = e => (D_TOUS[e] || D_SEXE[SEXE][e]) + (/^fentes/.test(e) ? ', ' + D_FENTES[SEXE] : '');
 function baremeTable(e, s, bw) {
-  const k = EX[e].kind, load = isLoad(e), t = thr(e, bw), at = load ? t.map(x => loadFor(e, x, exReps, bw)) : t;
+  const k = BX[e].kind, load = isLoad(e), t = thr(e, bw), at = load ? t.map(x => loadFor(e, x, exReps, bw)) : t;
   const R = s ? s.r : -1;
-  const unit = k === 'rm' ? 'Charge' + (EX[e].per ? ' par haltère' : '') : k === 'lest' ? 'Lest' : k === 'reps' ? 'Reps d\'affilée' : 'Temps';
+  const unit = k === 'rm' ? 'Charge' + (BX[e].un ? ' de l\'haltère' : BX[e].per ? ' par haltère' : '') : k === 'lest' ? 'Lest' : k === 'reps' ? 'Reps d\'affilée' : 'Temps';
   let h = '<table class="bareme"><thead><tr><th>Rang</th><th>' + unit + '</th></tr></thead><tbody>';
   const libre = k === 'lest' ? at.filter(x => x <= 0).length : 0;
   h += '<tr class="' + (R === 0 ? 'me' : '') + '"><td>' + ins(0, 0, true) + RANKS[0] + '</td><td class="nw">' + (k === 'time' ? 'plus lent' : libre ? 'dépassé' : 'en dessous') + '</td></tr>';
@@ -3780,27 +3877,29 @@ function baremeTable(e, s, bw) {
 }
 function mineText(e, bw) {
   const o = recAt(e, exReps, bw);
-  return o ? 'ton record : ' + (EX[e].kind === 'lest' ? '+' : '') + fmtKg(o.kg) + '\u00a0kg' + (o.reps !== exReps ? '\u00a0×\u00a0' + o.reps : '') : 'pas encore de série';
+  return o ? 'ton record : ' + (BX[e].kind === 'lest' ? '+' : '') + fmtKg(o.kg) + '\u00a0kg' + (o.reps !== exReps ? '\u00a0×\u00a0' + o.reps : '') : 'pas encore de série';
 }
 function stepReps(d) {
   if (!sheetEx || !isLoad(sheetEx) || !$('#brT')) return;
   exReps = Math.max(1, Math.min(10, exReps + d));
-  const e = sheetEx, s = calc.best[e] || null, bwC = bwNow(), bw = num(bwC) ? bwC : s && s.p.pdc ? s.p.pdc : bwC;
+  const e = sheetEx, s = calcDe(e).best[e] || null, bwC = bwNow(), bw = num(bwC) ? bwC : s && s.p.pdc ? s.p.pdc : bwC;
   $('#brN').textContent = plural(exReps, 'rep');
   $('#brMine').textContent = mineText(e, bw);
   $('#brT').innerHTML = baremeTable(e, s, bw);
   $$('[data-rp]').forEach(b => { b.disabled = exReps + Number(b.dataset.rp) < 1 || exReps + Number(b.dataset.rp) > 10; });
 }
 function openEx(e) {
-  const s = calc.best[e] || null, k = EX[e].kind, g = GROUP_OF[e];
+  const C = calcDe(e), s = C.best[e] || null, k = BX[e].kind, g = GROUP_OF[e];
   if (sheetEx !== e) exReps = 1;
   sheetEx = e;
   const bwC = bwNow(), bw = num(bwC) ? bwC : s && s.p.pdc ? s.p.pdc : bwC, to = versText(e, s, bw);
-  let h = head(EX[e].name, g.name);
+  let h = head(BX[e].name, g.name);
+  if (!EX[e]) h += '<p class="small">Hors de ta liste : il ne compte pas pour ton grade. <button type="button" class="link" data-act="liste">Choisir tes exercices</button></p>';
   h += s ? '<p>Meilleure perf : <b>' + esc(perfText(s.p)) + '</b>. Rang <b>' + RANKS[s.r] + '</b>' + (to ? ', ' + to : '') + '.</p>' + (to ? '<span class="exbar" aria-hidden="true"><i style="width:' + exProgress(e, s, bw) * 100 + '%"></i></span>' : '')
-    : '<p>Pas encore testé : il compte comme ' + RANKS[0] + ' dans la moyenne du groupe.</p>';
+    : '<p>Pas encore testé' + (EX[e] ? ' : il compte comme ' + RANKS[0] + ' dans la moyenne du groupe' : '') + '.</p>';
   if (s && needsBw(e) && num(s.p.pdc) && num(bw) && Math.abs(s.p.pdc - bw) >= 0.05) h += '<p class="small">Cette perf est jugée à ton poids de ce jour-là, ' + nf1.format(s.p.pdc) + '\u00a0kg : son rang reste acquis.</p>';
   if (s && s.r < 7) h += '<p class="small">' + esc(nextText(e, s, bw)) + '</p>';
+  if (BX[e].prov) h += '<p class="small"><b>Barème provisoire</b> : aucune mesure trouvée sur ce mouvement.</p>';
   const twin = twinText(e, s);
   if (twin) h += '<p class="small">' + esc(twin) + '</p>';
   if (needsBw(e) && !num(bw)) h += '<p class="err">Ajoute une pesée pour voir le barème.</p>';
@@ -3812,9 +3911,9 @@ function openEx(e) {
         : ', quel que soit ton poids de corps. Sur 100 personnes bien entraînées, environ ' + SUR100[0] + ' arrivent à ' + RANKS[3] + ', ' + SUR100[1] + ' à ' + RANKS[4] + ', ' + SUR100[2] + ' à ' + RANKS[5] + ', ' + SUR100[3] + ' à ' + RANKS[6] + ', et ' + (FEM() ? 'une seule' : 'un seul') + ' à ' + RANKS[7] + '.</p>')
       + '<p class="small">D\'où vient l\'échelle : ' + dOu(e) + '. <a href="#regles">Tous les barèmes</a></p>'
       + (pair || isLoad(e) ? '<p class="small">' + (pair ? 'Avec ou sans lest, c\'est la même échelle, aux arrondis près : ' + pair[0] + ' reps sans lest et +' + fmtNum(pair[1]) + '\u00a0kg sur 1 rep valent tous les deux ' + RANKS[3] + '. ' : '')
-      + (isLoad(e) ? 'Le barème est fixé sur 1 rep ; l\'app le convertit pour 2 à 10 reps par la formule d\'Epley' + (k === 'lest' ? ', sur ' + refKg() + ' plus le lest' : '') + ', puis arrondit au-dessus, à un poids qui existe en salle. Ton rang vient de ta meilleure série, quel que soit son nombre de reps.' : '') + '</p>' : '');
+      + (isLoad(e) ? 'Le barème est fixé sur 1 rep ; l\'app le convertit pour 2 à 10 reps par la formule d\'Epley' + (k === 'lest' ? ', sur ' + refKg() + ' plus le lest' : '') + ', puis arrondit au-dessus, à un poids qui existe en salle. Ton rang vient de ta meilleure série ; au-delà de 10 reps, elle compte comme 10.' : '') + '</p>' : '');
   }
-  const mine = calc.perfs.filter(p => p.ex === e).sort((a, b) => a.d < b.d ? 1 : -1);
+  const mine = C.perfs.filter(p => p.ex === e).sort((a, b) => a.d < b.d ? 1 : -1);
   if (mine.length > 1) h += perfChart(e, mine, bw);
   h += '<h2 class="sec">Tes perfs</h2><ul class="hist">' + (mine.length ? mine.slice(0, 12).map(histPerf).join('') : '<li><span class="small">Aucune pour l\'instant. Note une série dans une séance.</span></li>') + '</ul>';
   if (CATALOG[e]) h += '<p><button class="link" type="button" data-exo="' + e + '">Historique complet et records par répétitions</button></p>';
@@ -3919,14 +4018,14 @@ function spark(vals) {
   return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><polyline points="' + pts.trim() + '"/><circle cx="' + (W - 4) + '" cy="' + Y(vals[vals.length - 1]).toFixed(1) + '" r="2.4"/></svg>';
 }
 function perfChart(e, mine, bw) {
-  const k = EX[e].kind, list = mine.filter(p => p.src !== 'bilan').slice().sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+  const k = BX[e].kind, list = mine.filter(p => p.src !== 'bilan').slice().sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
   if (list.length < 2) return '';
   if (k === 'rm' || k === 'lest') {
     const pos = p => { const v = val(p), r = rankOf(e, v, p.pdc || bw); return { r, x: r + exProgress(e, { p, v, r }, bw) }; };
     const pts = list.map(p => { const o = pos(p); return { d: p.d, v: o.x, tip: fmtDM(p.d) + ' · ' + perfText(p) + ' · ' + RANKS[o.r] }; });
     const lo = Math.floor(Math.min(...pts.map(p => p.v))), hi = Math.min(7, Math.ceil(Math.max(...pts.map(p => p.v))) + 1), lines = [];
     for (let r = Math.max(0, lo); r <= hi; r++) lines.push({ v: r, label: RANKS[r] });
-    return '<h2 class="sec">Évolution</h2>' + chartHtml(pts, { lines, fmt: () => '', label: 'Évolution sur ' + EX[e].name }) + '<p class="small">Ta place sur le barème avec ta meilleure série de chaque séance. Lignes pointillées : les rangs.</p>';
+    return '<h2 class="sec">Évolution</h2>' + chartHtml(pts, { lines, fmt: () => '', label: 'Évolution sur ' + BX[e].name }) + '<p class="small">Ta place sur le barème avec ta meilleure série de chaque séance. Lignes pointillées : les rangs.</p>';
   }
   const pts = list.map(p => ({ d: p.d, v: val(p), tip: fmtDM(p.d) + ' · ' + perfText(p) }));
   const lines = [];
@@ -3937,7 +4036,7 @@ function perfChart(e, mine, bw) {
     for (const x of keep) lines.push({ v: x, label: RANKS[t.indexOf(x) + 1] });
   }
   const fmt = k === 'time' ? v => fmtT(v) : v => nf1.format(v);
-  return '<h2 class="sec">Évolution</h2>' + chartHtml(pts, { lines, fmt, label: 'Évolution sur ' + EX[e].name }) + '<p class="small">' + (k === 'time' ? 'Ton temps, sortie par sortie.' : 'Ton maximum de répétitions, séance par séance.') + ' Lignes pointillées : seuils des rangs.</p>';
+  return '<h2 class="sec">Évolution</h2>' + chartHtml(pts, { lines, fmt, label: 'Évolution sur ' + BX[e].name }) + '<p class="small">' + (k === 'time' ? 'Ton temps, sortie par sortie.' : 'Ton maximum de répétitions, séance par séance.') + ' Lignes pointillées : seuils des rangs.</p>';
 }
 let stKind = 'mois', stOff = 0, stA = '', stB = '', stSel = '', stAll = false, stKey = '';
 function rangeText(a, b) {
@@ -4210,17 +4309,18 @@ function renderPoids() {
     : item('w:' + w.id, icon('pesee', 'c-gold'), nf1.format(w.kg) + ' kg', fmtD(w.d))).join('') + '</ul>' + (every.length > 12 ? '<p><button type="button" class="link" data-act="wall">' + (wAll ? 'Réduire la liste' : 'Voir les ' + every.length + ' pesées') + '</button></p>' : '') : '';
 }
 function trophy(e, s, bw) {
-  const k = EX[e].kind, name = EX[e].name;
+  const k = BX[e].kind, name = BX[e].name;
   if (!s) return '<button type="button" class="tro none" data-ex="' + e + '"><span class="ti">' + ins(0, 0, true) + '<em>' + RANKS[0] + '</em></span><span class="tb"><b>' + name + '</b><span class="tv">Pas encore testé</span><small>' + esc(nextText(e, null, bw).replace('Pas encore testé : compte comme ' + RANKS[0] + '. ', '')) + '</small></span></button>';
   const q = exProgress(e, s, bw);
-  const big = EX[e].per ? fmtKg(s.p.kg) + ' kg × ' + s.p.reps : perfText(s.p);
-  return '<button type="button" class="tro" data-ex="' + e + '"><span class="ti">' + ins(s.r, 0, true) + '<em>' + RANKS[s.r] + '</em></span><span class="tb"><b>' + name + '</b><span class="tv">' + esc(big) + '</span><small>' + (EX[e].per ? 'par haltère · ' : '') + perfWhen(s.p) + '</small>'
+  const big = BX[e].per ? fmtKg(s.p.kg) + ' kg × ' + s.p.reps : perfText(s.p);
+  return '<button type="button" class="tro" data-ex="' + e + '"><span class="ti">' + ins(s.r, 0, true) + '<em>' + RANKS[s.r] + '</em></span><span class="tb"><b>' + name + '</b><span class="tv">' + esc(big) + '</span><small>' + (BX[e].per && !BX[e].un ? 'par haltère · ' : '') + perfWhen(s.p) + '</small>'
     + (s.r < 7 ? '<span class="tbar"><i style="width:' + q * 100 + '%"></i></span><small>' + esc(nextText(e, s, bw)) + '</small>' : '<small>Sommet atteint.</small>') + '</span></button>';
 }
 function renderRecords() {
   const g = calc.grade, bw = bwNow(), H = calc.hist;
   let h = '';
   g.cur.gs.forEach((x, i) => {
+    if (!x.N) return;
     const vals = H.map(y => y.sc[i]), moved = vals[vals.length - 1] - vals[0];
     h += '<section class="hall"><h2><span>' + ins(x.r, 0, true) + x.g.name + '</span>' + (moved > 1e-9 ? spark(vals) : '') + '<em>' + RANKS[x.r] + '</em></h2>'
       + (moved > 1e-9 && data.perfs.some(p => p.src === 'bilan') ? '<p class="small">Depuis tes marques de départ : +' + nf1.format(moved) + ' rang' + (moved >= 2 ? 's' : '') + ' de moyenne.</p>' : '')
@@ -4244,7 +4344,7 @@ function renderRecords() {
       if (!b) continue;
       txt = (c.mode === 'lest' ? '+' : '') + fmtNum(b.kg) + ' kg' + (b.c ? ' +' + plural(b.c, 'cran') : '') + ' × ' + b.reps; d = b.d;
     }
-    rows.push({ id, name: c.name, txt, d, per: c.mode === 'halt' });
+    rows.push({ id, name: c.name, txt, d, per: c.mode === 'halt' && !c.un });
   }
   const li = x => '<li><button type="button" data-exo="' + esc(x.id) + '"><span class="nm">' + esc(x.name) + '<small>' + fmtDM(x.d) + (x.per ? ' · par haltère' : '') + '</small></span><b>' + esc(x.txt) + '</b></button></li>';
   $('#recOther').innerHTML = rows.length ? exLists('').map(([t, l]) => [t, rows.filter(x => l.includes(x.id)).sort((a, b) => a.name.localeCompare(b.name, 'fr'))]).filter(x => x[1].length)
@@ -4261,10 +4361,11 @@ function openExo(id) {
   const r = exRecords(hist.concat(ext), m), when = x => x.when ? esc(x.when) : fmtD(x.d), whenS = x => x.when ? esc(x.when) : fmtDM(x.d);
   const names = l => l.map(k => MUSCLE[k].name.toLowerCase()).join(', ');
   let h = head(c.name, classOf(id) + (c.custom ? ' · exercice perso' : ''));
-  if (c.uni) h += '<p class="small">Un bras à la fois : note la charge et les répétitions d\'un bras, le tonnage compte les deux.</p>';
+  if (c.uni || c.jb) h += '<p class="small">' + (c.jb ? 'Une jambe à la fois : note ' + (c.uni ? 'la charge et les répétitions d\'une jambe' : 'le poids ' + (c.un ? 'de l\'haltère' : 'd\'un haltère') + ' et les répétitions d\'une jambe') : 'Un bras à la fois : note la charge et les répétitions d\'un bras') + ', le tonnage compte les deux.</p>';
   const pd = painDays(id, null);
   if (pd.length) h += '<div class="pain"><p>' + (pd.length > 1 ? '<b>Douleur notée ' + pd.length + ' fois</b> sur cet exercice (' + pd.slice(0, 4).map(fmtDM).join(', ') + '). Consulte un professionnel de santé avant de le refaire.' : 'Douleur notée le ' + fmtDM(pd[0]) + ' sur cet exercice. Si elle revient, consulte un professionnel de santé.') + '</p></div>';
   if (c.rank) { const s = calc.best[c.rank]; h += '<p>' + (s ? 'Rang <b>' + RANKS[s.r] + '</b> avec ' + esc(perfText(s.p)) + '. ' : 'Exercice de barème, pas encore testé. ') + '<button type="button" class="link" data-ex="' + c.rank + '">Voir le barème</button></p>'; }
+  else if (BX[id]) h += '<p>Il a un barème, mais il n\'est pas dans ta liste : il ne compte pas pour ton grade. <button type="button" class="link" data-act="liste">Choisir tes exercices</button></p>';
   if (!hist.length && !ext.length) h += '<p class="small">Aucune série enregistrée pour l\'instant.</p>';
   else {
     h += '<h2 class="sec">Records</h2>';
@@ -4649,7 +4750,7 @@ function showEd() {
 const filled = s => !!(String(s.kg).trim() || String(s.reps).trim() || String(s.sec).trim());
 function hasInput() { return ed && ed.exos.some(x => x.series.some(filled)); }
 function groupLabel(n, sup) { return n === 2 ? (sup === 'superset' ? 'SUPERSET' : 'BISET') : n === 3 ? 'TRISET' : 'CIRCUIT'; }
-function unitText(mode, uni) { return uni ? 'kg par bras × reps' : mode === 'halt' ? 'kg par haltère × reps' : mode === 'lest' ? 'lest en kg × reps' : mode === 'pdc' ? 'reps au poids du corps' : mode === 'sec' ? 'secondes tenues' : 'kg × reps'; }
+function unitText(c) { const mode = c.mode; return c.uni ? (c.jb ? 'kg × reps, par jambe' : 'kg par bras × reps') : mode === 'halt' ? (c.un ? 'kg de l\'haltère' : 'kg par haltère') + ' × reps' + (c.jb ? ' par jambe' : '') : mode === 'lest' ? 'lest en kg × reps' : mode === 'pdc' ? 'reps au poids du corps' : mode === 'sec' ? 'secondes tenues' : 'kg × reps'; }
 const refSet = (x, j) => x.ref && x.ref.series.length ? x.ref.series[Math.min(j, x.ref.series.length - 1)] : null;
 const isDrop = (x, j) => j > 0 && !x.series[j].w && x.series[j].t === 'd';
 function setName(x, j) { return x.series[j].w ? 'échauffement' : isDrop(x, j) ? 'dégressive' : 'série ' + x.series.slice(0, j + 1).filter((q, k) => !q.w && !isDrop(x, k)).length; }
@@ -4762,7 +4863,7 @@ function exBlock(i) {
     }
     h += '</div>';
   }
-  h += '<p class="unit">' + unitText(m, c.uni) + '</p><div class="sets">' + x.series.map((s, j) => setRow(i, j, m, s, x)).join('') + '</div>';
+  h += '<p class="unit">' + unitText(c) + '</p><div class="sets">' + x.series.map((s, j) => setRow(i, j, m, s, x)).join('') + '</div>';
   h += '<div class="exf"><span class="sl"><button class="link" type="button" data-act="setadd" data-i="' + i + '">+ Série</button>' + (x.series.length > 1 ? '<button class="link" type="button" data-act="setrm" data-i="' + i + '" aria-label="Retirer la dernière série">− Série</button>' : '') + '</span>'
     + restBtn(i) + '</div>';
   h += '<p class="gain" id="gain' + i + '">' + esc(gainLine(i)) + '</p></div>';
@@ -4917,7 +5018,7 @@ function paceLine() {
   const k2 = Math.round(km * 100) / 100, near = [['run5', 5, 5.2], ['run10', 10, 10.4]].find(r => k2 >= r[1] * .94 && k2 <= r[2] * 1.06);
   let v = '';
   if (near) {
-    const [ex, lo, hi] = near, name = EX[ex].name, r2 = n => n.toFixed(2).replace('.', ',');
+    const [ex, lo, hi] = near, name = BX[ex].name, r2 = n => n.toFixed(2).replace('.', ',');
     if (k2 < lo || k2 > hi) v = P(r2(k2) + ' km : ne compte pas pour ton ' + lo + ' km. Il faut de ' + r2(lo) + ' à ' + r2(hi) + ' km.', 'vd no');
     else if (sec >= 60 && sec / k2 >= 150) {
       const r = rankOf(ex, sec, 0), t = thr(ex, 0), soft = calm(null), g = soft ? [] : perfNote({ ex, sec, d: ed.d, src: 'seance', t: ed.t }, ed.best), left = r < 7 && !soft ? Math.ceil(sec - t[r]) : 0;
@@ -4938,7 +5039,7 @@ function gainLine(i) {
     if (s.w || isDrop(x, j)) continue;
     const reps = Number(s.reps), kg = parseNum(s.kg);
     const p = { ex: c.rank, pdc, reps, d: ed.d, src: 'seance', t: ed.t };
-    if (EX[c.rank].kind !== 'reps') p.kg = kg;
+    if (BX[c.rank].kind !== 'reps') p.kg = kg;
     if (validPerf(p) && (!best || val(p) > val(best))) best = p;
   }
   if (!best) return '';
@@ -5577,7 +5678,7 @@ function csvSeries() {
       if (!w && !d && !empty) n++;
       rows.push([s.d, 'S' + isoWeek(s.d), s.type === 'muscu' && s.pdc ? 'pdc' : s.type, s.nom || '', c.name, typeof e.mach === 'string' ? e.mach : '', empty ? '' : w ? 'É' : d ? 'D' : n,
         empty ? '' : w ? 'échauffement' : d ? 'dégressive' : TYP[q.t] || 'normale', csvNum(q.kg), Number.isInteger(q.c) && q.c > 0 ? q.c : '',
-        c.mode === 'halt' ? 'par haltère' : c.mode === 'lest' ? 'lest' : c.mode === 'kg' ? (c.uni ? 'par bras' : '') : c.mode === 'sec' ? '' : 'poids du corps',
+        c.mode === 'halt' ? (c.un ? 'un haltère' : 'par haltère') : c.mode === 'lest' ? 'lest' : c.mode === 'kg' ? (c.uni ? (c.jb ? 'par jambe' : 'par bras') : '') : c.mode === 'sec' ? '' : 'poids du corps',
         Number.isInteger(q.reps) ? q.reps : '', num(q.sec) ? q.sec : '', num(e.repos) && e.repos > 0 ? e.repos : '', tags(q.tg), typeof q.n === 'string' ? q.n : '',
         first ? [tags(e.tg), typeof e.note === 'string' ? e.note : ''].filter(Boolean).join(' · ') : '']);
       first = false;
@@ -5760,13 +5861,17 @@ async function offAbs(on) {
   if (await saveAbsList(out, x.label + (on ? ' : de nouveau proposée.' : del ? ' : supprimée.' : ' : retirée du choix.'))) closeSheet();
 }
 let profil = null, pfEdit = null;
-const PF_MIN = 15, PF_MAX = 100, thisYear = () => Number(today().slice(0, 4));
+const PF_MIN = 15, PF_MAX = 100, SEM_MIN = 2, SEM_MAX = 7, thisYear = () => Number(today().slice(0, 4));
 const pfNe = v => { const n = Number(v); return Number.isInteger(n) && n >= thisYear() - PF_MAX && n <= thisYear() - PF_MIN ? n : null; };
+const cleanSem = l => (Array.isArray(l) ? l : []).filter(x => x && (x.k === '' || isDay(x.k)) && Number.isInteger(x.n) && x.n >= SEM_MIN && x.n <= SEM_MAX).map(x => ({ k: x.k, n: x.n })).sort((a, b) => a.k < b.k ? -1 : 1);
 function cleanProfil(p) {
   if (!p || typeof p !== 'object') return null;
   const o = { nom: typeof p.nom === 'string' ? p.nom.trim().replace(/\s+/g, ' ').slice(0, 20) : '', sexe: p.sexe === 'f' ? 'f' : 'h', ne: pfNe(p.ne) };
   if ((p.uni === 'f' || p.uni === 'h') && p.uni !== o.sexe) o.uni = p.uni;
   if (typeof p.av === 'string' && DEESSE[p.av]) o.av = p.av;
+  const ex = cleanListe(p.ex), sem = cleanSem(p.sem);
+  if (ex && !listeDef(ex, o.sexe)) o.ex = ex;
+  if (sem.length) o.sem = sem;
   return o;
 }
 const barQui = () => SEXE === 'f' ? 'femmes' : 'hommes';
@@ -5778,14 +5883,14 @@ function voirUni() {
   else refresh();
 }
 function applyProfil(p) {
-  const was = SEXE + AGE, av = profil && profil.av;
+  const cle = () => JSON.stringify([SEXE, AGE, Object.keys(EX), SEMS]), was = cle(), av = profil && profil.av;
   profil = cleanProfil(p);
-  setBareme(profil ? profil.sexe : 'h', profil && profil.ne ? thisYear() - profil.ne : 27);
+  setBareme(profil ? profil.sexe : 'h', profil && profil.ne ? thisYear() - profil.ne : 27, profil && profil.ex, profil && profil.sem);
   const neuf = setUnivers(uniVoulu());
   lsSet('apo.uni', UNI + SEXE);
   if (typeof gardeUni === 'function') gardeUni();
   paintBareme();
-  if (SEXE + AGE !== was || neuf) refresh();
+  if (cle() !== was || neuf) refresh();
   else if ((profil && profil.av) !== av) { bandKey = ''; renderBand(); renderDeesse(); }
 }
 const refKg = () => fmtNum(LEST_REF) + '\u00a0kg';
@@ -5795,13 +5900,31 @@ function paintBareme() {
   set('qui', barQui());
   set('age', AGE + ' ans');
   set('ref', refKg());
-  const v = (e, x) => EX[e].kind === 'time' ? fmtT(x) : EX[e].kind === 'reps' ? String(x) : EX[e].kind === 'lest' ? (x ? '+' + fmtNum(x) + '\u00a0kg' : 'sans lest') : fmtNum(x) + '\u00a0kg';
-  $('#scaleBody').innerHTML = Object.keys(EX).map(e => { const t = thr(e); return '<tr><td>' + EX[e].name + '</td><td class="nw">' + v(e, t[0]) + '</td><td class="nw">' + v(e, t[2]) + '</td><td class="nw">' + v(e, t[6]) + '</td></tr>'; }).join('');
+  set('liste', listeTxt());
+  set('sem', nSea(SEM()));
+  set('semb', suffit(semBas(SEM())));
+  const rows = l => l.map(e => { const t = thr(e), v = i => '<td class="nw">' + thrCourt(e, t[i]).replace(/ reps?$/, '') + '</td>'; return '<tr><td><button type="button" class="link" data-ex="' + e + '">' + BX[e].name + '</button></td>' + v(0) + v(2) + v(6) + '</tr>'; }).join('');
+  const hors = Object.keys(BX).filter(e => !EX[e]);
+  $('#scaleBody').innerHTML = rows(Object.keys(EX)) + (hors.length ? '<tr class="cut"><td colspan="4">Hors de ta liste, sans effet sur ton grade</td></tr>' + rows(hors) : '');
+  paintCourse();
   if (typeof paintGrp === 'function') paintGrp();
   const at = $('#deesseTxt'); if (at) at.textContent = profil && DEESSE[profil.av] ? DEESSE[profil.av].nom : 'Suit ton rang';
   const m = new Map();
-  for (const e of Object.keys(EX)) m.set(dOu(e), (m.get(dOu(e)) || []).concat(EX[e].name));
+  for (const e of Object.keys(BX)) m.set(dOu(e), (m.get(dOu(e)) || []).concat(BX[e].name));
   $('#scaleSrc').innerHTML = [...m].map(([d, l]) => '<li>' + l.join(', ') + ' : ' + d + '.</li>').join('');
+}
+const pfQ = () => {
+  if (pfEdit.q) return pfEdit.q;
+  const l = pfEdit.sem, n = l && l.length ? l[l.length - 1].n : 0;
+  return n && !(profil && n === SEM_DEF[profil.sexe]) ? n : SEM_DEF[pfEdit.sexe] || SEM_DEF.h;
+};
+function stepSem(d) { pfEdit.q = Math.max(SEM_MIN, Math.min(SEM_MAX, pfQ() + d)); $('#pfQ').textContent = pfQ(); }
+function semNeuf(old, n, sexe) {
+  if (today() < calc.s0 || !profil) return n === SEM_DEF[sexe] ? [] : [{ k: '', n }];
+  const k = weekKey(today()), l = cleanSem(old).filter(x => x.k < k);
+  if (!l.length || l[0].k) l.unshift({ k: '', n: SEM_DEF[SEXE] });
+  if (l[l.length - 1].n !== n) l.push({ k, n });
+  return l.length === 1 && l[0].n === SEM_DEF[sexe] ? [] : l;
 }
 function profilFields() {
   const p = pfEdit;
@@ -5811,12 +5934,13 @@ function profilFields() {
     + '<p class="lbl" id="pfUl">Univers</p><div class="duo" role="radiogroup" aria-labelledby="pfUl">'
     + [['h', 'Héros'], ['f', 'Déesses']].map(([k, t]) => '<button type="button" class="rule" role="radio" data-pfu="' + k + '" aria-checked="' + ((p.uni || p.sexe) === k) + '"><b>' + t + '</b></button>').join('') + '</div>'
     + '<div class="fields"><label>Année de naissance<input type="text" inputmode="numeric" id="pfA" maxlength="4" autocomplete="bday-year" value="' + esc(p.ne || '') + '"></label></div>'
+    + '<div class="crans"><span>Séances par semaine<small>Muscu et course ensemble : c\'est ce nombre qui valide ta semaine</small></span><span class="stp"><button type="button" data-sm="-1" aria-label="Une séance de moins">−</button><b id="pfQ" aria-live="polite">' + pfQ() + '</b><button type="button" data-sm="1" aria-label="Une séance de plus">+</button></span></div>'
     + '<p class="small">Muscu : les mêmes barèmes à tout âge et à tout poids de corps. Course : ils changent avec l\'âge.</p>' + (typeof donneesHtml === 'function' ? donneesHtml() : '') + '<p class="err" id="pfErr" role="alert"></p>';
 }
 function openProfil() { pfEdit = Object.assign({ nom: '', sexe: 'h', ne: '' }, profil || {}); renderProfil('Enregistrer'); }
 function renderProfil(ok) { sheet(head('Ton profil', '') + profilFields() + '<div class="acts"><button class="btn" type="button" data-act="pfsave">' + ok + '</button></div>', 'profil'); }
 function syncProfil() { if ($('#pfN')) { pfEdit.nom = $('#pfN').value; pfEdit.ne = $('#pfA').value.trim(); } }
-const pfPaint = () => { $$('[data-pfs]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pfs === pfEdit.sexe))); $$('[data-pfu]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pfu === (pfEdit.uni || pfEdit.sexe)))); };
+const pfPaint = () => { $$('[data-pfs]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pfs === pfEdit.sexe))); $$('[data-pfu]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pfu === (pfEdit.uni || pfEdit.sexe)))); if ($('#pfQ')) $('#pfQ').textContent = pfQ(); };
 function pickSexe(k) { syncProfil(); pfEdit.sexe = k; pfPaint(); voirUni(); }
 function pickUni(k) { syncProfil(); pfEdit.uni = k; pfPaint(); voirUni(); }
 async function saveProfil() {
@@ -5826,11 +5950,76 @@ async function saveProfil() {
   if (!pfNe(p.ne)) return err(/^\d{4}$/.test(p.ne) ? (Number(p.ne) < new Date().getFullYear() - 100 ? 'Vérifie l\'année de naissance.' : 'Vérifie l\'année : l\'app est faite à partir de ' + PF_MIN + ' ans.') : 'Écris ton année de naissance en quatre chiffres.');
   if (demo) { toast('Le profil ne se change pas dans l\'exemple.'); return false; }
   if (!db || !prefsReady) return err('Tes réglages ne sont pas encore chargés : réessaie dans un instant.');
-  const c = cleanProfil(p);
+  const c = cleanProfil(Object.assign({}, p, { sem: semNeuf(p.sem, pfQ(), p.sexe) }));
   try { await db.doc('reglages/profil').set(Object.assign({}, c, { t: Date.now() })); } catch (e) { return err('Pas enregistré : ' + errText(e) + '.'); }
   applyProfil(c);
   return true;
 }
+let lxSel = null, toutFor = null, toutRes = null;
+function calcTout() { if (toutFor !== calc) { toutFor = calc; toutRes = avecListe(Object.keys(BX), () => replay(data, today())); } return toutRes; }
+const calcDe = e => EX[e] ? calc : calcTout();
+const lxIds = () => Object.keys(BX).filter(e => lxSel.has(e));
+const listeTxt = () => plural(Object.keys(EX).length, 'exercice') + ' dans ' + GROUPS.filter(g => g.ex.length).length + ' groupes';
+const thrCourt = (e, x) => BX[e].kind === 'time' ? fmtT(x) : BX[e].kind === 'reps' ? plural(x, 'rep') : BX[e].kind === 'lest' ? (x ? '+' + fmtNum(x) + '\u00a0kg' : 'sans lest') : fmtNum(x) + '\u00a0kg';
+const lxRow = e => {
+  const s = calcTout().best[e], t = thr(e), v = i => '<span>' + RANKS[i] + ' ' + thrCourt(e, t[i - 1]).replace(' ', '\u00a0') + '</span>';
+  return '<button type="button" class="lx" role="checkbox" data-lx="' + e + '" aria-checked="' + lxSel.has(e) + '"><i aria-hidden="true"></i><span><b>' + esc(BX[e].name) + '</b><small>' + (s ? RANKS[s.r] + (BX[e].kind === 'time' ? ' en ' : ' avec ') + esc(perfText(s.p)) : 'Pas encore testé') + '</small><small class="lxb">' + v(1) + v(3) + v(7) + (BX[e].prov ? '<em>barème provisoire</em>' : '') + '</small></span></button>';
+};
+function openListe() { lxSel = new Set(Object.keys(EX)); renderListe(); }
+function renderListe() {
+  sheet(head('Tes exercices de rang', 'Barèmes ' + barQui()) + '<p class="small">Coche ceux qui comptent pour ton grade, décoche les autres : ils se notent toujours dans tes séances, sans compter. Barèmes sur 1 répétition.</p>'
+    + GROUPS.map(g => '<section class="lxg"><h3>' + g.name + '<small id="lxN-' + g.id + '"></small></h3>' + g.tout.map(lxRow).join('') + '</section>').join('')
+    + '<p class="small">Les autres exercices de l\'app n\'ont pas encore de barème : ils ne peuvent pas compter pour le grade.</p>'
+    + '<div class="lxf"><p id="lxG" aria-live="polite"></p><div class="acts"><button class="btn2" type="button" data-act="lxdef">Liste de départ</button><button class="btn" type="button" data-act="lxsave">Enregistrer</button></div></div>', 'liste');
+  paintListe();
+}
+function paintListe() {
+  const l = lxIds(), n = nbGr(l), ok = n >= MIN_GR, g = ok ? avecListe(l, () => replay(data, today())).grade : null;
+  for (const b of $$('[data-lx]')) b.setAttribute('aria-checked', String(lxSel.has(b.dataset.lx)));
+  for (const x of GROUPS) { const k = x.tout.filter(e => lxSel.has(e)).length; $('#lxN-' + x.id).textContent = !k ? 'vide : ne compte pas' : k === 1 ? '1 exercice' : 'moyenne de ' + k + ' exercices'; }
+  $('#lxG').innerHTML = ok ? 'Avec cette liste : <b>' + gradeName(g.idx) + '</b>' + (g.R < 7 ? ', ' + Math.floor(g.q * 100 + 1e-6) + '\u00a0% vers ' + RANKS[g.R + 1] : '') + '.' + (n < GROUPS.length ? ' Un groupe est vide : les quatre autres doivent tous tenir le rang.' : '')
+    : 'Coche au moins un exercice dans quatre groupes, il en manque ' + (MIN_GR - n) + ' : le grade récompense un niveau complet.';
+  $('#lxG').classList.toggle('err', !ok);
+  $('[data-act="lxsave"]').disabled = !ok; $('[data-act="lxdef"]').disabled = listeDef(l, SEXE);
+}
+function pickLx(e) { if (!lxSel) return; if (lxSel.has(e)) lxSel.delete(e); else lxSel.add(e); paintListe(); }
+function lxDepart() { lxSel = new Set(LISTES[SEXE]); paintListe(); }
+async function ecritProfil(p) {
+  const c = cleanProfil(p);
+  try { await db.doc('reglages/profil').set(Object.assign({}, c, { t: Date.now() })); } catch (e) { toast('Pas enregistré : ' + errText(e) + '.'); return false; }
+  applyProfil(c); return true;
+}
+async function saveListe() {
+  const l = lxIds(), was = Object.assign({}, profil || { nom: '', sexe: SEXE, ne: null }), old = Object.keys(EX);
+  if (nbGr(l) < MIN_GR) return;
+  const dit = () => listeTxt() + '. Ton grade : ' + gradeName(calc.grade.idx) + '.';
+  if (demo) { const met = x => { setListe(x); paintBareme(); refresh(); }; met(l); closeSheet(); toast(dit(), () => met(old)); return; }
+  if (!db || !prefsReady) { toast('Tes réglages ne sont pas encore chargés : réessaie dans un instant.'); return; }
+  if (!(await ecritProfil(Object.assign({}, was, { ex: l })))) return;
+  closeSheet(); toast(dit(), () => { ecritProfil(was); });
+}
+const NOM_GR = { 'Bas du corps': ['jambes'], 'Haut du corps': ['dos', 'epaules', 'pecs'] };
+const exosDuNom = n => (NOM_GR[n] || []).flatMap(id => GROUPS.find(g => g.id === id).ex);
+function exosAuNom(n) {
+  const x = exosDuNom(n), ids = () => ed.exos.map(y => y.ex).join();
+  if (!x.length || (ed.exos.length && ids() !== ed.duNom)) return;
+  ed.exos = []; ed.refS = null; x.forEach(addExo); ed.duNom = ids();
+}
+let caAge = 0;
+function paintCourse() {
+  const el = $('#crsBody');
+  if (!el) return;
+  const a = caAge || Math.max(PF_MIN, Math.min(PF_MAX, AGE)), mine = a === AGE;
+  $('#caN').textContent = a + ' ans';
+  $('#caTxt').textContent = mine ? 'le tien' : 'le tien : ' + AGE + ' ans';
+  $$('[data-ca]').forEach(b => { b.disabled = a + Number(b.dataset.ca) < PF_MIN || a + Number(b.dataset.ca) > PF_MAX; });
+  el.innerHTML = [['run5', 5], ['run10', 10]].map(([e, km]) => {
+    const T = { h: tempsDe(e, 'h', a), f: tempsDe(e, 'f', a) }, s = mine && calcDe(e).best[e];
+    const td = (x, i) => { const toi = s && x === SEXE && s.r === i + 1; return '<td' + (toi ? ' class="toi"' : '') + '><b>' + fmtT(T[x][i]) + '</b><small>' + fmtT(Math.round(T[x][i] / km)) + ' /km</small>' + (toi ? '<em>toi\u00a0: ' + fmtT(s.p.sec) + '</em>' : '') + '</td>'; };
+    return '<table class="crs"><thead><tr><th>' + BX[e].name + '</th><th>Hommes</th><th>Femmes</th></tr></thead><tbody>' + T.h.map((_, i) => '<tr><td><span class="rk">' + ins(i + 1, 0, true) + RANKS[i + 1] + '</span></td>' + td('h', i) + td('f', i) + '</tr>').join('') + '</tbody></table>';
+  }).join('');
+}
+function stepCourse(d) { caAge = Math.max(PF_MIN, Math.min(PF_MAX, (caAge || AGE) + d)); paintCourse(); }
 const RANGS = { h: RANKS.slice(), f: ['Humaine', 'Initiée', 'Guerrière', 'Championne', 'Héroïne', 'Demi-déesse', 'Titanide', 'Déesse'] };
 const DEESSES = [
   { id: 'psyche0', nom: 'Psyché', r: 0, c: '#E2647A', t: 'La mortelle', m: 'Une humaine à qui on donne quatre travaux impossibles. Elle les réussit, et elle devient déesse.', src: ['Apulée, Métamorphoses, VI', 'https://www.poetryintranslation.com/PITBR/Latin/TheGoldenAssVI.php'] },
@@ -5920,7 +6109,7 @@ const DEFIS = [
   { id: 'styx', w: 3, nom: 'L\'eau du Styx', c: '#35C4B5', q: 'Courir 10 km en une sortie', n: [10], f: F => F.long, u: ['km', 'km'], src: APU, m: 'Remplir un flacon à la source noire qui nourrit le Styx, tout en haut d\'une falaise.' },
   { id: 'boite', w: 4, nom: 'La boîte de Perséphone', c: '#DA92C6', q: '4 semaines validées avec au moins 2 jours sans séance', n: [4], f: F => F.sage, u: ['semaine', 'semaines'], src: APU, m: 'Elle doit rapporter la boîte des Enfers sans l\'ouvrir. Elle l\'ouvre : il n\'y a que du sommeil dedans. Ici, le repos fait partie du travail.' },
   { id: 'ambroisie', w: 5, nom: 'L\'ambroisie', c: '#FFE3C4', q: 'Réussir les quatre travaux', n: [4], f: F => F.trav, u: ['travail', 'travaux'], src: APU, m: 'Zeus lui tend la coupe : « Bois, Psyché, et sois immortelle. »' },
-  { id: 'arc', nom: 'L\'arc d\'Artémis', c: '#8FD3A8', q: 'Des tractions strictes d\'affilée', n: [1, 3, 6], f: F => F.trac, u: ['traction', 'tractions'], src: ['Hymne homérique à Artémis', 'https://cts.perseids.org/read/greekLit/tlg0013/tlg027/perseus-eng2/1-20'], m: 'Elle tend son arc d\'or sur les cimes battues par le vent. Ici, l\'arc, c\'est ton dos.', tip: 'Pas encore une ? C\'est normal : dans une étude, 17 femmes qui n\'en faisaient aucune se sont entraînées trois mois, et 4 y sont arrivées.', tips: ['Smithsonian Magazine', 'https://www.smithsonianmag.com/smart-news/women-cant-do-pull-ups-not-so-fast-94631658/'] },
+  { id: 'arc', nom: 'L\'arc d\'Artémis', c: '#8FD3A8', q: 'Des tractions strictes d\'affilée', n: [1, 3, 6], f: F => F.trac, u: ['traction', 'tractions'], src: ['Hymne homérique à Artémis', 'https://cts.perseids.org/read/greekLit/tlg0013/tlg027/perseus-eng2/1-20'], m: 'Elle tend son arc d\'or sur les cimes battues par le vent. Ici, l\'arc, c\'est ton dos.', tip: 'Pas encore une ? Dans une étude, 17 femmes qui n\'en faisaient aucune se sont entraînées trois mois, et 4 y sont arrivées.', tips: ['Smithsonian Magazine', 'https://www.smithsonianmag.com/smart-news/women-cant-do-pull-ups-not-so-fast-94631658/'] },
   { id: 'pommes', nom: 'Les pommes d\'Atalante', c: '#F0C24A', q: 'Gagner du temps sur ton premier 5 km', n: [30, 90, 180], f: F => F.gain, t: 1, src: ['Ovide, Métamorphoses, X, 560', 'https://theoi.com/Heroine/Atalanta.html'], m: 'Personne ne la battait à la course. Il a fallu trois pommes d\'or jetées sur la piste, une par une, pour qu\'elle s\'arrête.', tip: 'Ton premier 5 km noté dans l\'app sert de départ. Une sortie de 5 à 5,2 km avec son temps compte.' },
   { id: 'fil', nom: 'Le fil d\'Ariane', c: '#DA92C6', q: 'Des semaines validées d\'affilée', n: [4, 8, 16], f: F => F.suite, u: ['semaine', 'semaines'], src: ['Ariane, les textes', 'https://theoi.com/Georgikos/Ariadne.html'], m: 'Le fil qu\'elle donne pour ressortir du Labyrinthe. Il ne sert que si on ne le lâche pas.' },
   { id: 'moisson', nom: 'La moisson de Déméter', c: '#F5BE4B', q: 'Le tonnage de toutes tes séances', n: [25, 100, 300], f: F => F.ton, u: ['t', 't'], src: ['Déméter, les textes', 'https://www.theoi.com/Olympios/Demeter.html'], m: 'Elle apprend aux humains à semer, puis à attendre. Rien ne se voit le premier mois.' },
@@ -5928,9 +6117,9 @@ const DEFIS = [
   { id: 'heraia', nom: 'La course d\'Héra', c: '#4FC1C9', q: 'Des séances de fractionné', n: [2, 6, 12], f: F => F.frac, u: ['séance', 'séances'], src: PAUS, m: 'À Olympie, les femmes avaient leurs propres courses, les Héraia : cheveux défaits, tunique au-dessus du genou, une couronne d\'olivier pour les gagnantes.', tip: 'Leur piste était plus courte d\'un sixième que celle des hommes, environ 160 m. Le format qui va avec : 8 fois 160 m, retour en marchant.' },
   { id: 'quadrige', nom: 'Le quadrige de Cynisca', c: '#E9A15B', q: '2 séances de muscu et 2 courses dans la même semaine', n: [1, 4, 10], f: F => F.hyb, u: ['semaine', 'semaines'], src: ['Cynisca', 'https://en.wikipedia.org/wiki/Cynisca'], m: 'Princesse de Sparte, ses chevaux gagnent la course de chars à Olympie en 396 et en 392 avant notre ère. Quatre chevaux qui tirent ensemble : tes quatre séances.' },
   { id: 'couronne', nom: 'La couronne de Niké', c: '#FF9A85', q: 'Des semaines avec au moins un record', n: [2, 6, 12], f: F => F.vic, u: ['semaine', 'semaines'], src: ['Niké, les textes', 'https://theoi.com/Daimon/Nike.html'], m: 'La Victoire a des ailes. Elle se pose sur celles qui reviennent.' },
-  { id: 'egide', nom: 'L\'égide d\'Athéna', c: '#6FA3E8', q: 'Des exercices de rang testés', n: () => [4, 8, Object.keys(EX).length], f: F => F.test, u: ['exercice', 'exercices'], src: ['l\'égide dans l\'Iliade', 'https://en.wikipedia.org/wiki/Aegis'], m: 'Elle ne part jamais au combat sans savoir. Teste chaque exercice une fois : tu sauras où tu en es, et ton grade aussi.' },
-  { id: 'feu', nom: 'Le feu de Théia', c: '#FF7A45', q: 'Le rang de tes jambes', n: [2, 3, 4], f: F => F.jambes, r: 1, src: ['Théia, les textes', 'https://www.theoi.com/Titan/TitanisTheia.html'], m: 'La Titanide qui donne à l\'or son éclat. Tout part du bas : squat et hip thrust.' },
-  { id: 'trone', nom: 'Le trône d\'Héra', c: '#D9A7E8', q: 'Un rang tenu sur tes cinq groupes à la fois', n: [1, 2, 3], f: F => F.tout, r: 1, src: ['Héra', 'https://theoi.com/Summary/Hera.html'], m: 'La reine n\'a pas de point faible. Pecs, dos, épaules, jambes et cardio, ensemble.' },
+  { id: 'egide', nom: 'L\'égide d\'Athéna', c: '#6FA3E8', q: 'Des exercices de rang testés', n: () => { const N = Object.keys(EX).length; return [Math.ceil(N / 3), Math.ceil(2 * N / 3), N]; }, f: F => F.test, u: ['exercice', 'exercices'], src: ['l\'égide dans l\'Iliade', 'https://en.wikipedia.org/wiki/Aegis'], m: 'Elle ne part jamais au combat sans savoir. Teste chaque exercice une fois : tu sauras où tu en es, et ton grade aussi.' },
+  { id: 'feu', nom: 'Le feu de Théia', c: '#FF7A45', q: 'Le rang de tes jambes', n: [2, 3, 4], f: F => F.jambes, r: 1, src: ['Théia, les textes', 'https://www.theoi.com/Titan/TitanisTheia.html'], m: 'La Titanide qui donne à l\'or son éclat. Tout part du bas du corps.' },
+  { id: 'trone', nom: 'Le trône d\'Héra', c: '#D9A7E8', q: 'Un rang tenu sur tous tes groupes à la fois', n: [1, 2, 3], f: F => F.tout, r: 1, src: ['Héra', 'https://theoi.com/Summary/Hera.html'], m: 'La reine n\'a pas de point faible : tous les groupes de ta liste, ensemble.' },
 ];
 function dfFaits(d, c) {
   const a = c.s0, F = { n: 0, km: 0, long: 0, frac: 0, ton: 0, sage: 0, hyb: 0, trav: 0 }, jours = {};
@@ -5941,11 +6130,11 @@ function dfFaits(d, c) {
     for (const e of s.exos || []) { const q = e && CATALOG[e.ex]; if (q) for (const x of workSeries(e)) F.ton += setTon(q, x) / 1000; }
   }
   for (const k of Object.keys(c.weeks)) { const w = c.weeks[k]; if (w.pre) continue; if (w.ok && jours[k] && jours[k].size <= 5) F.sage++; if (w.m >= 2 && w.c >= 2) F.hyb++; }
-  const R = c.log.filter(l => l.k === 'rec' && l.d >= a), r5 = c.perfs.filter(p => p.ex === 'run5').sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : (x.t || 0) - (y.t || 0)), gs = c.grade.cur.gs;
+  const R = c.log.filter(l => l.k === 'rec' && l.d >= a), all = ['tractions', 'run5'].every(e => EX[e]) ? c : avecListe(Object.keys(BX), () => replay(d, today())), r5 = all.perfs.filter(p => p.ex === 'run5').sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : (x.t || 0) - (y.t || 0)), gs = c.grade.cur.gs;
   F.rec = new Set(R.map(l => l.d + l.ex)).size; F.vic = new Set(R.map(l => weekKey(l.d))).size;
-  F.suite = c.bestStreak; F.trac = c.best.tractions ? c.best.tractions.p.reps : 0;
+  F.suite = c.bestStreak; F.trac = all.best.tractions ? all.best.tractions.p.reps : 0;
   F.gain = r5.length > 1 ? r5[0].sec - Math.min(...r5.map(p => p.sec)) : 0;
-  F.test = gs.reduce((n, x) => n + x.n, 0); F.jambes = gs.find(x => x.g.id === 'jambes').r; F.tout = Math.min(...gs.map(x => x.r));
+  F.test = gs.reduce((n, x) => n + x.n, 0); F.jambes = gs.find(x => x.g.id === 'jambes').r; F.tout = Math.min(...gs.filter(x => x.N).map(x => x.r));
   return F;
 }
 function dfEtat(d, c) {
@@ -6035,7 +6224,7 @@ function celebrate(from, to, o) {
   fxReady = '';
   const my = ++fxN, R1 = Math.floor(to / 3), rankUp = R1 > Math.floor(from / 3), kick = (o.preview ? 'Aperçu : ' : '') + (rankUp ? 'nouveau grade' : 'nouveau palier');
   fx = { from, to, o, rankUp, kick: o.preview ? kick : cap(kick), still: false };
-  fx.why = o.why || (o.preview && rankUp ? '' : rankUp ? '4 groupes sur 5 au rang ' + RANKS[R1] + '.' : 'Ta jauge vers ' + (R1 < 7 ? RANKS[R1 + 1] : 'le sommet') + ' avance d\'un palier.');
+  fx.why = o.why || (o.preview && rankUp ? '' : rankUp ? (GROUPS.every(g => g.ex.length) ? '4 groupes sur 5' : 'Tes 4 groupes') + ' au rang ' + RANKS[R1] + '.' : 'Ta jauge vers ' + (R1 < 7 ? RANKS[R1 + 1] : 'le sommet') + ' avance d\'un palier.');
   const box = $('#fx'); box.className = 'fx'; $('#fxOld').innerHTML = ins(Math.floor(from / 3), from % 3, false, ''); box.hidden = false;
   mtLive();
   within(ascLoad(), 4000).then(A => {
@@ -6435,7 +6624,7 @@ function absDone(obj, id, wk) {
   return { w: 1 + absIn(l, wk, addDays(wk, 6)).n, m: 1 + absIn(l, a, addDays(b, -1)).n };
 }
 function finFacts(e, obj, ch, id) {
-  const wk = weekKey(obj.d), A = ch.after, B = ch.before, w = A.weeks[wk] || { m: 0, c: 0, a: 0, q: 4, pre: wk < A.s0 }, z = A.wst[wk], F = { type: obj.type, d: obj.d, nom: obj.nom || '', id, ch, wk, n: weekCount(w), q: w.q || 4, ok: !!w.ok, pre: !!w.pre, abdos: obj.type === 'abdos', ab: hasAbs(obj) ? absDone(obj, id, wk) : null,
+  const wk = weekKey(obj.d), A = ch.after, B = ch.before, w = A.weeks[wk] || { m: 0, c: 0, a: 0, q: quotaOf(wk), pre: wk < A.s0 }, z = A.wst[wk], F = { type: obj.type, d: obj.d, nom: obj.nom || '', id, ch, wk, n: weekCount(w), q: w.q, ok: !!w.ok, pre: !!w.pre, abdos: obj.type === 'abdos', ab: hasAbs(obj) ? absDone(obj, id, wk) : null,
     g0: { idx: B.grade.idx, q: B.grade.q, R: B.grade.R }, g1: { idx: A.grade.idx, q: A.grade.q, R: A.grade.R }, rec: [], up: [], vs: [], sets: 0, reps: 0, ton: 0, pain: false, again: 0, quiet: 0, back: e.back || null, obj };
   F.newWeek = ch.added.some(l => l.k === 'week' && weekKey(l.d) === wk);
   F.streak = wk === weekKey(today()) ? A.streak : 0;
@@ -6450,7 +6639,7 @@ function finFacts(e, obj, ch, id) {
     if (l && num(l.sec) && num(obj.sec)) F.run = { l, d: Math.round(obj.sec / obj.km) - Math.round(l.sec / l.km) };
     for (const ex of ['run5', 'run10']) {
       if (!ch.added.some(y => y.ex === ex && ['rec', 'first', 'exup'].includes(y.k))) continue;
-      const b = B.best[ex], r = won(ex), o = { name: EX[ex].name, txt: fmtT(obj.sec), up: r >= 0 ? RANKS[r] : '' };
+      const b = B.best[ex], r = won(ex), o = { name: BX[ex].name, txt: fmtT(obj.sec), up: r >= 0 ? RANKS[r] : '' };
       if (b && !(obj.sec < b.v)) continue;
       if (F.pain || F.back) F.quiet++;
       else if (b) F.rec.push(Object.assign(o, { old: fmtT(b.v) }));
@@ -7062,10 +7251,8 @@ function demoData() {
   const typ = (o, t) => { o.series.forEach(s => { s.t = t; }); return o; };
   const cran = (o, c, mach) => { o.series.forEach((s, i) => { if (i < 2) s.c = c; }); o.mach = mach; return o; };
   const w5 = SEXE === 'f', TF = {
-    Fessiers: w => [P('hip_thrust', [[80 + 5 * w, 8], [80 + 5 * w, 8], [80, 10]], 0, 0, 150), P('sdt_roumain', [[50, 10], [50, 10]], 0, 0, 120), P('abduction', [[45, 15], [45, 14]]), P('kickback', [[10, 12], [10, 12]], true, 'superset')],
-    'Haut du corps': w => [P('couche_halt', [[14, 9 + (w > 2)], [14, 9]], 0, 0, 120), P('tractions', w > 2 ? [4, 3, 2] : [3, 2, 2], 0, 0, 120), P('militaire_halt', [[10, 9 + (w > 1)], [10, 9]], 0, 0, 90), P('rowing_halt', [[14, 10], [14, 10]]), P('elev_halt', [[6, 12], [6, 12]]), P('curl_marteau', [[8, 10], [8, 10]], true, 'superset')],
-    Jambes: w => [P('squat', [[55 + 2.5 * w, 7], [55 + 2.5 * w, 6], [50, 8]], 0, 0, 180), P('fentes_bulg', [[10, 10], [10, 10]], 0, 0, 90), P('presse_cuisses', [[100, 12], [100, 12]]), P('leg_curl', [[25, 12], [25, 12]], true, 'superset'), P('mollets', [[40, 15]])],
-    Force: w => [P('couche_barre', [[37.5 + (w > 2 ? 2.5 : 0), 6], [37.5, 6]], 0, 0, 150), P('pompes', [14 + w, 10]), P('dips', w > 1 ? [6, 5] : [5, 4], 0, 0, 90), P('tirage_horiz', [[36, 10], [36, 10]]), P('face_pull', [[15, 15]], true)],
+    'Bas du corps': w => [P('hip_thrust_mach', [[w > 1 ? 75 : 70, 10], [w > 1 ? 75 : 70, 10], [70, 10]], 0, 0, 150), P('sdt_jt', [[w > 2 ? 22 : 20, 10], [20, 10], [20, 10]], 0, 0, 120), P('fentes_bulg1', [[12, 9 + (w > 0)], [12, 9]], 0, 0, 90), P('leg_curl', [[25, 12], [25, 12]]), P('abduction', [[45, 15], [45, 14]], true, 'superset')],
+    'Haut du corps': w => [P('rowing_halt', [[w > 1 ? 14 : 12, 10], [w > 1 ? 14 : 12, 9], [12, 10]], 0, 0, 120), P('militaire_halt', [[10, 8 + (w > 0) + (w > 2)], [10, 8], [8, 10]], 0, 0, 120), P('tractions', w > 2 ? [4, 3, 2] : [3, 2, 2], 0, 0, 150), P('elev_halt', [[6, 12], [6, 12]]), P('curl_marteau', [[8, 10], [8, 10]], true, 'superset')],
   };
   const T = {
     Push: w => [P('couche_barre', [[90 + 2.5 * w, 6], [90 + 2.5 * w, 6], [85, 8]], 0, 0, 150), P('couche_halt', [[40, 8], [40, 7]], 0, 0, 120), P('dips_lest', [[15, 8], [15, 7]], 0, 0, 120), drop(P('elev_poulie', [[10, 12], [10, 12]]), 6, 10), P('ext_poulie', [[25, 12], [25, 10]], true, 'superset')],
@@ -7075,22 +7262,30 @@ function demoData() {
   };
   const add = (d, o) => { if (d < now) { n++; S.push(Object.assign({ id: 'demo' + n, d, t: n }, o)); } };
   const AB = () => [P('gainage', [60, 60]), P('releve_barre', [12, 10]), P('crunch_poulie', [[30, 15]])];
-  const NF = { Push: 'Fessiers', 'Dos-biceps': 'Haut du corps', Jambes: 'Jambes', Upper: 'Force' };
-  const mu = (d, nom, w, abs) => add(d, { type: 'muscu', nom: w5 ? NF[nom] : nom, exos: (w5 ? TF[NF[nom]] : T[nom])(w).concat(abs ? AB() : []) });
+  const mu = (d, nom, w, abs) => add(d, { type: 'muscu', nom, exos: (w5 ? TF : T)[nom](w).concat(abs ? AB() : []) });
   const run = (d, kind, km, sec) => add(d, { type: 'cardio', kind, km, sec });
   const stat = (type, d, f, note) => { const e = f < now ? f : addDays(now, -1); if (d <= e) ST.push(Object.assign({ id: 'demost' + (++n), type, d, f: e, t: n }, note ? { note } : {})); };
   for (let k = -4; k <= 0; k++) {
     const wk = addDays(wk0, 7 * k), day = i => addDays(wk, i), w = k + 4;
+    if (w5) {
+      mu(day(0), 'Bas du corps', w);
+      if (!k) { stat('malade', day(1), day(2)); mu(day(3), 'Haut du corps', w); continue; }
+      mu(day(2), 'Haut du corps', w, k === -3);
+      if (k === -2) { stat('vacances', day(3), day(6)); continue; }
+      if (k === -3) { add(day(4), { type: 'abdos', pdc: true, nom: '', exos: AB() }); run(day(6), 'ef', 6.2, 2480); }
+      if (k === -4) run(day(5), 'test', 5.02, 1790);
+      if (k === -1) { run(day(4), 'test', 10.05, 3790); run(day(6), 'test', 5.02, 1735); }
+      continue;
+    }
     mu(day(0), 'Push', w);
     if (k === 0) { stat('malade', day(1), day(2)); mu(day(3), 'Dos-biceps', w); continue; }
     mu(day(1), 'Dos-biceps', w);
-    if (w5) run(day(2), k === -1 ? 'test' : 'ef', k === -1 ? 10.05 : 6.2, k === -1 ? 3790 : 2480); else run(day(2), 'ef', 7.04, 2710);
+    run(day(2), 'ef', 7.04, 2710);
     if (k === -2) { stat('vacances', day(3), day(6)); continue; }
     mu(day(3), 'Jambes', w);
     if (k === -3) { mu(day(4), 'Upper', w, true); stat('vacances', day(5), day(6), 'ski'); continue; }
     mu(day(5), 'Upper', w, true);
-    if (w5) { if (k === -4 || k === -1) run(day(6), 'test', 5.02, k === -1 ? 1735 : 1790); else run(day(6), 'fractionne', 5.6, 2020); }
-    else if (k === -1) run(day(6), 'test', 5.02, 1655); else run(day(6), 'fractionne', 6.1, 1980);
+    if (k === -1) run(day(6), 'test', 5.02, 1655); else run(day(6), 'fractionne', 6.1, 1980);
   }
   const base = w5 ? 62 : W.length ? W[W.length - 1].kg : 78.8;
   for (let k = 13; k >= 1; k--) { const d = addDays(wk0, -7 * k + 5); W.push({ id: 'demow' + k, kg: Math.round((base - k * (w5 ? .03 : .14) + (k % 3 - 1) * .25) * 10) / 10, d, t: k }); }
@@ -7112,6 +7307,7 @@ function setDemo(on) {
   if (fin) closeFin(false, true);
   draftDemo = null;
   if (!on) setAbsences(absReal);
+  setListe((profil && profil.ex) || LISTES[SEXE]); paintBareme(); 
   absKey = JSON.stringify(ABS);
   refresh();
 }
@@ -7125,6 +7321,7 @@ function renderView(v) {
   else if (v === 'exos') renderExos();
   else if (v === 'mensu') renderMensu();
   else if (v === 'parametres') renderParams();
+  else if (v === 'regles') paintCourse();
 }
 function refresh() {
   setCustom(data.exos);
@@ -7350,6 +7547,12 @@ document.addEventListener('click', ev => {
   if (pfs) { pickSexe(pfs.dataset.pfs); return; }
   const pfu = t.closest('[data-pfu]');
   if (pfu) { pickUni(pfu.dataset.pfu); return; }
+  const lxb = t.closest('[data-lx]');
+  if (lxb) { pickLx(lxb.dataset.lx); return; }
+  const smb = t.closest('[data-sm]');
+  if (smb) { stepSem(Number(smb.dataset.sm)); return; }
+  const cab = t.closest('[data-ca]');
+  if (cab) { stepCourse(Number(cab.dataset.ca)); return; }
   const avb = t.closest('[data-av]');
   if (avb) { avPick = avb.dataset.av; const y = $('#avBox .avs'), l = y ? y.scrollLeft : 0; paintDeesses(); if ($('#avBox .avs')) $('#avBox .avs').scrollLeft = l; return; }
   const dfb = t.closest('[data-df]');
@@ -7398,6 +7601,9 @@ document.addEventListener('click', ev => {
     if (A === 'loadgo') { doLoad(); return; }
     if (A === 'profil') { openProfil(); return; }
     if (A === 'pfsave') { saveProfil().then(ok => { if (!ok) return; closeSheet(); if (typeof departFini === 'function' && depart) departFini(); else toast('Profil enregistré : barèmes ' + barQui() + ', ' + AGE + ' ans. Tes grades sont recalculés.'); }); return; }
+    if (A === 'liste') { openListe(); return; }
+    if (A === 'lxdef') { lxDepart(); return; }
+    if (A === 'lxsave') { saveListe(); return; }
     if (A === 'compte') { openCompte(); return; }
     if (A === 'cpneuf') { openCompte('new'); return; }
     if (A === 'cpecart') { cpEcart(); return; }
@@ -7464,7 +7670,7 @@ document.addEventListener('click', ev => {
     if (A === 'nom') {
       const n = act.dataset.n;
       ed.nom = n; ed.nomTouched = true;
-      if (!hasInput()) { const last = lastNamed(n, ed.d, ed.id); if (last && (!ed.refS || ed.refS.id !== last.id)) useRef(last); }
+      if (!hasInput()) { const last = lastNamed(n, ed.d, ed.id); if (!last) exosAuNom(n); else if (!ed.refS || ed.refS.id !== last.id) useRef(last); }
       renderEd(); return;
     }
     if (A === 'addex') { openPicker(); return; }
@@ -7625,7 +7831,10 @@ setInterval(dayTick, 30000);
 window.addEventListener('hashchange', route);
 window.addEventListener('resize', fitTitle);
 paintBareme();
-function paintGrp() { $('#grpRule').textContent = 'Groupes : ' + GROUPS.map(g => g.name.toLowerCase() + ' (' + g.ex.map(e => EX[e].name.toLowerCase()).join(', ') + ')').join(' ; ') + '.'; }
+function paintGrp() {
+  const vide = GROUPS.filter(g => !g.ex.length).map(g => g.name.toLowerCase());
+  $('#grpRule').textContent = 'Ta liste : ' + GROUPS.filter(g => g.ex.length).map(g => g.name.toLowerCase() + ' (' + g.ex.map(e => BX[e].name.toLowerCase()).join(', ') + ')').join(' ; ') + '.' + (vide.length ? ' Rien de coché pour ' + vide.map(x => LE[GROUPS.find(g => g.name.toLowerCase() === x).id]).join(' et ') + '.' : '');
+}
 paintGrp();
 { const u = lsGet('apo.uni'); if (typeof u === 'string' && /^[hf][hf]$/.test(u)) { setBareme(u[1], AGE); setUnivers(u[0]); paintBareme(); } }
 loadOut();
