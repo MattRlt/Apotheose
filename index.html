@@ -1709,7 +1709,7 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 </ul>
 <p data-chrono hidden><button type="button" class="btn2" data-act="biptry">Essayer</button></p>
 <p class="small" data-chrono hidden>Écran éteint, l'app s'arrête : ni vibration ni son. Tu peux garder l'écran allumé avec le réglage du dessus.</p>
-<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.28, 31 décembre 2026</span></p>
+<p class="foot"><a href="#regles">Comment c'est calculé</a> · <span id="ver">Version 3.29, 31 décembre 2026</span></p>
 </section>
 
 <section class="view" id="v-stats" aria-label="Statistiques" hidden>
@@ -1850,7 +1850,7 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 </tbody>
 </table>
 <p>Les groupes de référence : 120 hommes et 52 femmes entraînés en salle pour le couché, 91 hommes et 17 femmes pour le squat, 48 hommes pour le militaire, 38 hommes pour les dips et les pompes. Pour les autres, des groupes plus petits : hip thrust 16 hommes et 36 femmes, fentes bulgares 112 hommes et 12 femmes, rowing 14 et 14, soulevé de terre roumain 24 hommes. Leurs charges ont été mesurées par des chercheurs, pas déclarées. Les études sont plus bas, exercice par exercice. Les tractions, la course et, chez les femmes, les pompes viennent de militaires.</p>
-<p>Deux barèmes sont provisoires, faute de mesure publiée : le hip thrust à la machine et les fentes bulgares à un haltère.</p>
+<p>Le hip thrust à la machine se note en kilos de disques. Son barème est celui de la barre, converti avec les chiffres de la machine : sur une Matrix Magnum Glute Trainer, 22,7 kg sans disque, puis chaque kilo de disque compte double. Une autre machine se choisit <button type="button" class="link" data-ex="hip_thrust_mach">dans sa fiche</button>. Un barème reste provisoire, faute de mesure publiée : les fentes bulgares à un haltère.</p>
 <p>Ces parts sont un calcul (loi normale), pas un comptage. <span data-rg="3">Champion</span> commence un demi-écart-type sous la moyenne de chaque groupe, puis chaque rang ajoute 0,7 écart-type, jusqu'à <span data-rg="7">Dieu</span>. Pour les charges, l'écart-type vaut 25 % de la moyenne, comme chez les 120 hommes du couché : <span data-rg="7">Dieu</span> vaut donc environ 1,6 fois la charge moyenne. <span data-rg="1">Initié</span> vaut environ la moitié de la charge moyenne, ou une première rep, et <span data-rg="2">Guerrier</span> est à mi-chemin. Chaque charge est ensuite mise à un poids qui existe en salle : haltères pairs, barre de 5 en 5. Cette règle est un choix de l'app. Pas de catégorie de poids : ton poids de corps ne change rien à ton rang.</p>
 <p>Barèmes <span data-bar="qui">hommes</span>, <span data-bar="age">27 ans</span>. Charges sur 1 répétition, par haltère pour les haltères. Course : la vitesse de référence de ton âge vaut 100 % ; <span data-rg="1">Initié</span> commence à 40 %, <span data-rg="2">Guerrier</span> à 46 %, <span data-rg="3">Champion</span> à 52,5 %, puis chaque rang ajoute 5 points, jusqu'à 72,5 % pour <span data-rg="7">Dieu</span>.</p>
 <table class="scale">
@@ -1865,7 +1865,7 @@ html[data-uni=f] #mont .mme{border:1.5px solid #F0A9BE;border-radius:13px;backgr
 <h2>D'où vient chaque échelle</h2>
 <ul id="scaleSrc"></ul>
 <h2>Placer une série sur un barème</h2>
-<p>Les barèmes donnent une charge sur 1 répétition. Pour y placer une série de 2 à 10 répétitions, l'app utilise la formule d'Epley : charge × (1 + reps ÷ 30), seulement de 1 à 10 répétitions (une série plus longue compte comme 10) : une étude conclut qu'il ne faut pas dépasser 10 répétitions dans ce type de formule linéaire (<a href="https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf">Reynolds, Gordon et Robergs, 2006</a>). Haltères : charge d'un haltère. Exercices lestés : la formule s'applique à <span data-bar="ref">77,5 kg</span> plus le lest, puis on retire les <span data-bar="ref">77,5 kg</span> : un poids de référence, le même pour tout le monde. C'est un choix de l'app. Ton maximum estimé n'est jamais affiché : l'app ne montre que tes vraies séries, pour ne pas faire croire à une charge que tu n'as pas soulevée. La fiche d'un exercice donne les charges de chaque rang pour le nombre de reps que tu choisis, de 1 à 10. Dips et tractions : avec ou sans lest, un rang demande le même niveau, en reps ou en lest.</p>
+<p>Les barèmes donnent une charge sur 1 répétition. Pour y placer une série de 2 à 10 répétitions, l'app utilise la formule d'Epley : charge × (1 + reps ÷ 30), seulement de 1 à 10 répétitions (une série plus longue compte comme 10) : une étude conclut qu'il ne faut pas dépasser 10 répétitions dans ce type de formule linéaire (<a href="https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf">Reynolds, Gordon et Robergs, 2006</a>). Haltères : charge d'un haltère. Exercices lestés : la formule s'applique à <span data-bar="ref">77,5 kg</span> plus le lest, puis on retire les <span data-bar="ref">77,5 kg</span> : un poids de référence, le même pour tout le monde. C'est un choix de l'app. Hip thrust à la machine : la formule s'applique à toute la résistance, machine comprise. Ton maximum estimé n'est jamais affiché : l'app ne montre que tes vraies séries, pour ne pas faire croire à une charge que tu n'as pas soulevée. La fiche d'un exercice donne les charges de chaque rang pour le nombre de reps que tu choisis, de 1 à 10. Dips et tractions : avec ou sans lest, un rang demande le même niveau, en reps ou en lest.</p>
 <h2>Assiduité</h2>
 <p>Une semaine est validée dès <span data-bar="sem">4 séances</span>, muscu et course mélangées comme tu veux. Ce nombre se règle dans ton profil ; les semaines passées gardent le leur. Une séance qui n'a que des abdos est notée et compte dans tes statistiques, pas dans ce nombre ; avec un autre exercice, même des pompes, elle compte. Ton nombre d'abdos additionne toutes les séances où tu en fais : à part, avec du poids du corps ou pendant ta muscu. Une absence change la règle selon ce que tu as choisi pour elle dans les Paramètres. Comme des vacances : <span data-bar="semb">2 séances suffisent</span> ; en dessous, la série casse. Comme malade : une semaine sous le quota n'est pas validée, mais elle gèle ta série sans la casser. Juste notée : rien ne change. Au départ, Malade et Blessé ou douleur comptent comme malade, Vacances comme des vacances ; tu peux en ajouter, comme Déplacement, en choisissant leur règle. Le ski compte comme des vacances : choisis Vacances et écris « ski » en note (le ski n'est pas une séance). Pas de décharge : tes vacances en tiennent lieu. Ta série compte les semaines validées d'affilée depuis la semaine 1 de 2027 (lundi 4 janvier) ; avant, seuls tes records comptent. L'assiduité ne donne et ne bloque aucun grade.</p>
 <h2>Statistiques</h2>
@@ -2086,7 +2086,7 @@ const BX = {
   rowing_barre: { name: 'Rowing barre', kind: 'rm' },
   militaire_halt: { name: 'Développé militaire haltères', kind: 'rm', per: true },
   squat: { name: 'Squat', kind: 'rm' },
-  hip_thrust_mach: { name: 'Hip thrust à la machine', kind: 'rm', prov: true },
+  hip_thrust_mach: { name: 'Hip thrust à la machine', kind: 'rm' },
   hip_thrust: { name: 'Hip thrust barre', kind: 'rm' },
   sdt_jt: { name: 'Soulevé de terre jambes tendues haltères', kind: 'rm', per: true },
   sdt_roumain: { name: 'Soulevé de terre roumain barre', kind: 'rm' },
@@ -2144,7 +2144,7 @@ const CATALOG = {
   mollets: { name: 'Mollets à la machine', g: 2, mode: 'kg', m: ['mollets'], s: [], mach: true },
   ext_buste_lomb: { name: 'Extension de buste (lombaires)', alias: 'chaise romaine banc bas du dos', g: 2, mode: 'pdc', m: ['lombaires'], s: ['fessiers', 'ischios'] },
   ext_buste_isch: { name: 'Extension de buste (ischios)', alias: 'chaise romaine banc lombaires ischio-jambiers', g: 2, mode: 'pdc', m: ['ischios'], s: ['fessiers', 'lombaires'] },
-  hip_thrust_mach: { name: 'Hip thrust à la machine', alias: 'relevé de bassin fessiers', g: 2, mode: 'kg', m: ['fessiers'], s: ['lombaires', 'ischios'], mach: true, f: true },
+  hip_thrust_mach: { name: 'Hip thrust à la machine', alias: 'relevé de bassin fessiers glute trainer', g: 2, mode: 'kg', m: ['fessiers'], s: ['lombaires', 'ischios'], mach: true, f: true },
   hip_thrust: { name: 'Hip thrust barre', alias: 'relevé de bassin fessiers', g: 2, mode: 'kg', m: ['fessiers'], s: ['lombaires', 'ischios'], f: true },
   fentes_bulg1: { name: 'Fentes bulgares à un haltère', alias: 'split squat', g: 2, mode: 'halt', m: ['quadriceps', 'fessiers'], s: ['adducteurs'], un: true, jb: true, f: true },
   fentes_bulg: { name: 'Fentes bulgares à deux haltères', alias: 'split squat', g: 2, mode: 'halt', m: ['quadriceps', 'fessiers'], s: ['adducteurs'], jb: true, f: true },
@@ -2222,17 +2222,27 @@ const SEUILS = {
     couche_barre: [50, 70, 95, 110, 125, 140, 160], couche_halt: [22, 32, 42, 50, 56, 64, 70], militaire_halt: [18, 26, 32, 38, 42, 48, 54],
     squat: [70, 100, 125, 150, 175, 200, 225], tractions: [1, 8, 16, 19, 23, 26, 30], dips: [1, 11, 22, 29, 37, 45, 53], pompes: [1, 23, 45, 55, 65, 75, 85],
     tractions_lest: [0, 20, 35, 45, 55, 65, 75], dips_lest: [0, 30, 65, 75, 85, 95, 105],
-    rowing_halt: [22, 28, 36, 44, 52, 58, 66], rowing_barre: [45, 65, 80, 100, 115, 130, 145], hip_thrust_mach: [90, 125, 155, 190, 220, 250, 285], hip_thrust: [90, 125, 155, 190, 220, 250, 285],
+    rowing_halt: [22, 28, 36, 44, 52, 58, 66], rowing_barre: [45, 65, 80, 100, 115, 130, 145], hip_thrust: [90, 125, 155, 190, 220, 250, 285],
     sdt_jt: [32, 44, 54, 66, 76, 88, 98], sdt_roumain: [70, 95, 120, 145, 170, 195, 220], fentes_bulg1: [24, 32, 42, 50, 58, 66, 76], fentes_bulg: [22, 30, 38, 46, 52, 60, 68],
   },
   f: {
     couche_barre: [25, 35, 45, 55, 65, 75, 85], couche_halt: [12, 16, 22, 26, 30, 34, 38], militaire_halt: [8, 12, 16, 20, 24, 28, 32],
     squat: [45, 65, 80, 95, 110, 125, 140], tractions: [1, 3, 6, 8, 11, 13, 16], dips: [1, 5, 10, 16, 21, 26, 31], pompes: [1, 12, 23, 32, 40, 49, 58],
     tractions_lest: [0, 4, 10, 14, 18, 22, 28], dips_lest: [0, 10, 20, 26, 32, 36, 42],
-    rowing_halt: [12, 18, 22, 26, 30, 36, 40], rowing_barre: [30, 40, 50, 60, 70, 80, 90], hip_thrust_mach: [60, 80, 100, 120, 140, 160, 180], hip_thrust: [60, 80, 100, 120, 140, 160, 180],
+    rowing_halt: [12, 18, 22, 26, 30, 36, 40], rowing_barre: [30, 40, 50, 60, 70, 80, 90], hip_thrust: [60, 80, 100, 120, 140, 160, 180],
     sdt_jt: [20, 28, 36, 42, 50, 56, 64], sdt_roumain: [45, 60, 80, 95, 110, 125, 140], fentes_bulg1: [14, 18, 24, 28, 34, 38, 42], fentes_bulg: [12, 16, 22, 26, 30, 34, 38],
   },
 };
+const HTM = 'hip_thrust_mach', MAC0 = { d: 22.7, x: 2, max: 102 }, MAC_D = 100, MAC_X = [0.3, 4];
+let MAC = MAC0;
+function cleanMac(m) {
+  if (!m || typeof m !== 'object' || !Number.isFinite(m.d) || !Number.isFinite(m.x) || m.d < 0 || m.d > MAC_D || m.x < MAC_X[0] || m.x > MAC_X[1]) return null;
+  const o = { d: Math.round(m.d * 10) / 10, x: Math.round(m.x * 100) / 100 };
+  return o.d === MAC0.d && o.x === MAC0.x ? null : o;
+}
+function seuilsMac() { let was = 0; return SEUILS[SEXE].hip_thrust.map(t => was = Math.max(was + 5, Math.round((t - MAC.d) / MAC.x / 5) * 5)); }
+const maxDe = ex => ex === HTM && MAC.max ? Math.floor(MAC.max / 5) * 5 : Infinity;
+const provDe = ex => ex === HTM ? !MAC.d && MAC.x === 1 : !!BX[ex].prov;
 const SUR100 = [65, 40, 20, 5, 1];
 const pasDe = ex => BX[ex].per || (BX[ex].kind === 'lest' && SEXE === 'f') ? 2 : 5;
 const LEST_REFS = { h: 77.5, f: 57 };
@@ -2259,8 +2269,8 @@ function setListe(l) {
   for (const g of GROUPS) { g.ex = g.tout.filter(e => l.includes(e)); for (const e of g.ex) { EX[e] = BX[e]; if (CATALOG[e]) CATALOG[e].rank = e; } }
 }
 function avecListe(l, fn) { const was = Object.keys(EX); setListe(l); try { return fn(); } finally { setListe(was); } }
-function setBareme(sexe, age, liste, sems) {
-  SEXE = sexe === 'f' ? 'f' : 'h'; AGE = age; SEMS = sems || [];
+function setBareme(sexe, age, liste, sems, mac) {
+  SEXE = sexe === 'f' ? 'f' : 'h'; AGE = age; SEMS = sems || []; MAC = cleanMac(mac) || MAC0;
   LEST_REF = LEST_REFS[SEXE];
   setListe(cleanListe(liste) || LISTES[SEXE]);
 }
@@ -2269,12 +2279,15 @@ function tempsDe(ex, sexe, age) { const T = TEMPS[sexe][ex], r = T[Math.max(0, M
 const needsBw = () => false;
 function thr(ex) {
   if (BX[ex].kind === 'time') return tempsDe(ex, SEXE, AGE);
+  if (ex === HTM) return seuilsMac();
   return SEUILS[SEXE][ex].slice();
 }
 const EPLEY_MAX = 10;
 const epley = (load, reps) => reps <= 1 ? load : load * (1 + Math.min(EPLEY_MAX, reps) / 30);
+const enPlus = ex => BX[ex].kind === 'lest' ? LEST_REF : ex === HTM ? MAC.d / MAC.x : 0;
 function val(p) {
   const k = BX[p.ex].kind;
+  if (p.ex === HTM) { const b = enPlus(HTM); return Math.round((epley(b + p.kg, p.reps) - b) * 1e6) / 1e6; }
   if (k === 'rm') return epley(p.kg, p.reps);
   if (k === 'lest') return needsBw(p.ex) ? epley(p.pdc + p.kg, p.reps) - p.pdc : epley(LEST_REF + p.kg, p.reps) - LEST_REF;
   if (k === 'reps') return p.reps;
@@ -2288,13 +2301,11 @@ function rankOf(ex, v, bw) {
 }
 function loadFor(ex, target, reps, bw) {
   const f = reps <= 1 ? 1 : 1 + reps / 30;
-  const b = needsBw(ex) ? bw : LEST_REF, l = BX[ex].kind === 'lest' ? (b + target) / f - b : target / f;
+  const b = needsBw(ex) ? bw : enPlus(ex), l = (b + target) / f - b;
   return Math.ceil(l / pasDe(ex) - 1e-9) * pasDe(ex) + 0;
 }
 function repsFor(ex, target, load, bw) {
-  const b = needsBw(ex) ? bw : LEST_REF;
-  const L = BX[ex].kind === 'lest' ? b + load : load;
-  const T = BX[ex].kind === 'lest' ? b + target : target;
+  const b = needsBw(ex) ? bw : enPlus(ex), L = b + load, T = b + target;
   if (L <= 0) return Infinity;
   if (L >= T) return 1;
   const r = Math.max(2, Math.ceil(30 * (T / L - 1) - 1e-9));
@@ -3732,7 +3743,7 @@ function exProgress(e, s, bw) {
 function loadsOf(e) {
   if (CATALOG[e] && CATALOG[e].mode === 'halt') return HALT;
   const l = [], pas = pasDe(e);
-  for (let v = BX[e].kind === 'lest' ? pas : 20; v <= 300; v += pas) l.push(v);
+  for (let v = BX[e].kind === 'lest' || e === HTM ? pas : 20; v <= Math.min(300, maxDe(e)); v += pas) l.push(v);
   return l;
 }
 function waysTo(e, x, p, bw) {
@@ -3904,7 +3915,6 @@ const D_TOUS = {
   dips_lest: 'l\'échelle des tractions lestées, avec l\'écart entre dips et tractions mesuré à un ' + L_STREET, run5: D_COURSE, run10: D_COURSE,
   rowing_halt: 'l\'échelle du rowing barre, à 45 % par haltère, la conversion du couché haltères : un choix de l\'app',
   sdt_jt: 'l\'échelle du soulevé de terre roumain à la barre, à 45 % par haltère, la conversion du couché haltères : un choix de l\'app',
-  hip_thrust_mach: 'provisoire : aucune mesure trouvée sur machine, c\'est l\'échelle du hip thrust à la barre. La charge affichée change d\'une machine à l\'autre : compare-toi sur la même',
   fentes_bulg: 'l\'échelle des fentes bulgares à la barre, à 45 % par haltère, la conversion du couché haltères : un choix de l\'app',
   fentes_bulg1: 'provisoire : aucune mesure trouvée avec un seul haltère. C\'est la moitié de la charge des fentes bulgares à la barre, un choix de l\'app',
 };
@@ -3926,16 +3936,23 @@ const D_SEXE = {
     tractions: 'les tractions des ' + L_PFT + ' femmes, avec les écarts mesurés chez ' + L_FEMMES, pompes: 'les pompes de ' + L_FEMMES + ' femmes',
     dips: 'aucune mesure trouvée chez les femmes ; c\'est l\'échelle des tractions, avec l\'écart entre dips et tractions de ' + L_SALLE },
 };
-const dOu = e => (D_TOUS[e] || D_SEXE[SEXE][e]) + (/^fentes/.test(e) ? ', ' + D_FENTES[SEXE] : '');
+const L_MATRIX = LIEN('https://www.johnsonfitness.com/Matrix-Magnum-Glute-Trainer-P36140.aspx', 'constructeur');
+const macX = () => MAC.x === 2 ? 'compte double' : MAC.x === 1 ? 'compte pour un' : 'compte pour ' + fmtNum(MAC.x);
+const dMach = () => provDe(HTM) ? 'provisoire : sans les chiffres de ta machine, c\'est l\'échelle du hip thrust à la barre'
+  : MAC === MAC0 ? 'l\'échelle du hip thrust à la barre, mise en kilos de disques avec les trois chiffres du ' + L_MATRIX + ' : 22,7 kg sans disque, 102 kg de disques au plus et 227 kg de résistance au plus, donc 22,7 kg plus deux fois les disques. Aucune étude trouvée ne donne les charges des mêmes personnes à la barre et à la machine : ce calcul reste à vérifier avec tes séries'
+    : 'l\'échelle du hip thrust à la barre, mise en kilos de disques avec les chiffres de ta machine : ' + fmtNum(MAC.d) + ' kg sans disque, puis chaque kilo de disque ' + macX();
+const dOu = e => (e === HTM ? dMach() : D_TOUS[e] || D_SEXE[SEXE][e]) + (/^fentes/.test(e) ? ', ' + D_FENTES[SEXE] : '');
 function baremeTable(e, s, bw) {
   const k = BX[e].kind, load = isLoad(e), t = thr(e, bw), at = load ? t.map(x => loadFor(e, x, exReps, bw)) : t;
   const R = s ? s.r : -1;
-  const unit = k === 'rm' ? 'Charge' + (BX[e].un ? ' de l\'haltère' : BX[e].per ? ' par haltère' : '') : k === 'lest' ? 'Lest' : k === 'reps' ? 'Reps d\'affilée' : 'Temps';
+  const unit = k === 'rm' ? (e === HTM && !provDe(e) ? 'Disques, au total' : 'Charge') + (BX[e].un ? ' de l\'haltère' : BX[e].per ? ' par haltère' : '') : k === 'lest' ? 'Lest' : k === 'reps' ? 'Reps d\'affilée' : 'Temps';
   let h = '<table class="bareme"><thead><tr><th>Rang</th><th>' + unit + '</th></tr></thead><tbody>';
-  const libre = k === 'lest' ? at.filter(x => x <= 0).length : 0;
+  const libre = k === 'lest' || e === HTM ? at.filter(x => x <= 0).length : 0;
+  const M = maxDe(e); let plein = false;
+  const dit = r => { const n = at[r - 1] > M ? repsFor(e, t[r - 1], M, bw) : 0; if (n > 1 && n <= 10) plein = true; return n > 1 && n <= 10 ? fmtNum(M) + '\u00a0kg\u00a0×\u00a0' + n : (k === 'time' ? '≤ ' : '≥ ') + thrText(e, at[r - 1]); };
   h += '<tr class="' + (R === 0 ? 'me' : '') + '"><td>' + ins(0, 0, true) + RANKS[0] + '</td><td class="nw">' + (k === 'time' ? 'plus lent' : libre ? 'dépassé' : 'en dessous') + '</td></tr>';
-  for (let r = 1; r <= 7; r++) h += '<tr class="' + (R >= r ? 'got' : '') + (R === r ? ' me' : '') + '"><td>' + ins(r, 0, true) + RANKS[r] + '</td><td class="nw">' + (r < libre ? 'dépassé' : libre && r === libre ? 'tout lest' : (k === 'time' ? '≤ ' : '≥ ') + thrText(e, at[r - 1])) + '</td></tr>';
-  return h + '</tbody></table>';
+  for (let r = 1; r <= 7; r++) h += '<tr class="' + (R >= r ? 'got' : '') + (R === r ? ' me' : '') + '"><td>' + ins(r, 0, true) + RANKS[r] + '</td><td class="nw">' + (r < libre ? 'dépassé' : libre && r === libre ? (k === 'lest' ? 'tout lest' : 'sans disque') : dit(r)) + '</td></tr>';
+  return h + '</tbody></table>' + (plein ? '<p class="small">La machine prend ' + MAC.max + '\u00a0kg de disques au plus : au-delà, le rang se gagne en répétitions.</p>' : '');
 }
 function mineText(e, bw) {
   const o = recAt(e, exReps, bw);
@@ -3950,6 +3967,40 @@ function stepReps(d) {
   $('#brT').innerHTML = baremeTable(e, s, bw);
   $$('[data-rp]').forEach(b => { b.disabled = exReps + Number(b.dataset.rp) < 1 || exReps + Number(b.dataset.rp) > 10; });
 }
+const aLaBarre = kg => Math.round(MAC.d + MAC.x * kg);
+function macHtml(s) {
+  const kg = s ? s.p.kg : 40, b = '<button type="button" class="link" data-act="mac">Changer de machine</button>';
+  if (provDe(HTM)) return '<p class="small"><b>Barème provisoire</b> : sans les chiffres de ta machine, c\'est l\'échelle de la barre. ' + b + '</p>';
+  return '<p class="small mac"><b>' + (MAC === MAC0 ? 'Machine : Matrix Magnum Glute Trainer' : 'Ta machine') + '.</b> ' + (MAC.d ? 'Sans disque, elle pèse déjà ' + fmtNum(MAC.d) + '\u00a0kg, puis chaque' : 'Chaque') + ' kilo de disque ' + macX()
+    + ' : ' + fmtNum(kg) + '\u00a0kg de disques valent ' + aLaBarre(kg) + '\u00a0kg à la barre. Note le total des disques, sans compter la machine. ' + b + '</p>';
+}
+let macEd = null;
+function openMac() { macEd = { own: MAC !== MAC0, d: MAC === MAC0 ? '0' : fmtNum(MAC.d), x: MAC === MAC0 ? '1' : fmtNum(MAC.x) }; renderMac(); }
+function renderMac() {
+  const m = macEd, un = (k, t, x) => '<button type="button" class="rule" role="radio" data-mc="' + k + '" aria-checked="' + (m.own === !!k) + '"><b>' + t + '</b><small>' + x + '</small></button>';
+  sheet(head('Ta machine', 'Hip thrust à la machine') + '<p class="small">D\'une machine à l\'autre, le même disque ne pèse pas pareil. L\'app en tient compte pour te comparer à la barre.</p>'
+    + '<div class="rules" role="radiogroup" aria-label="Ta machine">' + un(0, 'Matrix Magnum Glute Trainer', '22,7\u00a0kg sans disque, puis chaque kilo de disque compte double.') + un(1, 'Une autre machine', 'Avec les deux chiffres de son constructeur.') + '</div>'
+    + (m.own ? '<div class="fields"><label>Sans disque, elle pèse (kg)<input type="text" inputmode="decimal" id="mcD" maxlength="5" autocomplete="off" value="' + esc(m.d) + '"></label><label>1\u00a0kg de disque compte pour (kg)<input type="text" inputmode="decimal" id="mcX" maxlength="4" autocomplete="off" value="' + esc(m.x) + '"></label></div>'
+      + '<p class="small">Cherche sa fiche, au nom écrit sur la machine : le poids sans disque s\'y appelle « starting resistance » en anglais. Le deuxième chiffre se calcule : résistance au plus, moins ce poids, divisé par les disques au plus. Introuvable ? Laisse 0 et 1 : tu auras le barème de la barre, provisoire.</p>' : '')
+    + '<p class="err" id="mcErr" role="alert"></p><div class="acts"><button class="btn2" type="button" data-act="macback">Retour</button><button class="btn" type="button" data-act="macsave">Enregistrer</button></div>', 'mac');
+}
+function pickMac(k) { if (!macEd) return; if ($('#mcD')) { macEd.d = $('#mcD').value; macEd.x = $('#mcX').value; } macEd.own = k === 1; renderMac(); }
+async function saveMac() {
+  const err = t => { $('#mcErr').textContent = t; }, was = Object.assign({}, profil || { nom: '', sexe: SEXE, ne: null });
+  let m = null;
+  if (macEd.own) {
+    const d = parseNum($('#mcD').value), x = parseNum($('#mcX').value);
+    if (!(d >= 0 && d <= MAC_D)) { err('Le poids sans disque va de 0 à ' + MAC_D + '\u00a0kg.'); return; }
+    if (!(x >= MAC_X[0] && x <= MAC_X[1])) { err('Un kilo de disque compte pour ' + fmtNum(MAC_X[0]) + ' à ' + MAC_X[1] + '\u00a0kg.'); return; }
+    m = { d, x };
+  }
+  if (demo) { err('La machine ne se change pas dans l\'exemple.'); return; }
+  if (!db || !prefsReady) { err('Tes réglages ne sont pas encore chargés : réessaie dans un instant.'); return; }
+  const g = calc.grade.idx;
+  if (!(await ecritProfil(Object.assign({}, was, { mach: m })))) return;
+  openEx(HTM);
+  toast('Barème calculé pour ' + (MAC === MAC0 ? 'la Matrix Magnum' : 'ta machine') + '.' + (calc.grade.idx !== g ? ' Ton grade : ' + gradeName(calc.grade.idx) + '.' : ''), () => { ecritProfil(was); });
+}
 function openEx(e) {
   const C = calcDe(e), s = C.best[e] || null, k = BX[e].kind, g = GROUP_OF[e];
   if (sheetEx !== e) exReps = 1;
@@ -3961,7 +4012,8 @@ function openEx(e) {
     : '<p>Pas encore testé' + (EX[e] ? ' : il compte comme ' + RANKS[0] + ' dans la moyenne du groupe' : '') + '.</p>';
   if (s && needsBw(e) && num(s.p.pdc) && num(bw) && Math.abs(s.p.pdc - bw) >= 0.05) h += '<p class="small">Cette perf est jugée à ton poids de ce jour-là, ' + nf1.format(s.p.pdc) + '\u00a0kg : son rang reste acquis.</p>';
   if (s && s.r < 7) h += '<p class="small">' + esc(nextText(e, s, bw)) + '</p>';
-  if (BX[e].prov) h += '<p class="small"><b>Barème provisoire</b> : aucune mesure trouvée sur ce mouvement.</p>';
+  if (e === HTM) h += macHtml(s);
+  else if (provDe(e)) h += '<p class="small"><b>Barème provisoire</b> : aucune mesure trouvée sur ce mouvement.</p>';
   const twin = twinText(e, s);
   if (twin) h += '<p class="small">' + esc(twin) + '</p>';
   if (needsBw(e) && !num(bw)) h += '<p class="err">Ajoute une pesée pour voir le barème.</p>';
@@ -3973,7 +4025,7 @@ function openEx(e) {
         : ', quel que soit ton poids de corps. Sur 100 personnes bien entraînées, environ ' + SUR100[0] + ' arrivent à ' + RANKS[3] + ', ' + SUR100[1] + ' à ' + RANKS[4] + ', ' + SUR100[2] + ' à ' + RANKS[5] + ', ' + SUR100[3] + ' à ' + RANKS[6] + ', et ' + (FEM() ? 'une seule' : 'un seul') + ' à ' + RANKS[7] + '.</p>')
       + '<p class="small">D\'où vient l\'échelle : ' + dOu(e) + '. <a href="#regles">Tous les barèmes</a></p>'
       + (pair || isLoad(e) ? '<p class="small">' + (pair ? 'Avec ou sans lest, c\'est la même échelle, aux arrondis près : ' + pair[0] + ' reps sans lest et +' + fmtNum(pair[1]) + '\u00a0kg sur 1 rep valent tous les deux ' + RANKS[3] + '. ' : '')
-      + (isLoad(e) ? 'Le barème est fixé sur 1 rep ; l\'app le convertit pour 2 à 10 reps par la formule d\'Epley' + (k === 'lest' ? ', sur ' + refKg() + ' plus le lest' : '') + ', puis arrondit au-dessus, à un poids qui existe en salle. Ton rang vient de ta meilleure série ; au-delà de 10 reps, elle compte comme 10.' : '') + '</p>' : '');
+      + (isLoad(e) ? 'Le barème est fixé sur 1 rep ; l\'app le convertit pour 2 à 10 reps par la formule d\'Epley' + (k === 'lest' ? ', sur ' + refKg() + ' plus le lest' : e === HTM && !provDe(e) ? ', sur toute la résistance, machine comprise' : '') + ', puis arrondit au-dessus, à un poids qui existe en salle. Ton rang vient de ta meilleure série ; au-delà de 10 reps, elle compte comme 10.' : '') + '</p>' : '');
   }
   const mine = C.perfs.filter(p => p.ex === e).sort((a, b) => a.d < b.d ? 1 : -1);
   if (mine.length > 1) h += perfChart(e, mine, bw);
@@ -4812,7 +4864,7 @@ function showEd() {
 const filled = s => !!(String(s.kg).trim() || String(s.reps).trim() || String(s.sec).trim());
 function hasInput() { return ed && ed.exos.some(x => x.series.some(filled)); }
 function groupLabel(n, sup) { return n === 2 ? (sup === 'superset' ? 'SUPERSET' : 'BISET') : n === 3 ? 'TRISET' : 'CIRCUIT'; }
-function unitText(c) { const mode = c.mode; return c.uni ? (c.jb ? 'kg × reps, par jambe' : 'kg par bras × reps') : mode === 'halt' ? (c.un ? 'kg de l\'haltère' : 'kg par haltère') + ' × reps' + (c.jb ? ' par jambe' : '') : mode === 'lest' ? 'lest en kg × reps' : mode === 'pdc' ? 'reps au poids du corps' : mode === 'sec' ? 'secondes tenues' : 'kg × reps'; }
+function unitText(c) { const mode = c.mode; return c.uni ? (c.jb ? 'kg × reps, par jambe' : 'kg par bras × reps') : mode === 'halt' ? (c.un ? 'kg de l\'haltère' : 'kg par haltère') + ' × reps' + (c.jb ? ' par jambe' : '') : mode === 'lest' ? 'lest en kg × reps' : mode === 'pdc' ? 'reps au poids du corps' : mode === 'sec' ? 'secondes tenues' : c === CATALOG[HTM] && !provDe(HTM) ? 'total des disques en kg × reps' : 'kg × reps'; }
 const refSet = (x, j) => x.ref && x.ref.series.length ? x.ref.series[Math.min(j, x.ref.series.length - 1)] : null;
 const isDrop = (x, j) => j > 0 && !x.series[j].w && x.series[j].t === 'd';
 function setName(x, j) { return x.series[j].w ? 'échauffement' : isDrop(x, j) ? 'dégressive' : 'série ' + x.series.slice(0, j + 1).filter((q, k) => !q.w && !isDrop(x, k)).length; }
@@ -4861,6 +4913,7 @@ function oddOf(i, j) {
   if (y.w || y.okv === setKey(y)) return '';
   const max = f => Math.max(0, ...H.map(q => num(q[f]) ? q[f] : 0));
   const said = (t, o) => t + ' ? ' + (o ? 'Ton maximum noté est ' + o + '.' : 'C\'est très rare : vérifie.');
+  if (x.ex === HTM && MAC.max && v.kg > MAC.max) return fmtNum(v.kg) + '\u00a0kg de disques ? Le constructeur en permet ' + MAC.max + ' au plus : note les disques, sans compter la machine.';
   if (m === 'sec') { const b = max('sec'); return v.sec > (b ? Math.max(3 * b, b + 60) : 900) ? said(fmtT(v.sec) + ' (' + v.sec + ' secondes)', b ? b + ' s' : '') : ''; }
   if (m !== 'pdc' && num(v.kg)) {
     const b = max('kg'), lim = b ? Math.max(1.5 * b, b + 10) : m === 'halt' ? 60 : m === 'lest' ? 100 : 300;
@@ -5740,7 +5793,7 @@ function csvSeries() {
       if (!w && !d && !empty) n++;
       rows.push([s.d, 'S' + isoWeek(s.d), s.type === 'muscu' && s.pdc ? 'pdc' : s.type, s.nom || '', c.name, typeof e.mach === 'string' ? e.mach : '', empty ? '' : w ? 'É' : d ? 'D' : n,
         empty ? '' : w ? 'échauffement' : d ? 'dégressive' : TYP[q.t] || 'normale', csvNum(q.kg), Number.isInteger(q.c) && q.c > 0 ? q.c : '',
-        c.mode === 'halt' ? (c.un ? 'un haltère' : 'par haltère') : c.mode === 'lest' ? 'lest' : c.mode === 'kg' ? (c.uni ? (c.jb ? 'par jambe' : 'par bras') : '') : c.mode === 'sec' ? '' : 'poids du corps',
+        c.mode === 'halt' ? (c.un ? 'un haltère' : 'par haltère') : c.mode === 'lest' ? 'lest' : c.mode === 'kg' ? (c.uni ? (c.jb ? 'par jambe' : 'par bras') : e.ex === HTM && !provDe(HTM) ? 'disques, sans la machine' : '') : c.mode === 'sec' ? '' : 'poids du corps',
         Number.isInteger(q.reps) ? q.reps : '', num(q.sec) ? q.sec : '', num(e.repos) && e.repos > 0 ? e.repos : '', tags(q.tg), typeof q.n === 'string' ? q.n : '',
         first ? [tags(e.tg), typeof e.note === 'string' ? e.note : ''].filter(Boolean).join(' · ') : '']);
       first = false;
@@ -5931,9 +5984,10 @@ function cleanProfil(p) {
   const o = { nom: typeof p.nom === 'string' ? p.nom.trim().replace(/\s+/g, ' ').slice(0, 20) : '', sexe: p.sexe === 'f' ? 'f' : 'h', ne: pfNe(p.ne) };
   if ((p.uni === 'f' || p.uni === 'h') && p.uni !== o.sexe) o.uni = p.uni;
   if (typeof p.av === 'string' && DEESSE[p.av]) o.av = p.av;
-  const ex = cleanListe(p.ex), sem = cleanSem(p.sem);
+  const ex = cleanListe(p.ex), sem = cleanSem(p.sem), mach = cleanMac(p.mach);
   if (ex && !listeDef(ex, o.sexe)) o.ex = ex;
   if (sem.length) o.sem = sem;
+  if (mach) o.mach = mach;
   return o;
 }
 const barQui = () => SEXE === 'f' ? 'femmes' : 'hommes';
@@ -5945,9 +5999,9 @@ function voirUni() {
   else refresh();
 }
 function applyProfil(p) {
-  const cle = () => JSON.stringify([SEXE, AGE, Object.keys(EX), SEMS]), was = cle(), av = profil && profil.av;
+  const cle = () => JSON.stringify([SEXE, AGE, Object.keys(EX), SEMS, MAC]), was = cle(), av = profil && profil.av;
   profil = cleanProfil(p);
-  setBareme(profil ? profil.sexe : 'h', profil && profil.ne ? thisYear() - profil.ne : 27, profil && profil.ex, profil && profil.sem);
+  setBareme(profil ? profil.sexe : 'h', profil && profil.ne ? thisYear() - profil.ne : 27, profil && profil.ex, profil && profil.sem, profil && profil.mach);
   const neuf = setUnivers(uniVoulu());
   lsSet('apo.uni', UNI + SEXE);
   if (typeof gardeUni === 'function') gardeUni();
@@ -6044,7 +6098,7 @@ const listeTxt = () => plural(Object.keys(EX).length, 'exercice') + ' dans ' + G
 const thrCourt = (e, x) => BX[e].kind === 'time' ? fmtT(x) : BX[e].kind === 'reps' ? plural(x, 'rep') : BX[e].kind === 'lest' ? (x ? '+' + fmtNum(x) + '\u00a0kg' : 'sans lest') : fmtNum(x) + '\u00a0kg';
 const lxRow = e => {
   const s = calcTout().best[e], t = thr(e), v = i => '<span>' + RANKS[i] + ' ' + thrCourt(e, t[i - 1]).replace(' ', '\u00a0') + '</span>';
-  return '<button type="button" class="lx" role="checkbox" data-lx="' + e + '" aria-checked="' + lxSel.has(e) + '"><i aria-hidden="true"></i><span><b>' + esc(BX[e].name) + '</b><small>' + (s ? RANKS[s.r] + (BX[e].kind === 'time' ? ' en ' : ' avec ') + esc(perfText(s.p)) : 'Pas encore testé') + '</small><small class="lxb">' + v(1) + v(3) + v(7) + (BX[e].prov ? '<em>barème provisoire</em>' : '') + '</small></span></button>';
+  return '<button type="button" class="lx" role="checkbox" data-lx="' + e + '" aria-checked="' + lxSel.has(e) + '"><i aria-hidden="true"></i><span><b>' + esc(BX[e].name) + '</b><small>' + (s ? RANKS[s.r] + (BX[e].kind === 'time' ? ' en ' : ' avec ') + esc(perfText(s.p)) : 'Pas encore testé') + '</small><small class="lxb">' + v(1) + v(3) + v(7) + (provDe(e) ? '<em>barème provisoire</em>' : e === HTM ? '<em>en kilos de disques, sur ' + (MAC === MAC0 ? 'la Matrix Magnum' : 'ta machine') + '</em>' : '') + '</small></span></button>';
 };
 function openListe() { lxSel = new Set(Object.keys(EX)); renderListe(); }
 function renderListe() {
@@ -7510,7 +7564,7 @@ function demoData() {
   const typ = (o, t) => { o.series.forEach(s => { s.t = t; }); return o; };
   const cran = (o, c, mach) => { o.series.forEach((s, i) => { if (i < 2) s.c = c; }); o.mach = mach; return o; };
   const w5 = SEXE === 'f', TF = {
-    'Bas du corps': w => [P('hip_thrust_mach', [[w > 1 ? 75 : 70, 10], [w > 1 ? 75 : 70, 10], [70, 10]], 0, 0, 150), P('sdt_jt', [[w > 2 ? 22 : 20, 10], [20, 10], [20, 10]], 0, 0, 120), P('fentes_bulg1', [[12, 9 + (w > 0)], [12, 9]], 0, 0, 90), P('leg_curl', [[25, 12], [25, 12]]), P('abduction', [[45, 15], [45, 14]], true, 'superset')],
+    'Bas du corps': w => [P('hip_thrust_mach', [[w > 1 ? 30 : 25, 10], [w > 1 ? 30 : 25, 10], [25, 10]], 0, 0, 150), P('sdt_jt', [[w > 2 ? 22 : 20, 10], [20, 10], [20, 10]], 0, 0, 120), P('fentes_bulg1', [[12, 9 + (w > 0)], [12, 9]], 0, 0, 90), P('leg_curl', [[25, 12], [25, 12]]), P('abduction', [[45, 15], [45, 14]], true, 'superset')],
     'Haut du corps': w => [P('rowing_halt', [[w > 1 ? 14 : 12, 10], [w > 1 ? 14 : 12, 9], [12, 10]], 0, 0, 120), P('militaire_halt', [[10, 8 + (w > 0) + (w > 2)], [10, 8], [8, 10]], 0, 0, 120), P('tractions', w > 2 ? [4, 3, 2] : [3, 2, 2], 0, 0, 150), P('elev_halt', [[6, 12], [6, 12]]), P('curl_marteau', [[8, 10], [8, 10]], true, 'superset')],
   };
   const T = {
@@ -7809,6 +7863,8 @@ document.addEventListener('click', ev => {
   if (pfu) { pickUni(pfu.dataset.pfu); return; }
   const lxb = t.closest('[data-lx]');
   if (lxb) { pickLx(lxb.dataset.lx); return; }
+  const mcb = t.closest('[data-mc]');
+  if (mcb) { pickMac(Number(mcb.dataset.mc)); return; }
   const sqb = t.closest('[data-sq]');
   if (sqb) { pickSem(Number(sqb.dataset.sq)); return; }
   const cab = t.closest('[data-ca]');
@@ -7862,6 +7918,9 @@ document.addEventListener('click', ev => {
     if (A === 'profil') { openProfil(); return; }
     if (A === 'pfsave') { saveProfil().then(ok => { if (!ok) return; closeSheet(); if (typeof departRegl === 'function' && depart) departRegl(); else toast('Profil enregistré : barèmes ' + barQui() + ', ' + AGE + ' ans. Tes grades sont recalculés.'); }); return; }
     if (A === 'liste') { openListe(); return; }
+    if (A === 'mac') { openMac(); return; }
+    if (A === 'macback') { openEx(HTM); return; }
+    if (A === 'macsave') { saveMac(); return; }
     if (A === 'lxdef') { lxDepart(); return; }
     if (A === 'lxsave') { saveListe(); return; }
     if (A === 'compte') { openCompte(); return; }
